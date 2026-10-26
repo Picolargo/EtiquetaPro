@@ -1,0 +1,409 @@
+﻿using System;
+using System.Data;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.Windows.Forms;
+using MetroFramework.Forms;
+using Npgsql;
+using EtiquetaPro.Infraestructura;
+
+namespace EtiquetaPro.Formularios.Captura
+{
+    public partial class FormCaptura : MetroForm
+    {
+        private DatabaseHelper _dbEtiquetaPro;
+        private DatabaseHelper _dbReporteo;
+        private long _idJornadaActual = 0;
+        private int _versionActual = 0;
+
+        public FormCaptura()
+        {
+            InitializeComponent();
+            _dbEtiquetaPro = new DatabaseHelper(ConnectionProvider.CadenaEtiquetaPro());
+            _dbReporteo = new DatabaseHelper(ConnectionProvider.CadenaReporteo());
+        }
+
+        private void FormCaptura_Load(object sender, EventArgs e)
+        {
+            if (!Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.ETIQUETA_CREAR))
+            {
+                MessageBox.Show("No tiene permisos para capturar etiquetas.", "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+
+            if (!ValidarJornadaAbierta())
+            {
+                this.Close();
+                return;
+            }
+
+            CargarCatalogos();
+            LimpiarFormulario();
+        }
+
+        private bool ValidarJornadaAbierta()
+        {
+            try
+            {
+                _dbEtiquetaPro.ExecuteScalarInt("SELECT public.fn_cerrar_jornadas_vencidas()");
+                string query = "SELECT id_jornada FROM public.jornada WHERE estado = 'ABIERTA' LIMIT 1";
+                var dt = _dbEtiquetaPro.ExecuteSelectQuery(query);
+
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    _idJornadaActual = Convert.ToInt64(dt.Rows[0]["id_jornada"]);
+                    return true;
+                }
+                else
+                {
+                    MessageBox.Show("No hay ninguna jornada abierta.\nDebes abrir un turno antes de capturar etiquetas.", "Jornada Cerrada", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al validar jornada: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        private void CargarCatalogos()
+        {
+            try
+            {
+                // 1. Cargar OPs desde Reporteo
+                string qOPs = "SELECT DISTINCT \"Orden_Produccion\" FROM public.\"Detalles_OP\" WHERE \"Orden_Produccion\" IS NOT NULL ORDER BY \"Orden_Produccion\"";
+                var dtOPs = _dbReporteo.ExecuteSelectQuery(qOPs);
+                cmbOP.DataSource = dtOPs;
+                cmbOP.DisplayMember = "Orden_Produccion";
+                cmbOP.ValueMember = "Orden_Produccion";
+
+                // 2. Cargar Usuarios desde Reporteo (Filtrados por Nivel)
+                string qUsuarios = "SELECT \"ID_User\", \"Usuario\", \"Nivel\" FROM public.\"Usuarios\" WHERE \"Activo\" = true ORDER BY \"Usuario\"";
+                var dtUsuarios = _dbReporteo.ExecuteSelectQuery(qUsuarios);
+
+                DataView dvJefes = new DataView(dtUsuarios);
+                dvJefes.RowFilter = "Nivel = 'Jefe de Turno'";
+                cmbJefeTurno.DataSource = dvJefes;
+                cmbJefeTurno.DisplayMember = "Usuario";
+                cmbJefeTurno.ValueMember = "ID_User";
+
+                DataView dvCoord = new DataView(dtUsuarios);
+                dvCoord.RowFilter = "Nivel = 'Calidad'";
+                cmbCoordinador.DataSource = dvCoord;
+                cmbCoordinador.DisplayMember = "Usuario";
+                cmbCoordinador.ValueMember = "ID_User";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar catálogos: " + ex.Message);
+            }
+        }
+
+        private void LimpiarFormulario()
+        {
+            txtLote.Text = "";
+            cmbOP.SelectedIndex = -1;
+            numCajon.Value = 1;
+            numKg.Value = 0;
+            numHumedad.Value = 0;
+            dtpFechaElaboracion.Value = DateTime.Today;
+            txtComentarios.Text = "";
+
+            chkVerde.Checked = false;
+            chkDetector.Checked = false;
+            chkInsp.Checked = false;
+            chkFEspec.Checked = false;
+            chkRechazo.Checked = false;
+
+            _versionActual = 0;
+            txtLote.Focus();
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarFormulario();
+        }
+
+        private void btnGuardar_Click(object sender, EventArgs e)
+        {
+            // --- VALIDACIÓN DE CAMPOS OBLIGATORIOS ---
+            if (string.IsNullOrWhiteSpace(txtLote.Text) || cmbOP.SelectedValue == null ||
+                cmbJefeTurno.SelectedValue == null || cmbCoordinador.SelectedValue == null)
+            {
+                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Coordinador son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (numKg.Value <= 0)
+            {
+                MessageBox.Show("La cantidad debe ser mayor a cero.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // --- VALIDACIÓN DE CALIDAD ---
+            int cantidad = 0;
+            if (chkVerde.Checked) cantidad++;
+            if (chkRechazo.Checked) cantidad++;
+            if (chkDetector.Checked) cantidad++;
+            if (chkInsp.Checked) cantidad++;
+            if (chkFEspec.Checked) cantidad++;
+
+            if (cantidad == 0)
+            {
+                MessageBox.Show("Debes seleccionar al menos un estatus de calidad.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (chkVerde.Checked && (chkRechazo.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
+            {
+                MessageBox.Show("El estatus VERDE (Aprobado) es excluyente. No puedes combinarlo con otros.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (chkRechazo.Checked && (chkVerde.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
+            {
+                MessageBox.Show("El estatus RECHAZO (Rojo) es excluyente. No puedes combinarlo con otros.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                // 1. CREAR EL BORRADOR EN LA BASE DE DATOS
+                // Esto nos generará el folio (ej. PL-2026-000001) y el ID de la etiqueta.
+                long idEtiqueta = Convert.ToInt64(_dbEtiquetaPro.ExecuteScalarInt(
+                    "SELECT public.fn_crear_borrador(@id_jornada, @id_usuario)",
+                    new NpgsqlParameter[]
+                    {
+                        new NpgsqlParameter("@id_jornada", _idJornadaActual),
+                        new NpgsqlParameter("@id_usuario", Sesion.Actual.IdUsuario)
+                    }));
+
+                // Arreglo de IDs de Calidad
+                var calidades = new System.Collections.Generic.List<short>();
+                if (chkVerde.Checked) calidades.Add(1);
+                if (chkDetector.Checked) calidades.Add(2);
+                if (chkInsp.Checked) calidades.Add(3);
+                if (chkFEspec.Checked) calidades.Add(4);
+                if (chkRechazo.Checked) calidades.Add(5);
+
+                short[] arrayCalidades = calidades.ToArray();
+
+                // 2. GUARDAR LOS DATOS EN EL BORRADOR CREADO
+                string query = @"SELECT public.fn_guardar_etiqueta(
+                    @id_etiqueta, @version, @lote, @op, @cajon, @kg, @humedad, @fecha, 
+                    @id_jefe, @nombre_jefe, @id_coord, @nombre_coord, @comentarios, 
+                    @calidades, @motivo, @id_usuario)";
+
+                var p = new NpgsqlParameter[]
+                {
+                    new NpgsqlParameter("@id_etiqueta", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = idEtiqueta }, // <-- Usamos el ID recién creado
+                    new NpgsqlParameter("@version", NpgsqlTypes.NpgsqlDbType.Integer) { Value = _versionActual },
+                    new NpgsqlParameter("@lote", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = txtLote.Text.Trim().ToUpper() },
+                    new NpgsqlParameter("@op", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbOP.Text },
+                    new NpgsqlParameter("@cajon", NpgsqlTypes.NpgsqlDbType.Integer) { Value = (int)numCajon.Value },
+                    new NpgsqlParameter("@kg", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numKg.Value },
+                    new NpgsqlParameter("@humedad", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numHumedad.Value },
+                    new NpgsqlParameter("@fecha", NpgsqlTypes.NpgsqlDbType.Date) { Value = dtpFechaElaboracion.Value.Date },
+                    new NpgsqlParameter("@id_jefe", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbJefeTurno.SelectedValue },
+                    new NpgsqlParameter("@nombre_jefe", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbJefeTurno.Text },
+                    new NpgsqlParameter("@id_coord", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbCoordinador.SelectedValue },
+                    new NpgsqlParameter("@nombre_coord", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbCoordinador.Text },
+                    new NpgsqlParameter("@comentarios", NpgsqlTypes.NpgsqlDbType.Text) { Value = string.IsNullOrWhiteSpace(txtComentarios.Text) ? (object)DBNull.Value : txtComentarios.Text.Trim() },
+                    new NpgsqlParameter("@calidades", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Smallint) { Value = arrayCalidades },
+                    new NpgsqlParameter("@motivo", NpgsqlTypes.NpgsqlDbType.Text) { Value = DBNull.Value },
+                    new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
+                };
+
+                int nuevaVersion = _dbEtiquetaPro.ExecuteScalarInt(query, p);
+
+                // --- OBTENER EL FOLIO RECIÉN CREADO ---
+                string folioGenerado = "";
+                string qFolio = "SELECT folio FROM public.etiqueta WHERE id_etiqueta = @id";
+                var dtFolio = _dbEtiquetaPro.ExecuteSelectQuery(qFolio, new NpgsqlParameter[] { new NpgsqlParameter("@id", idEtiqueta) });
+                if (dtFolio != null && dtFolio.Rows.Count > 0)
+                {
+                    folioGenerado = dtFolio.Rows[0]["folio"].ToString();
+                }
+                // --------------------------------------
+
+                // 3. Mandar a Imprimir (Le pasamos el folio)
+                ImprimirEtiqueta(folioGenerado);
+
+                MessageBox.Show($"¡Etiqueta guardada exitosamente!\nFolio: {folioGenerado}", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                LimpiarFormulario();
+            }
+            catch (Exception ex)
+            {
+                string errorReal = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                MessageBox.Show("Error al guardar etiqueta:\n\n" + errorReal, "Error de Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // --- LÓGICA DE IMPRESIÓN ---
+        private void ImprimirEtiqueta(string folio)
+        {
+            PrintDocument pd = new PrintDocument();
+            pd.DefaultPageSettings.PaperSize = new PaperSize("Etiqueta", 600, 450);
+            pd.DefaultPageSettings.Landscape = false;
+
+            pd.PrintPage += (s, ev) =>
+            {
+                Graphics g = ev.Graphics;
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+
+                // Fuentes
+                Font fontTitulo = new Font("Arial", 16, FontStyle.Bold);
+                Font fontTexto = new Font("Arial", 10, FontStyle.Regular);
+                Font fontTextoBold = new Font("Arial", 10, FontStyle.Bold);
+                Font fontCalidad = new Font("Arial", 12, FontStyle.Bold);
+                Brush brushNegro = Brushes.Black;
+                Brush brushBlanco = Brushes.White;
+                Pen penLinea = new Pen(Color.Black, 1);
+
+                // Formato para texto dentro de rectángulos
+                StringFormat sfLeft = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter };
+                StringFormat sfCenter = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+
+                // Márgenes y dimensiones
+                float margenX = 20;
+                float margenY = 20;
+                float anchoTotal = 550;
+                float anchoDerecha = 120;
+                float anchoIzquierda = anchoTotal - anchoDerecha;
+
+                // --- DIBUJO DEL ENCABEZADO (FOLIO) ---
+                Rectangle rectFolio = new Rectangle((int)(margenX + anchoIzquierda), (int)margenY, (int)anchoDerecha, 30);
+                g.DrawRectangle(penLinea, rectFolio);
+                g.DrawString("Folio: " + folio, fontTextoBold, Brushes.Red, rectFolio, sfCenter);
+
+                float y = margenY + 30;
+
+                // --- DIBUJO DE LA CUADRÍCULA PRINCIPAL ---
+
+                // Fila 1: Lote
+                Rectangle rectLote = new Rectangle((int)margenX, (int)y, (int)anchoIzquierda, 50);
+                g.DrawRectangle(penLinea, rectLote);
+                g.DrawString("No. LOTE:  " + txtLote.Text.ToUpper(), fontTitulo, brushNegro, rectLote, sfLeft);
+
+                // Recuadro de Color (Derecha)
+                Rectangle rectColor = new Rectangle((int)(margenX + anchoIzquierda), (int)y, (int)anchoDerecha, 150);
+                Color colorFondo = Color.White;
+
+                // --- LÓGICA DE TEXTOS MÚLTIPLES PARA CALIDAD ---
+                string textoCalidad = "";
+                if (chkVerde.Checked) { colorFondo = Color.ForestGreen; textoCalidad = "APROBADO"; }
+                else if (chkRechazo.Checked) { colorFondo = Color.Firebrick; textoCalidad = "RECHAZO"; }
+                else
+                {
+                    // Si no es verde ni rojo, es amarillo. Concatenamos los que estén seleccionados.
+                    colorFondo = Color.Khaki;
+                    System.Collections.Generic.List<string> estatus = new System.Collections.Generic.List<string>();
+                    if (chkDetector.Checked) estatus.Add("DETECTOR");
+                    if (chkInsp.Checked) estatus.Add("INSPECCIÓN");
+                    if (chkFEspec.Checked) estatus.Add("F. ESPEC");
+                    textoCalidad = string.Join("\n", estatus); // Los unimos con un salto de línea
+                }
+
+                g.FillRectangle(new SolidBrush(colorFondo), rectColor);
+                g.DrawRectangle(penLinea, rectColor);
+
+                Brush brushCalidad = (chkVerde.Checked || chkRechazo.Checked) ? brushBlanco : brushNegro;
+
+                // Usamos un StringFormat diferente para permitir múltiples líneas
+                StringFormat sfMultiLine = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+                g.DrawString(textoCalidad, fontCalidad, brushCalidad, rectColor, sfMultiLine);
+
+                y += 50;
+
+                // Fila 2: Producto, Cantidad
+                float anchoCol1 = anchoIzquierda / 2;
+                float anchoCol2 = anchoIzquierda - anchoCol1;
+
+                Rectangle rectProd = new Rectangle((int)margenX, (int)y, (int)anchoCol1, 40);
+                Rectangle rectCant = new Rectangle((int)(margenX + anchoCol1), (int)y, (int)anchoCol2, 40);
+
+                g.DrawRectangle(penLinea, rectProd);
+                g.DrawString("PRODUCTO:  " + cmbOP.Text, fontTextoBold, brushNegro, rectProd, sfLeft);
+
+                g.DrawRectangle(penLinea, rectCant);
+                g.DrawString("CANTIDAD:  " + numKg.Value.ToString("0.00") + " Kg", fontTextoBold, brushNegro, rectCant, sfLeft);
+
+                y += 40;
+
+                // Fila 3: Cajón, Humedad
+                Rectangle rectCajon = new Rectangle((int)margenX, (int)y, (int)anchoCol1, 40);
+                Rectangle rectHum = new Rectangle((int)(margenX + anchoCol1), (int)y, (int)anchoCol2, 40);
+
+                g.DrawRectangle(penLinea, rectCajon);
+                g.DrawString("No. CAJÓN:  " + numCajon.Value.ToString(), fontTextoBold, brushNegro, rectCajon, sfLeft);
+
+                g.DrawRectangle(penLinea, rectHum);
+                g.DrawString("HUMEDAD:  " + numHumedad.Value.ToString("0.00") + " %", fontTextoBold, brushNegro, rectHum, sfLeft);
+
+                y += 40;
+
+                // Fila 4: Fecha, Turno
+                Rectangle rectFecha = new Rectangle((int)margenX, (int)y, (int)anchoCol1, 40);
+                Rectangle rectTurno = new Rectangle((int)(margenX + anchoCol1), (int)y, (int)anchoCol2, 40);
+
+                g.DrawRectangle(penLinea, rectFecha);
+                g.DrawString("FECHA ELAB:  " + dtpFechaElaboracion.Value.ToString("dd/MM/yyyy"), fontTextoBold, brushNegro, rectFecha, sfLeft);
+
+                g.DrawRectangle(penLinea, rectTurno);
+                g.DrawString("TURNO:  1", fontTextoBold, brushNegro, rectTurno, sfLeft);
+
+                y += 40;
+
+                // Fila 5: Jefe Turno, Coordinador
+                Rectangle rectJefe = new Rectangle((int)margenX, (int)y, (int)anchoCol1, 40);
+                Rectangle rectCoord = new Rectangle((int)(margenX + anchoCol1), (int)y, (int)anchoCol2, 40);
+
+                g.DrawRectangle(penLinea, rectJefe);
+                g.DrawString("JEFE TURNO:  " + cmbJefeTurno.Text, fontTextoBold, brushNegro, rectJefe, sfLeft);
+
+                g.DrawRectangle(penLinea, rectCoord);
+                g.DrawString("COORDINADOR:  " + cmbCoordinador.Text, fontTextoBold, brushNegro, rectCoord, sfLeft);
+
+                y += 40;
+
+                // Fila 6: Comentarios (Única definición)
+                Rectangle rectComentarios = new Rectangle((int)margenX, (int)y, (int)anchoIzquierda, 50);
+                g.DrawRectangle(penLinea, rectComentarios);
+
+                StringFormat sfTop = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Near, Trimming = StringTrimming.EllipsisCharacter };
+                g.DrawString("COMENTARIOS:  " + txtComentarios.Text, fontTexto, brushNegro, rectComentarios, sfTop);
+
+                // --- NUEVO: RECUADRO BLANCO PARA CERRAR LA ETIQUETA ESTÉTICAMENTE ---
+                float inicioBlancoY = margenY + 30 + 150;
+                float altoBlanco = y - inicioBlancoY;
+
+                Rectangle rectBlancoDerecha = new Rectangle((int)(margenX + anchoIzquierda), (int)inicioBlancoY, (int)anchoDerecha, (int)(altoBlanco + 50));
+                g.FillRectangle(brushBlanco, rectBlancoDerecha);
+                g.DrawRectangle(penLinea, rectBlancoDerecha);
+                // --------------------------------------------------------------------
+
+                // --- DIBUJO DE LA SECCIÓN INFERIOR (FIRMAS) ---
+                y += 60;
+                float anchoFirma = (anchoTotal) / 4;
+                string[] firmas = { "ENTREGADO POR PRODUCCIÓN", "VALIDADO POR CALIDAD", "FECHA DE ENTREGA A ALMACÉN", "RECIBIDO POR ALMACÉN" };
+
+                for (int i = 0; i < 4; i++)
+                {
+                    Rectangle rectFirma = new Rectangle((int)(margenX + (i * anchoFirma)), (int)y, (int)anchoFirma, 50);
+                    g.DrawRectangle(penLinea, rectFirma);
+
+                    StringFormat sfTopCenter = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Near };
+                    g.DrawString(firmas[i], new Font("Arial", 7, FontStyle.Bold), brushNegro, rectFirma, sfTopCenter);
+                }
+            };
+
+            // Mostrar vista previa antes de imprimir
+            PrintPreviewDialog preview = new PrintPreviewDialog();
+            preview.Document = pd;
+            preview.ShowDialog();
+        }
+    }
+}

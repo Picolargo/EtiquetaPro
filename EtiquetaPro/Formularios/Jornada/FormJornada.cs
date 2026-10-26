@@ -1,0 +1,215 @@
+﻿using System;
+using System.Data;
+using System.Drawing;
+using System.Windows.Forms;
+using MetroFramework.Forms;
+using Npgsql;
+using EtiquetaPro.Infraestructura;
+
+namespace EtiquetaPro.Formularios.Jornada
+{
+    public partial class FormJornada : MetroForm
+    {
+        private DatabaseHelper _db;
+        private long _idJornadaActual = 0;
+
+        public FormJornada()
+        {
+            InitializeComponent();
+            _db = new DatabaseHelper();
+        }
+
+        private void FormJornada_Load(object sender, EventArgs e)
+        {
+            if (!Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.JORNADA_ABRIR))
+            {
+                MessageBox.Show("No tiene permisos para gestionar jornadas.", "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+
+            CargarTurnos();
+            CargarJornadaActual();
+        }
+
+        private void CargarTurnos()
+        {
+            try
+            {
+                string query = "SELECT id_turno, nombre, hora_inicio, hora_fin FROM public.turno_catalogo ORDER BY id_turno";
+                var dt = _db.ExecuteSelectQuery(query);
+                cmbTurno.DataSource = dt;
+                cmbTurno.DisplayMember = "nombre";
+                cmbTurno.ValueMember = "id_turno";
+
+                TimeSpan horaActual = DateTime.Now.TimeOfDay;
+                int turnoSugerido = -1;
+
+                foreach (DataRow row in dt.Rows)
+                {
+                    TimeSpan inicio = (TimeSpan)row["hora_inicio"];
+                    TimeSpan fin = (TimeSpan)row["hora_fin"];
+
+                    if (fin < inicio)
+                    {
+                        if (horaActual >= inicio || horaActual <= fin) { turnoSugerido = Convert.ToInt32(row["id_turno"]); break; }
+                    }
+                    else
+                    {
+                        if (horaActual >= inicio && horaActual <= fin) { turnoSugerido = Convert.ToInt32(row["id_turno"]); break; }
+                    }
+                }
+
+                if (turnoSugerido != -1) cmbTurno.SelectedValue = turnoSugerido;
+                else cmbTurno.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar turnos: " + ex.Message);
+            }
+        }
+
+        private void CargarJornadaActual()
+        {
+            try
+            {
+                _db.ExecuteScalarInt("SELECT public.fn_cerrar_jornadas_vencidas()");
+
+                string query = @"SELECT id_jornada, id_turno, fecha_operativa, inicio_real, fin_real, estado 
+                                 FROM public.jornada 
+                                 WHERE estado = 'ABIERTA' LIMIT 1";
+                var dt = _db.ExecuteSelectQuery(query);
+
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    var row = dt.Rows[0];
+                    _idJornadaActual = Convert.ToInt64(row["id_jornada"]);
+
+                    lblEstadoJornada.Text = "JORNADA ABIERTA";
+                    lblEstadoJornada.ForeColor = Color.Green;
+
+                    lblDetalleJornada.Text = $"Fecha: {Convert.ToDateTime(row["fecha_operativa"]).ToString("dd/MM/yyyy")}\n" +
+                                             $"Inicio: {Convert.ToDateTime(row["inicio_real"]).ToLocalTime().ToString("hh:mm tt")}\n" +
+                                             $"Fin estimado: {Convert.ToDateTime(row["fin_real"]).ToLocalTime().ToString("hh:mm tt")}";
+
+                    btnAbrirJornada.Enabled = false;
+                    cmbTurno.Enabled = false;
+                    btnEditarHorario.Enabled = true;
+                }
+                else
+                {
+                    _idJornadaActual = 0;
+                    lblEstadoJornada.Text = "SIN JORNADA ABIERTA";
+                    lblEstadoJornada.ForeColor = Color.Red;
+                    lblDetalleJornada.Text = "No hay ningún turno en curso. Abre una jornada para empezar a capturar.";
+
+                    btnAbrirJornada.Enabled = true;
+                    cmbTurno.Enabled = true;
+                    btnEditarHorario.Enabled = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al consultar jornada: " + ex.Message);
+            }
+        }
+
+        private void btnAbrirJornada_Click(object sender, EventArgs e)
+        {
+            if (cmbTurno.SelectedValue == null)
+            {
+                MessageBox.Show("Selecciona un turno primero.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            short idTurno = Convert.ToInt16(cmbTurno.SelectedValue);
+
+            try
+            {
+                string qTurno = "SELECT nombre, hora_inicio, hora_fin, cruza_medianoche FROM public.turno_catalogo WHERE id_turno = @id";
+                var dtTurno = _db.ExecuteSelectQuery(qTurno, new NpgsqlParameter[] { new NpgsqlParameter("@id", idTurno) });
+
+                if (dtTurno != null && dtTurno.Rows.Count > 0)
+                {
+                    string nombreTurno = dtTurno.Rows[0]["nombre"].ToString();
+                    TimeSpan horaInicioTurno = (TimeSpan)dtTurno.Rows[0]["hora_inicio"];
+                    TimeSpan horaFinTurno = (TimeSpan)dtTurno.Rows[0]["hora_fin"];
+                    bool cruzaMedianoche = Convert.ToBoolean(dtTurno.Rows[0]["cruza_medianoche"]);
+                    TimeSpan horaActual = DateTime.Now.TimeOfDay;
+
+                    bool turnoVencido = false;
+                    if (!cruzaMedianoche)
+                    {
+                        if (horaActual > horaFinTurno) turnoVencido = true;
+                    }
+                    else
+                    {
+                        if (horaActual > horaFinTurno && horaActual < horaInicioTurno) turnoVencido = true;
+                    }
+
+                    if (turnoVencido)
+                    {
+                        MessageBox.Show($"No se puede abrir el turno \"{nombreTurno}\" porque su horario ya terminó.\n\n" +
+                                        $"Horario: {horaInicioTurno.ToString(@"hh\:mm")} a {horaFinTurno.ToString(@"hh\:mm")}\n" +
+                                        $"Hora actual: {horaActual.ToString(@"hh\:mm")}", "Turno Vencido", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                        return;
+                    }
+                }
+
+                string query = "SELECT public.fn_abrir_jornada(@id_turno, @id_usuario, NULL, NULL)";
+                var p = new NpgsqlParameter[]
+                {
+                    new NpgsqlParameter("@id_turno", NpgsqlTypes.NpgsqlDbType.Smallint) { Value = idTurno },
+                    new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
+                };
+
+                _db.ExecuteScalarInt(query, p);
+
+                MessageBox.Show("Jornada abierta exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                CargarJornadaActual();
+            }
+            catch (Exception ex)
+            {
+                string errorReal = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                MessageBox.Show("Error al abrir jornada:\n\n" + errorReal, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // --- EDITAR HORARIO ---
+        private void btnEditarHorario_Click(object sender, EventArgs e)
+        {
+            if (_idJornadaActual == 0) return;
+
+            try
+            {
+                // Obtenemos los datos actuales de la jornada
+                string qDatos = "SELECT fecha_operativa, inicio_real FROM public.jornada WHERE id_jornada = @id";
+                var dt = _db.ExecuteSelectQuery(qDatos, new NpgsqlParameter[] { new NpgsqlParameter("@id", _idJornadaActual) });
+
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    DateTime fechaOp = Convert.ToDateTime(dt.Rows[0]["fecha_operativa"]);
+                    DateTime inicioReal = Convert.ToDateTime(dt.Rows[0]["inicio_real"]).ToLocalTime();
+
+                    using (var frm = new FormEditarHorario(_idJornadaActual, fechaOp, inicioReal))
+                    {
+                        if (frm.ShowDialog(this) == DialogResult.OK)
+                        {
+                            MessageBox.Show("Horario actualizado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            CargarJornadaActual(); // Recargamos para ver la nueva hora
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al abrir editor de horario: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}
