@@ -115,6 +115,7 @@
             this.btnMenuAlmacen.TabIndex = 4;
             this.btnMenuAlmacen.Text = "Revisión Almacén";
             this.btnMenuAlmacen.UseSelectable = true;
+            this.btnMenuAlmacen.Click += new System.EventHandler(this.btnMenuAlmacen_Click);
             // 
             // btnMenuConsulta
             // 

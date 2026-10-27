@@ -148,6 +148,24 @@
     <Compile Include="Formularios\Administracion\FormMotivoDialog.Designer.cs">
       <DependentUpon>FormMotivoDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\Almacen\FormDevolucionDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Almacen\FormDevolucionDialog.Designer.cs">
+      <DependentUpon>FormDevolucionDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Almacen\FormRevisionTurno.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Almacen\FormRevisionTurno.Designer.cs">
+      <DependentUpon>FormRevisionTurno.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Almacen\FormTurnosAlmacen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Almacen\FormTurnosAlmacen.Designer.cs">
+      <DependentUpon>FormTurnosAlmacen.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\Captura\FormCaptura.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -209,6 +227,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Administracion\FormCalidadDialog.resx">
       <DependentUpon>FormCalidadDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Almacen\FormRevisionTurno.resx">
+      <DependentUpon>FormRevisionTurno.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Captura\FormCaptura.resx">
       <DependentUpon>FormCaptura.cs</DependentUpon>

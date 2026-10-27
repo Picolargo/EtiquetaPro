@@ -136,5 +136,13 @@ namespace EtiquetaPro
                 frm.ShowDialog(this);
             }
         }
+
+        private void btnMenuAlmacen_Click(object sender, EventArgs e)
+        {
+            using (var frm = new EtiquetaPro.Formularios.Almacen.FormTurnosAlmacen())
+            {
+                frm.ShowDialog(this);
+            }
+        }
     }
 }

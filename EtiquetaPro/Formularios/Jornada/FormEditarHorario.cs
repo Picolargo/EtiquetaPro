@@ -25,7 +25,7 @@ namespace EtiquetaPro.Formularios.Jornada
 
         private void FormEditarHorario_Load(object sender, EventArgs e)
         {
-            lblInfoJornada.Text = $"Extendiendo jornada del día: {_fechaOperativa:dd/MM/yyyy}\nInició a las: {_horaInicioReal:HH:mm}";
+            lblInfoJornada.Text = $"Cambiando jornada del día: {_fechaOperativa:dd/MM/yyyy}\nInició a las: {_horaInicioReal:HH:mm}";
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
