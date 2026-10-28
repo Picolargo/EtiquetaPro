@@ -9,6 +9,7 @@
         private MetroFramework.Controls.MetroButton btnMenuInicio;
         private MetroFramework.Controls.MetroButton btnMenuJornada;
         private MetroFramework.Controls.MetroButton btnMenuCaptura;
+        private MetroFramework.Controls.MetroButton btnMenuCorrecciones;
         private MetroFramework.Controls.MetroButton btnMenuConsulta;
         private MetroFramework.Controls.MetroButton btnMenuAlmacen;
         private MetroFramework.Controls.MetroButton btnMenuEntregas;
@@ -44,6 +45,7 @@
             this.btnMenuAlmacen = new MetroFramework.Controls.MetroButton();
             this.btnMenuConsulta = new MetroFramework.Controls.MetroButton();
             this.btnMenuCaptura = new MetroFramework.Controls.MetroButton();
+            this.btnMenuCorrecciones = new MetroFramework.Controls.MetroButton();
             this.btnMenuJornada = new MetroFramework.Controls.MetroButton();
             this.btnMenuInicio = new MetroFramework.Controls.MetroButton();
             this.pnlStatus = new System.Windows.Forms.Panel();
@@ -60,12 +62,13 @@
             // 
             // pnlMenu
             // 
-            this.pnlMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            this.pnlMenu.BackColor = System.Drawing.Color.White;
             this.pnlMenu.Controls.Add(this.btnMenuAdmin);
             this.pnlMenu.Controls.Add(this.btnMenuReportes);
             this.pnlMenu.Controls.Add(this.btnMenuEntregas);
             this.pnlMenu.Controls.Add(this.btnMenuAlmacen);
             this.pnlMenu.Controls.Add(this.btnMenuConsulta);
+            this.pnlMenu.Controls.Add(this.btnMenuCorrecciones);
             this.pnlMenu.Controls.Add(this.btnMenuCaptura);
             this.pnlMenu.Controls.Add(this.btnMenuJornada);
             this.pnlMenu.Controls.Add(this.btnMenuInicio);
@@ -138,6 +141,17 @@
             this.btnMenuCaptura.Text = "Captura de Etiquetas";
             this.btnMenuCaptura.UseSelectable = true;
             this.btnMenuCaptura.Click += new System.EventHandler(this.btnMenuCaptura_Click);
+            // 
+            // btnMenuCorrecciones
+            // 
+            this.btnMenuCorrecciones.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnMenuCorrecciones.Location = new System.Drawing.Point(0, 400);
+            this.btnMenuCorrecciones.Name = "btnMenuCorrecciones";
+            this.btnMenuCorrecciones.Size = new System.Drawing.Size(200, 50);
+            this.btnMenuCorrecciones.TabIndex = 8;
+            this.btnMenuCorrecciones.Text = "Correcciones de Etiquetas";
+            this.btnMenuCorrecciones.UseSelectable = true;
+            this.btnMenuCorrecciones.Click += new System.EventHandler(this.btnMenuCorrecciones_Click);
             // 
             // btnMenuJornada
             // 
@@ -251,5 +265,7 @@
             this.ResumeLayout(false);
 
         }
+
+        
     }
 }

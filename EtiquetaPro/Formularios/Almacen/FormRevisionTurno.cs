@@ -177,74 +177,85 @@ namespace EtiquetaPro.Formularios.Almacen
                 return;
             }
 
-            if (gridPendientes.CurrentRow == null)
+            // 1. Recolectar todas las filas seleccionadas con el checkbox
+            var filasSeleccionadas = new List<DataGridViewRow>();
+            foreach (DataGridViewRow row in gridPendientes.Rows)
             {
-                MessageBox.Show("Selecciona una etiqueta para rechazar.", "Aviso",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (row.IsNewRow) continue;
+                if (Convert.ToBoolean(row.Cells["chkSeleccionada"].Value))
+                {
+                    filasSeleccionadas.Add(row);
+                }
             }
-            if (gridPendientes.CurrentRow == null)
+
+            // 2. Validar que haya al menos una
+            if (filasSeleccionadas.Count == 0)
             {
-                MessageBox.Show("Selecciona una etiqueta para rechazar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Selecciona al menos una etiqueta (usando la columna 'OK') para rechazar.",
+                    "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var fila = gridPendientes.CurrentRow;
-            long idEtiqueta = (long)fila.Tag;
-            string folio = fila.Cells["folio"].Value.ToString();
-            int version = _versiones[idEtiqueta];
+            // 3. Pedir el motivo de devolución (solo una vez para todas)
+            // Usamos el folio de la primera para mostrar en el diálogo, o un mensaje general
+            string mensajeDialogo = filasSeleccionadas.Count == 1
+                ? filasSeleccionadas[0].Cells["folio"].Value.ToString()
+                : $"{filasSeleccionadas.Count} etiquetas";
 
-            using (var dlg = new FormDevolucionDialog(folio))
+            using (var dlg = new FormDevolucionDialog(mensajeDialogo))
             {
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
 
-                try
-                {
-                    // Llamada a la función PL/pgSQL
-                    _db.ExecuteNonQuery(
-                        "SELECT public.fn_devolver_etiqueta(@id, @ver, @motivo, @detalle, @usuario)",
-                        new[]
-                        {
-                            new NpgsqlParameter("@id", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = idEtiqueta },
-                            new NpgsqlParameter("@ver", NpgsqlTypes.NpgsqlDbType.Integer) { Value = version },
-                            new NpgsqlParameter("@motivo", NpgsqlTypes.NpgsqlDbType.Smallint) { Value = dlg.IdMotivo },
-                            new NpgsqlParameter("@detalle", NpgsqlTypes.NpgsqlDbType.Text) { Value = (object)dlg.Detalle ?? DBNull.Value },
-                            new NpgsqlParameter("@usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
-                        });
+                int exitosas = 0;
+                List<string> errores = new List<string>();
 
-                    MessageBox.Show($"Etiqueta {folio} devuelta al supervisor.", "Devolución registrada",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    CargarPendientes();
-                }
-                catch (PostgresException pgEx)
+                // 4. Procesar cada etiqueta en un bucle
+                foreach (var fila in filasSeleccionadas)
                 {
-                    string msg;
-                    switch (pgEx.SqlState)
+                    long idEtiqueta = (long)fila.Tag;
+                    string folio = fila.Cells["folio"].Value.ToString();
+                    int version = _versiones[idEtiqueta];
+
+                    try
                     {
-                        case "EP003":
-                            msg = "La etiqueta cambió de versión. Refresca la lista y reintenta.";
-                            break;
-                        case "EP005":
-                            msg = "La etiqueta ya no está pendiente de revisión.";
-                            break;
-                        case "EP001":
-                            msg = "La jornada no está CERRADA.";
-                            break;
-                        case "EP007":
-                            msg = "El motivo requiere detalle.";
-                            break;
-                        default:
-                            msg = pgEx.MessageText;
-                            break;
+                        _db.ExecuteNonQuery(
+                            "SELECT public.fn_devolver_etiqueta(@id, @ver, @motivo, @detalle, @usuario)",
+                            new[]
+                            {
+                                new NpgsqlParameter("@id", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = idEtiqueta },
+                                new NpgsqlParameter("@ver", NpgsqlTypes.NpgsqlDbType.Integer) { Value = version },
+                                new NpgsqlParameter("@motivo", NpgsqlTypes.NpgsqlDbType.Smallint) { Value = dlg.IdMotivo },
+                                new NpgsqlParameter("@detalle", NpgsqlTypes.NpgsqlDbType.Text) { Value = (object)dlg.Detalle ?? DBNull.Value },
+                                new NpgsqlParameter("@usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
+                            });
+
+                        exitosas++;
                     }
-                    MessageBox.Show($"No se pudo devolver ({pgEx.SqlState}):\n{msg}", "Error",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    catch (PostgresException pgEx)
+                    {
+                        errores.Add($"Etiqueta {folio}: {pgEx.MessageText} (Código: {pgEx.SqlState})");
+                    }
+                    catch (Exception ex)
+                    {
+                        errores.Add($"Etiqueta {folio}: {ex.Message}");
+                    }
                 }
-                catch (Exception ex)
+
+                // 5. Mostrar resultado final
+                if (errores.Count == 0)
                 {
-                    MessageBox.Show("Error inesperado: " + ex.Message, "Error",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Se devolvieron correctamente {exitosas} etiqueta(s) al Supervisor.",
+                        "Devolución exitosa", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
+                else
+                {
+                    string msgError = $"Se devolvieron {exitosas} etiqueta(s), pero ocurrieron los siguientes errores:\n\n"
+                                      + string.Join("\n", errores);
+                    MessageBox.Show(msgError, "Resultado de la devolución", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+
+                // 6. Refrescar el grid
+                CargarPendientes();
             }
         }
 

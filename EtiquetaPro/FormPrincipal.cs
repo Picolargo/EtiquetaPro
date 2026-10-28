@@ -7,6 +7,9 @@ namespace EtiquetaPro
 {
     public partial class FormPrincipal : MetroForm, IPrincipalHost
     {
+        // TIMER PARA CIERRE AUTOMÁTICO DE JORNADAS
+        private System.Windows.Forms.Timer _timerJornadas;
+        private readonly DatabaseHelper _db = new DatabaseHelper();
         public FormPrincipal()
         {
             InitializeComponent();
@@ -31,6 +34,35 @@ namespace EtiquetaPro
             ConfigurarMenuPorPermisos();
             //Refrescar el estado de la jornada al iniciar
             RefrescarJornada();
+            // 🔥 INICIALIZAR TIMER DE CIERRE DE JORNADAS
+            _timerJornadas = new System.Windows.Forms.Timer();
+            _timerJornadas.Interval = 60000; // 60,000 milisegundos = 1 minuto
+            _timerJornadas.Tick += TimerJornadas_Tick;
+            _timerJornadas.Start();
+        }
+        private async void TimerJornadas_Tick(object sender, EventArgs e)
+        {
+            // Lo ejecutamos en un hilo separado para no congelar la UI principal
+            await System.Threading.Tasks.Task.Run(() =>
+            {
+                try
+                {
+                    _db.ExecuteScalarInt("SELECT public.fn_cerrar_jornadas_vencidas()");
+
+                    // Opcional: Si quieres que la etiqueta de "Jornada: Turno X" 
+                    // se actualice en tiempo real si se acaba de cerrar.
+                    this.BeginInvoke((MethodInvoker)delegate
+                    {
+                        // Esto ya se ejecuta en el hilo de UI de forma segura
+                        RefrescarJornada();
+                    });
+                }
+                catch (Exception ex)
+                {
+                    // Silencioso para no molestar al usuario con MessageBox cada minuto
+                    System.Diagnostics.Debug.WriteLine("Error en timer de jornadas: " + ex.Message);
+                }
+            });
         }
 
         private void ConfigurarMenuPorPermisos()
@@ -45,6 +77,7 @@ namespace EtiquetaPro
             btnMenuEntregas.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ENTREGA_CONSULTAR);
             btnMenuReportes.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.REPORTE_VER);
             btnMenuConsulta.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_CONSULTAR);
+            btnMenuCorrecciones.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_EDITAR);
         }
 
         // =========================================================
@@ -81,6 +114,8 @@ namespace EtiquetaPro
             try
             {
                 DatabaseHelper db = new DatabaseHelper();
+                // 🔥 Cerrar jornadas vencidas al abrir/refrescar el sistema
+                try { db.ExecuteScalarInt("SELECT public.fn_cerrar_jornadas_vencidas()"); } catch { }
                 // Consultamos si hay una jornada abierta y qué turno es
                 string query = @"SELECT tc.nombre AS turno 
                                  FROM public.jornada j 
@@ -140,6 +175,14 @@ namespace EtiquetaPro
         private void btnMenuAlmacen_Click(object sender, EventArgs e)
         {
             using (var frm = new EtiquetaPro.Formularios.Almacen.FormTurnosAlmacen())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
+        private void btnMenuCorrecciones_Click(object sender, EventArgs e)
+        {
+            using (var frm = new EtiquetaPro.Formularios.Supervisor.FormPanelSupervisor())
             {
                 frm.ShowDialog(this);
             }
