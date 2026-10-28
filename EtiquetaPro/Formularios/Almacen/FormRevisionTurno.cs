@@ -56,12 +56,17 @@ namespace EtiquetaPro.Formularios.Almacen
                 _versiones.Clear();
 
                 string query = @"
-            SELECT id_etiqueta, folio, version_actual, lote_codigo, op_codigo,
-                   numero_cajon, cantidad_kg, humedad, calidad_codigos, color_hex,
-                   jefe_turno_nombre, coordinador_nombre, capturada_en, comentarios
-              FROM public.v_pendientes_revision
-             WHERE id_jornada = @id_jornada
-             ORDER BY numero_cajon";
+            SELECT v.id_etiqueta, v.folio, v.version_actual, v.lote_codigo, v.op_codigo,
+                   v.numero_cajon, v.cantidad_kg, v.humedad, v.calidad_codigos, v.color_hex,
+                   v.jefe_turno_nombre, v.coordinador_nombre, v.capturada_en, v.comentarios,
+                   (SELECT md.nombre || COALESCE(' (' || dev.detalle || ')', '') 
+                    FROM public.devolucion dev 
+                    JOIN public.motivo_devolucion md ON md.id_motivo = dev.id_motivo
+                    WHERE dev.id_etiqueta = v.id_etiqueta 
+                    ORDER BY dev.devuelta_en DESC LIMIT 1) AS ultimo_motivo
+              FROM public.v_pendientes_revision v
+             WHERE v.id_jornada = @id_jornada
+             ORDER BY v.numero_cajon";
 
                 var dt = _db.ExecuteSelectQuery(query, new[]
                 {
@@ -79,19 +84,19 @@ namespace EtiquetaPro.Formularios.Almacen
                     string calidadCodigos = dr["calidad_codigos"]?.ToString() ?? "";
 
                     int idx = gridPendientes.Rows.Add(
-                        false,                                   // chkSeleccionada
-                        dr["folio"].ToString(),
-                        dr["lote_codigo"]?.ToString() ?? "",
-                        dr["op_codigo"]?.ToString() ?? "",
-                        dr["numero_cajon"]?.ToString() ?? "",
-                        dr["cantidad_kg"]?.ToString() ?? "",
-                        dr["humedad"]?.ToString() ?? "",
-                        calidadCodigos,                          // Columna Calidad
-                        dr["jefe_turno_nombre"]?.ToString() ?? "",
-                        dr["coordinador_nombre"]?.ToString() ?? "",
-                        Convert.ToDateTime(dr["capturada_en"]).ToString("dd/MM/yyyy HH:mm"),
-                        ""                                       // motivo rechazo
-                    );
+                       false,                                   // chkSeleccionada
+                       dr["folio"].ToString(),
+                       dr["lote_codigo"]?.ToString() ?? "",
+                       dr["op_codigo"]?.ToString() ?? "",
+                       dr["numero_cajon"]?.ToString() ?? "",
+                       dr["cantidad_kg"]?.ToString() ?? "",
+                       dr["humedad"]?.ToString() ?? "",
+                       calidadCodigos,                          // Columna Calidad
+                       dr["jefe_turno_nombre"]?.ToString() ?? "",
+                       dr["coordinador_nombre"]?.ToString() ?? "",
+                       Convert.ToDateTime(dr["capturada_en"]).ToString("dd/MM/yyyy HH:mm"),
+                       dr["ultimo_motivo"] != DBNull.Value ? dr["ultimo_motivo"].ToString() : "" // <-- AQUÍ EL CAMBIO
+                   );
 
                     var fila = gridPendientes.Rows[idx];
                     fila.Tag = id;
