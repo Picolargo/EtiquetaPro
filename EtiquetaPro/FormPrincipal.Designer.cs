@@ -44,8 +44,8 @@
             this.btnMenuEntregas = new MetroFramework.Controls.MetroButton();
             this.btnMenuAlmacen = new MetroFramework.Controls.MetroButton();
             this.btnMenuConsulta = new MetroFramework.Controls.MetroButton();
-            this.btnMenuCaptura = new MetroFramework.Controls.MetroButton();
             this.btnMenuCorrecciones = new MetroFramework.Controls.MetroButton();
+            this.btnMenuCaptura = new MetroFramework.Controls.MetroButton();
             this.btnMenuJornada = new MetroFramework.Controls.MetroButton();
             this.btnMenuInicio = new MetroFramework.Controls.MetroButton();
             this.pnlStatus = new System.Windows.Forms.Panel();
@@ -81,7 +81,7 @@
             // btnMenuAdmin
             // 
             this.btnMenuAdmin.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuAdmin.Location = new System.Drawing.Point(0, 350);
+            this.btnMenuAdmin.Location = new System.Drawing.Point(0, 400);
             this.btnMenuAdmin.Name = "btnMenuAdmin";
             this.btnMenuAdmin.Size = new System.Drawing.Size(200, 50);
             this.btnMenuAdmin.TabIndex = 7;
@@ -92,27 +92,29 @@
             // btnMenuReportes
             // 
             this.btnMenuReportes.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuReportes.Location = new System.Drawing.Point(0, 300);
+            this.btnMenuReportes.Location = new System.Drawing.Point(0, 350);
             this.btnMenuReportes.Name = "btnMenuReportes";
             this.btnMenuReportes.Size = new System.Drawing.Size(200, 50);
             this.btnMenuReportes.TabIndex = 6;
             this.btnMenuReportes.Text = "Reportes";
             this.btnMenuReportes.UseSelectable = true;
+            this.btnMenuReportes.Click += new System.EventHandler(this.btnMenuReportes_Click);
             // 
             // btnMenuEntregas
             // 
             this.btnMenuEntregas.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuEntregas.Location = new System.Drawing.Point(0, 250);
+            this.btnMenuEntregas.Location = new System.Drawing.Point(0, 300);
             this.btnMenuEntregas.Name = "btnMenuEntregas";
             this.btnMenuEntregas.Size = new System.Drawing.Size(200, 50);
             this.btnMenuEntregas.TabIndex = 5;
             this.btnMenuEntregas.Text = "Entregas";
             this.btnMenuEntregas.UseSelectable = true;
+            this.btnMenuEntregas.Click += new System.EventHandler(this.btnMenuEntregas_Click);
             // 
             // btnMenuAlmacen
             // 
             this.btnMenuAlmacen.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuAlmacen.Location = new System.Drawing.Point(0, 200);
+            this.btnMenuAlmacen.Location = new System.Drawing.Point(0, 250);
             this.btnMenuAlmacen.Name = "btnMenuAlmacen";
             this.btnMenuAlmacen.Size = new System.Drawing.Size(200, 50);
             this.btnMenuAlmacen.TabIndex = 4;
@@ -123,13 +125,24 @@
             // btnMenuConsulta
             // 
             this.btnMenuConsulta.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuConsulta.Location = new System.Drawing.Point(0, 150);
+            this.btnMenuConsulta.Location = new System.Drawing.Point(0, 200);
             this.btnMenuConsulta.Name = "btnMenuConsulta";
             this.btnMenuConsulta.Size = new System.Drawing.Size(200, 50);
             this.btnMenuConsulta.TabIndex = 3;
             this.btnMenuConsulta.Text = "Consultar Etiquetas";
             this.btnMenuConsulta.UseSelectable = true;
             this.btnMenuConsulta.Click += new System.EventHandler(this.btnMenuConsulta_Click);
+            // 
+            // btnMenuCorrecciones
+            // 
+            this.btnMenuCorrecciones.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnMenuCorrecciones.Location = new System.Drawing.Point(0, 150);
+            this.btnMenuCorrecciones.Name = "btnMenuCorrecciones";
+            this.btnMenuCorrecciones.Size = new System.Drawing.Size(200, 50);
+            this.btnMenuCorrecciones.TabIndex = 8;
+            this.btnMenuCorrecciones.Text = "Correcciones de Etiquetas";
+            this.btnMenuCorrecciones.UseSelectable = true;
+            this.btnMenuCorrecciones.Click += new System.EventHandler(this.btnMenuCorrecciones_Click);
             // 
             // btnMenuCaptura
             // 
@@ -141,17 +154,6 @@
             this.btnMenuCaptura.Text = "Captura de Etiquetas";
             this.btnMenuCaptura.UseSelectable = true;
             this.btnMenuCaptura.Click += new System.EventHandler(this.btnMenuCaptura_Click);
-            // 
-            // btnMenuCorrecciones
-            // 
-            this.btnMenuCorrecciones.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuCorrecciones.Location = new System.Drawing.Point(0, 400);
-            this.btnMenuCorrecciones.Name = "btnMenuCorrecciones";
-            this.btnMenuCorrecciones.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuCorrecciones.TabIndex = 8;
-            this.btnMenuCorrecciones.Text = "Correcciones de Etiquetas";
-            this.btnMenuCorrecciones.UseSelectable = true;
-            this.btnMenuCorrecciones.Click += new System.EventHandler(this.btnMenuCorrecciones_Click);
             // 
             // btnMenuJornada
             // 

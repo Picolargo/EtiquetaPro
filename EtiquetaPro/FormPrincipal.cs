@@ -187,5 +187,21 @@ namespace EtiquetaPro
                 frm.ShowDialog(this);
             }
         }
+
+        private void btnMenuEntregas_Click(object sender, EventArgs e)
+        {
+            using (var frm = new EtiquetaPro.Formularios.Almacen.FormHistorialEntregas())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
+        private void btnMenuReportes_Click(object sender, EventArgs e)
+        {
+            using (var frm = new EtiquetaPro.Formularios.Reportes.FormReportes())
+            {
+                frm.ShowDialog(this);
+            }
+        }
     }
 }
