@@ -32,6 +32,7 @@
             this.lblEstadoJornada = new MetroFramework.Controls.MetroLabel();
             this.btnCerrar = new MetroFramework.Controls.MetroButton();
             this.btnEditarHorario = new MetroFramework.Controls.MetroButton();
+            this.btnImprimirJornada = new MetroFramework.Controls.MetroButton();
             this.pnlEstado.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -136,9 +137,20 @@
             this.btnEditarHorario.UseSelectable = true;
             this.btnEditarHorario.Click += new System.EventHandler(this.btnEditarHorario_Click);
             // 
+            // btnImprimirJornada
+            // 
+            this.btnImprimirJornada.Enabled = false;
+            this.btnImprimirJornada.Location = new System.Drawing.Point(20, 380);
+            this.btnImprimirJornada.Name = "btnImprimirJornada";
+            this.btnImprimirJornada.Size = new System.Drawing.Size(110, 30);
+            this.btnImprimirJornada.TabIndex = 8;
+            this.btnImprimirJornada.Text = "Imprimir Jornada";
+            this.btnImprimirJornada.UseSelectable = true;
+            // 
             // FormJornada
             // 
             this.ClientSize = new System.Drawing.Size(500, 430);
+            this.Controls.Add(this.btnImprimirJornada);
             this.Controls.Add(this.btnCerrar);
             this.Controls.Add(this.pnlEstado);
             this.Controls.Add(this.btnAbrirJornada);
@@ -159,5 +171,7 @@
             this.PerformLayout();
 
         }
+
+        private MetroFramework.Controls.MetroButton btnImprimirJornada;
     }
 }

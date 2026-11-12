@@ -130,12 +130,10 @@ namespace EtiquetaPro.Formularios.Captura
         }
         private void ConfigurarPanelDetalleOP()
         {
-            // Espacio para la ficha debajo de los controles actuales.
-            ClientSize = new Size(900, 720);
+            ClientSize = new Size(900, 680);
             AutoScroll = true;
-            AutoScrollMinSize = new Size(880, 700);
+            AutoScrollMinSize = new Size(880, 660);
 
-            // Aprovechar el label que ya existe.
             lbl_receta.AutoSize = false;
             lbl_receta.Location = new Point(20, 475);
             lbl_receta.Size = new Size(852, 28);
@@ -149,10 +147,10 @@ namespace EtiquetaPro.Formularios.Captura
             {
                 Name = "pnlDetalleOP",
                 Location = new Point(20, 508),
-                Size = new Size(852, 185),
+                Size = new Size(852, 145),
                 BackColor = Color.FromArgb(242, 246, 250),
                 BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle,
-                Padding = new Padding(12)
+                Padding = new Padding(8)
             };
 
             txtDetalleOP = new RichTextBox
@@ -163,7 +161,7 @@ namespace EtiquetaPro.Formularios.Captura
                 BorderStyle = System.Windows.Forms.BorderStyle.None,
                 BackColor = Color.FromArgb(242, 246, 250),
                 ForeColor = Color.FromArgb(45, 55, 65),
-                Font = new Font("Segoe UI", 10F),
+                Font = new Font("Segoe UI", 9F),
                 ScrollBars = RichTextBoxScrollBars.Vertical,
                 WordWrap = true,
                 DetectUrls = false,
@@ -185,54 +183,88 @@ namespace EtiquetaPro.Formularios.Captura
             txtDetalleOP.AppendText(mensaje);
         }
 
-        
+
 
         private void MostrarDatosDetalleOP(DataTable datos)
         {
             txtDetalleOP.Clear();
 
-            using (var fuenteNormal = new Font("Segoe UI", 10F))
-            using (var fuenteNegrita = new Font(
-                "Segoe UI", 10F, FontStyle.Bold))
+            using (var normal = new Font("Segoe UI", 9F))
+            using (var negrita = new Font("Segoe UI", 9F, FontStyle.Bold))
             {
-                for (int fila = 0; fila < datos.Rows.Count; fila++)
+                for (int i = 0; i < datos.Rows.Count; i++)
                 {
-                    // Mostrar todos los registros si una OP tiene varias filas.
+                    DataRow fila = datos.Rows[i];
+
+                    if (i > 0)
+                        txtDetalleOP.AppendText("\n\n");
+
                     if (datos.Rows.Count > 1)
                     {
-                        txtDetalleOP.SelectionFont = fuenteNegrita;
+                        txtDetalleOP.SelectionFont = negrita;
                         txtDetalleOP.SelectionColor = Color.FromArgb(30, 75, 110);
                         txtDetalleOP.AppendText(
-                            "Registro " + (fila + 1) + " de " +
-                            datos.Rows.Count + "\n\n");
+                            "Registro " + (i + 1) + " de " + datos.Rows.Count + "\n");
                     }
 
-                    // DataTable conserva el orden de columnas del SELECT.
-                    foreach (DataColumn columna in datos.Columns)
+                    // Se conserva el orden de los campos de la consulta.
+                    string[][] renglones =
                     {
-                        object valor = datos.Rows[fila][columna];
+                new[] { "Orden de Producción", "Producto", "Medida" },
+                new[] { "Descripción" },
+                new[] { "Especificación" },
+                new[] { "Ingredientes" },
+                new[] { "Humedad", "Comercio", "Manzana" },
+                new[] { "Analisis", "Área de Proceso", "OP de Origen" },
+                new[] { "Destino", "Clasificación" }
+            };
 
-                        string texto = valor == DBNull.Value
-                            ? "Sin información"
-                            : Convert.ToString(valor);
-
-                        if (string.IsNullOrWhiteSpace(texto))
+                    foreach (string[] renglon in renglones)
+                    {
+                        for (int campo = 0; campo < renglon.Length; campo++)
                         {
-                            texto = "Sin información";
+                            string columna = renglon[campo];
+
+                            string valor = fila.IsNull(columna)
+                                ? "—"
+                                : Convert.ToString(fila[columna]);
+
+                            // Evitar saltos adicionales dentro de cada dato.
+                            valor = System.Text.RegularExpressions.Regex.Replace(
+                                valor ?? "", @"\s+", " ").Trim();
+
+                            if (valor.Length == 0)
+                                valor = "—";
+
+                            if (campo > 0)
+                            {
+                                txtDetalleOP.SelectionFont = normal;
+                                txtDetalleOP.SelectionColor = Color.Silver;
+                                txtDetalleOP.AppendText("   |   ");
+                            }
+
+                            string titulo = columna == "Orden de Producción"
+                                ? "OP"
+                                : columna == "Analisis" ? "Análisis" : columna;
+
+                            txtDetalleOP.SelectionFont = negrita;
+                            txtDetalleOP.SelectionColor =
+                                Color.FromArgb(30, 75, 110);
+
+                            txtDetalleOP.AppendText(titulo + ": ");
+
+                            txtDetalleOP.SelectionFont = normal;
+                            txtDetalleOP.SelectionColor =
+                                Color.FromArgb(45, 55, 65);
+
+                            txtDetalleOP.AppendText(valor);
                         }
 
-                        txtDetalleOP.SelectionFont = fuenteNegrita;
-                        txtDetalleOP.SelectionColor = Color.FromArgb(30, 75, 110);
-                        txtDetalleOP.AppendText(columna.ColumnName + ": ");
-
-                        txtDetalleOP.SelectionFont = fuenteNormal;
-                        txtDetalleOP.SelectionColor = Color.FromArgb(45, 55, 65);
-                        txtDetalleOP.AppendText(texto.Trim() + "\n\n");
+                        txtDetalleOP.AppendText("\n");
                     }
                 }
             }
 
-            // Iniciar siempre en el primer campo.
             txtDetalleOP.SelectionStart = 0;
             txtDetalleOP.SelectionLength = 0;
             txtDetalleOP.ScrollToCaret();
