@@ -278,25 +278,86 @@ namespace EtiquetaPro.Formularios.Jornada
 
             // Los anchos suman el 100% del espacio disponible.
             float[] proporciones =
-            {
-                0.03f,
-                0.11f,
-                0.10f,
-                0.06f,
-                0.05f,
-                0.06f,
-                0.06f,
-                0.08f,
-                0.12f,
-                0.12f,
-                0.21f
-            };
+{
+    0.03f, // #
+    0.11f, // Folio
+    0.10f, // Lote
+    0.06f, // OP
+    0.05f, // Cajón
+    0.06f, // Kg
+    0.07f, // Humedad
+    0.08f, // Calidad
+    0.12f, // Jefe Turno
+    0.12f, // Coord. Calidad
+    0.20f  // Comentarios
+};
 
             DateTime fechaJornada = Convert.ToDateTime(
                 datos.Rows[0]["fecha_operativa"]);
 
             string turno = TextoHoja(
                 datos.Rows[0], "turno_nombre");
+
+            string folioEntrega = "Pendiente";
+            string confirmacionEntrega = "Pendiente";
+            string usuarioAlmacen = "Pendiente";
+
+            const string sqlEncabezado = @"
+    SELECT
+        en.folio AS entrega_folio,
+        en.confirmada_en,
+        ua.usuario AS usuario_almacen_nombre
+    FROM public.entrega en
+    LEFT JOIN public.usuario_ref ua
+        ON ua.id_usuario = en.id_usuario_almacen
+    WHERE en.id_jornada = @id_jornada
+    ORDER BY en.confirmada_en, en.id_entrega;";
+
+            using (var encabezado = _db.ExecuteSelectQuery(
+                sqlEncabezado,
+                new[]
+                {
+        new NpgsqlParameter(
+            "@id_jornada",
+            NpgsqlTypes.NpgsqlDbType.Bigint)
+        {
+            Value = idJornada
+        }
+                }))
+            {
+                if (encabezado != null && encabezado.Rows.Count > 0)
+                {
+                    var folios = new System.Collections.Generic.List<string>();
+                    var fechas = new System.Collections.Generic.List<string>();
+                    var usuarios = new System.Collections.Generic.List<string>();
+
+                    foreach (DataRow fila in encabezado.Rows)
+                    {
+                        folios.Add(TextoHoja(fila, "entrega_folio"));
+
+                        string fecha = fila.IsNull("confirmada_en")
+                            ? "Pendiente"
+                            : Convert.ToDateTime(fila["confirmada_en"])
+                                .ToString("dd/MM/yyyy HH:mm");
+
+                        if (!fechas.Contains(fecha))
+                            fechas.Add(fecha);
+
+                        string usuario = TextoHoja(
+                            fila, "usuario_almacen_nombre");
+
+                        if (string.IsNullOrWhiteSpace(usuario))
+                            usuario = "Pendiente";
+
+                        if (!usuarios.Contains(usuario))
+                            usuarios.Add(usuario);
+                    }
+
+                    folioEntrega = string.Join(", ", folios);
+                    confirmacionEntrega = string.Join(", ", fechas);
+                    usuarioAlmacen = string.Join(", ", usuarios);
+                }
+            }
 
             using (var documento = new PrintDocument())
             using (var titulo = new Font(
@@ -335,36 +396,81 @@ namespace EtiquetaPro.Formularios.Jornada
                     float y = e.MarginBounds.Top;
                     float ancho = e.MarginBounds.Width;
 
-                    // Encabezado.
+                    // ===============================================
+                    // 1. ENCABEZADO
+                    // ===============================================
                     g.DrawString(
-                        "ETIQUETAPRO - HOJA DE ENTREGA A ALMACÉN",
+                        "ETIQUETAPRO — HOJA DE ENTREGA A ALMACÉN",
                         titulo,
                         Brushes.Black,
                         x,
                         y);
 
-                    y += 25;
+                    y += 22;
 
-                    g.DrawString(
-                        "Jornada: " + idJornada +
-                        "   |   Fecha: " +
-                        fechaJornada.ToString("dd/MM/yyyy") +
-                        "   |   Turno: " + turno,
-                        negrita,
-                        Brushes.Black,
+                    string lineaEntrega =
+                        $"Entrega: {folioEntrega}   |   " +
+                        $"Jornada: {fechaJornada:yyyy-MM-dd}   |   " +
+                        $"Turno: {turno}";
+
+                    string lineaConfirmacion =
+                        $"Confirmada: {confirmacionEntrega}   |   " +
+                        $"Almacén: {usuarioAlmacen}   |   " +
+                        $"Etiquetas: {datos.Rows.Count}";
+
+                    using (var subtitulo = new Font("Arial", 9F, FontStyle.Bold))
+                    using (var formatoEncabezado = new StringFormat())
+                    {
+                        formatoEncabezado.Trimming = StringTrimming.None;
+
+                        // Mantener el espacio original cuando cabe en una línea.
+                        // Aumentar la altura si existen varias entregas.
+                        float altoEntrega = Math.Max(
+                            15F,
+                            (float)Math.Ceiling(
+                                g.MeasureString(
+                                    lineaEntrega,
+                                    subtitulo,
+                                    new SizeF(ancho, 10000),
+                                    formatoEncabezado).Height));
+
+                        g.DrawString(
+                            lineaEntrega,
+                            subtitulo,
+                            Brushes.Black,
+                            new RectangleF(x, y, ancho, altoEntrega),
+                            formatoEncabezado);
+
+                        y += altoEntrega;
+
+                        float altoConfirmacion = Math.Max(
+                            12F,
+                            (float)Math.Ceiling(
+                                g.MeasureString(
+                                    lineaConfirmacion,
+                                    normal,
+                                    new SizeF(ancho, 10000),
+                                    formatoEncabezado).Height));
+
+                        g.DrawString(
+                            lineaConfirmacion,
+                            normal,
+                            Brushes.Black,
+                            new RectangleF(x, y, ancho, altoConfirmacion),
+                            formatoEncabezado);
+
+                        y += altoConfirmacion;
+                    }
+
+                    // Línea separadora.
+                    g.DrawLine(
+                        borde,
                         x,
+                        y,
+                        x + ancho,
                         y);
 
-                    y += 18;
-
-                    g.DrawString(
-                        "Etiquetas: " + datos.Rows.Count +
-                        "   |   Impreso por: " + supervisor,
-                        normal,
-                        Brushes.Black,
-                        new RectangleF(x, y, ancho, 30));
-
-                    y += 35;
+                    y += 8;
 
                     // Encabezados de tabla.
                     DibujarFilaHoja(
@@ -568,34 +674,36 @@ namespace EtiquetaPro.Formularios.Jornada
         }
 
         private static float MedirFilaHoja(
-            Graphics g,
-            float ancho,
-            float[] proporciones,
-            string[] valores,
-            Font fuente)
+    Graphics g,
+    float ancho,
+    float[] proporciones,
+    string[] valores,
+    Font fuente)
         {
             float alto = 24F;
 
             using (var formato = new StringFormat())
             {
                 formato.Trimming = StringTrimming.None;
+                formato.FormatFlags = 0;
 
                 for (int i = 0; i < valores.Length; i++)
                 {
-                    float anchoTexto =
-                        ancho * proporciones[i] - 8;
+                    float anchoTexto = ancho * proporciones[i] - 8F;
 
                     SizeF medida = g.MeasureString(
                         valores[i] ?? "",
                         fuente,
-                        new SizeF(anchoTexto, 10000),
+                        new SizeF(anchoTexto, 10000F),
                         formato);
 
-                    alto = Math.Max(alto, medida.Height + 8);
+                    alto = Math.Max(
+                        alto,
+                        (float)Math.Ceiling(medida.Height) + 10F);
                 }
             }
 
-            return (float)Math.Ceiling(alto);
+            return alto;
         }
 
         private static void DibujarFilaHoja(
@@ -611,43 +719,55 @@ namespace EtiquetaPro.Formularios.Jornada
             bool encabezado)
         {
             using (var fondo = new SolidBrush(
-                Color.FromArgb(235, 240, 245)))
+                Color.FromArgb(230, 230, 230)))
             using (var formato = new StringFormat())
             {
+                // Permitir que el texto continúe en varios renglones.
+                formato.FormatFlags = 0;
                 formato.Trimming = StringTrimming.None;
                 formato.LineAlignment = StringAlignment.Center;
 
                 for (int i = 0; i < valores.Length; i++)
                 {
-                    float anchoColumna =
-                        ancho * proporciones[i];
+                    float anchoColumna = ancho * proporciones[i];
 
-                    var rectangulo = new RectangleF(
+                    var celda = new RectangleF(
                         x, y, anchoColumna, alto);
 
                     if (encabezado)
-                    {
-                        g.FillRectangle(fondo, rectangulo);
-                    }
+                        g.FillRectangle(fondo, celda);
 
                     g.DrawRectangle(
                         borde,
-                        x,
-                        y,
-                        anchoColumna,
-                        alto);
+                        celda.X,
+                        celda.Y,
+                        celda.Width,
+                        celda.Height);
 
-                    var texto = new RectangleF(
-                        x + 4,
-                        y + 4,
-                        anchoColumna - 8,
-                        alto - 8);
+                    if (i == 0 || i == 4)
+                    {
+                        formato.Alignment = StringAlignment.Center;
+                    }
+                    else if (i == 5 || i == 6)
+                    {
+                        formato.Alignment = StringAlignment.Far;
+                    }
+                    else
+                    {
+                        formato.Alignment = StringAlignment.Near;
+                    }
+
+                    var areaTexto = new RectangleF(
+                        x + 4F,
+                        y + 4F,
+                        anchoColumna - 8F,
+                        alto - 8F);
 
                     g.DrawString(
                         valores[i] ?? "",
                         fuente,
                         Brushes.Black,
-                        texto,
+                        areaTexto,
                         formato);
 
                     x += anchoColumna;
