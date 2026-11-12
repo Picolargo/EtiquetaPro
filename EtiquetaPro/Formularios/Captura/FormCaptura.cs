@@ -15,12 +15,15 @@ namespace EtiquetaPro.Formularios.Captura
         private DatabaseHelper _dbReporteo;
         private long _idJornadaActual = 0;
         private int _versionActual = 0;
-
+        private Panel pnlDetalleOP;
+        private RichTextBox txtDetalleOP;
+        private int _solicitudDetalleOP;
         public FormCaptura()
         {
             InitializeComponent();
             _dbEtiquetaPro = new DatabaseHelper(ConnectionProvider.CadenaEtiquetaPro());
             _dbReporteo = new DatabaseHelper(ConnectionProvider.CadenaReporteo());
+            ConfigurarPanelDetalleOP();
         }
 
         private void FormCaptura_Load(object sender, EventArgs e)
@@ -124,6 +127,115 @@ namespace EtiquetaPro.Formularios.Captura
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             LimpiarFormulario();
+        }
+        private void ConfigurarPanelDetalleOP()
+        {
+            // Espacio para la ficha debajo de los controles actuales.
+            ClientSize = new Size(900, 720);
+            AutoScroll = true;
+            AutoScrollMinSize = new Size(880, 700);
+
+            // Aprovechar el label que ya existe.
+            lbl_receta.AutoSize = false;
+            lbl_receta.Location = new Point(20, 475);
+            lbl_receta.Size = new Size(852, 28);
+            lbl_receta.FontSize = MetroFramework.MetroLabelSize.Tall;
+            lbl_receta.FontWeight = MetroFramework.MetroLabelWeight.Bold;
+            lbl_receta.UseCustomForeColor = true;
+            lbl_receta.ForeColor = Color.FromArgb(30, 75, 110);
+            lbl_receta.Text = "Información de la orden de producción";
+
+            pnlDetalleOP = new Panel
+            {
+                Name = "pnlDetalleOP",
+                Location = new Point(20, 508),
+                Size = new Size(852, 185),
+                BackColor = Color.FromArgb(242, 246, 250),
+                BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle,
+                Padding = new Padding(12)
+            };
+
+            txtDetalleOP = new RichTextBox
+            {
+                Name = "txtDetalleOP",
+                Dock = DockStyle.Fill,
+                ReadOnly = true,
+                BorderStyle = System.Windows.Forms.BorderStyle.None,
+                BackColor = Color.FromArgb(242, 246, 250),
+                ForeColor = Color.FromArgb(45, 55, 65),
+                Font = new Font("Segoe UI", 10F),
+                ScrollBars = RichTextBoxScrollBars.Vertical,
+                WordWrap = true,
+                DetectUrls = false,
+                HideSelection = false,
+                TabStop = true
+            };
+
+            pnlDetalleOP.Controls.Add(txtDetalleOP);
+            Controls.Add(pnlDetalleOP);
+
+            MostrarMensajeDetalleOP(
+                "Selecciona una orden de producción para consultar sus datos.");
+        }
+
+        private void MostrarMensajeDetalleOP(string mensaje)
+        {
+            txtDetalleOP.Clear();
+            txtDetalleOP.SelectionColor = Color.FromArgb(100, 110, 120);
+            txtDetalleOP.AppendText(mensaje);
+        }
+
+        
+
+        private void MostrarDatosDetalleOP(DataTable datos)
+        {
+            txtDetalleOP.Clear();
+
+            using (var fuenteNormal = new Font("Segoe UI", 10F))
+            using (var fuenteNegrita = new Font(
+                "Segoe UI", 10F, FontStyle.Bold))
+            {
+                for (int fila = 0; fila < datos.Rows.Count; fila++)
+                {
+                    // Mostrar todos los registros si una OP tiene varias filas.
+                    if (datos.Rows.Count > 1)
+                    {
+                        txtDetalleOP.SelectionFont = fuenteNegrita;
+                        txtDetalleOP.SelectionColor = Color.FromArgb(30, 75, 110);
+                        txtDetalleOP.AppendText(
+                            "Registro " + (fila + 1) + " de " +
+                            datos.Rows.Count + "\n\n");
+                    }
+
+                    // DataTable conserva el orden de columnas del SELECT.
+                    foreach (DataColumn columna in datos.Columns)
+                    {
+                        object valor = datos.Rows[fila][columna];
+
+                        string texto = valor == DBNull.Value
+                            ? "Sin información"
+                            : Convert.ToString(valor);
+
+                        if (string.IsNullOrWhiteSpace(texto))
+                        {
+                            texto = "Sin información";
+                        }
+
+                        txtDetalleOP.SelectionFont = fuenteNegrita;
+                        txtDetalleOP.SelectionColor = Color.FromArgb(30, 75, 110);
+                        txtDetalleOP.AppendText(columna.ColumnName + ": ");
+
+                        txtDetalleOP.SelectionFont = fuenteNormal;
+                        txtDetalleOP.SelectionColor = Color.FromArgb(45, 55, 65);
+                        txtDetalleOP.AppendText(texto.Trim() + "\n\n");
+                    }
+                }
+            }
+
+            // Iniciar siempre en el primer campo.
+            txtDetalleOP.SelectionStart = 0;
+            txtDetalleOP.SelectionLength = 0;
+            txtDetalleOP.ScrollToCaret();
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -519,6 +631,125 @@ namespace EtiquetaPro.Formularios.Captura
             PrintPreviewDialog preview = new PrintPreviewDialog();
             preview.Document = pd;
             preview.ShowDialog();
+        }
+
+        private async void cmbOP_Detalle_SelectedIndexChanged(
+            object sender,
+            EventArgs e)
+        {
+            // Cada selección invalida las respuestas de selecciones anteriores.
+            int solicitudActual = ++_solicitudDetalleOP;
+
+            if (cmbOP.SelectedIndex < 0 ||
+                cmbOP.SelectedValue == null ||
+                cmbOP.SelectedValue == DBNull.Value ||
+                cmbOP.SelectedValue is DataRowView)
+            {
+                lbl_receta.Text = "Información de la orden de producción";
+
+                MostrarMensajeDetalleOP(
+                    "Selecciona una orden de producción para consultar sus datos.");
+
+                return;
+            }
+
+            // Mantener el tipo original del valor enlazado al ComboBox.
+            object opSeleccionada = cmbOP.SelectedValue;
+            string textoOP = Convert.ToString(opSeleccionada);
+
+            lbl_receta.Text = "Información de la OP: " + textoOP;
+            MostrarMensajeDetalleOP("Consultando información...");
+
+            const string query = @"
+        SELECT
+            ""Orden_Produccion"" AS ""Orden de Producción"",
+            ""Producto"",
+            ""Medida"",
+            ""Descripcion"" AS ""Descripción"",
+            ""Especificacion"" AS ""Especificación"",
+            ""Ingredientes"",
+            ""Humedad"",
+            ""Comercio"",
+            ""Manzana"",
+            ""Analisis"",
+            ""Area_Proceso"" AS ""Área de Proceso"",
+            ""OP_Origen"" AS ""OP de Origen"",
+            ""Destino"",
+            ""Clasificacion"" AS ""Clasificación""
+        FROM public.""Detalles_OP""
+        WHERE ""Orden_Produccion"" = @op
+        ORDER BY ""ID_Dt_OP"" ASC;";
+
+            try
+            {
+                using (var datos = new DataTable())
+                {
+                    // Conexión independiente para consultar sin bloquear la interfaz.
+                    using (var conexion = new NpgsqlConnection(
+                        ConnectionProvider.CadenaReporteo()))
+                    {
+                        await conexion.OpenAsync();
+
+                        using (var comando = new NpgsqlCommand(query, conexion))
+                        {
+                            comando.CommandTimeout = 20;
+                            comando.Parameters.AddWithValue("@op", opSeleccionada);
+
+                            using (var lector = await comando.ExecuteReaderAsync())
+                            {
+                                for (int i = 0; i < lector.FieldCount; i++)
+                                {
+                                    datos.Columns.Add(
+                                        lector.GetName(i),
+                                        lector.GetFieldType(i));
+                                }
+
+                                while (await lector.ReadAsync())
+                                {
+                                    var valores = new object[lector.FieldCount];
+                                    lector.GetValues(valores);
+                                    datos.Rows.Add(valores);
+                                }
+                            }
+                        }
+                    }
+
+                    // Evitar mostrar datos de otra OP si cambió la selección.
+                    if (IsDisposed || Disposing ||
+                        solicitudActual != _solicitudDetalleOP)
+                    {
+                        return;
+                    }
+
+                    if (datos.Rows.Count == 0)
+                    {
+                        MostrarMensajeDetalleOP(
+                            "No se encontraron datos para la OP seleccionada.");
+                        return;
+                    }
+
+                    MostrarDatosDetalleOP(datos);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (IsDisposed || Disposing ||
+                    solicitudActual != _solicitudDetalleOP)
+                {
+                    return;
+                }
+
+                MostrarMensajeDetalleOP(
+                    "No se pudo consultar la información. " +
+                    "Selecciona nuevamente la OP para reintentar.");
+
+                MessageBox.Show(
+                    this,
+                    "Error al consultar la OP en Reporteo:\n\n" + ex.Message,
+                    "Consulta de orden de producción",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
         }
     }
 }

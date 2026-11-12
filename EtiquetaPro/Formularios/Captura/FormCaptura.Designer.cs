@@ -400,6 +400,7 @@
             this.cmbOP.Size = new System.Drawing.Size(200, 29);
             this.cmbOP.TabIndex = 22;
             this.cmbOP.UseSelectable = true;
+            this.cmbOP.SelectedIndexChanged += new System.EventHandler(this.cmbOP_Detalle_SelectedIndexChanged);
             // 
             // lbl_receta
             // 
