@@ -1,0 +1,658 @@
+﻿using System;
+using System.Data;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.Windows.Forms;
+using Npgsql;
+using EtiquetaPro.Infraestructura;
+
+namespace EtiquetaPro.Formularios.Jornada
+{
+    public partial class FormJornada
+    {
+        private long _idJornadaImpresion;
+        private System.Windows.Forms.Timer _timerImpresionJornada;
+
+        private void InicializarImpresionJornada()
+        {
+            btnImprimirJornada.Enabled = false;
+
+            // Evitar crear temporizadores duplicados.
+            if (_timerImpresionJornada != null)
+            {
+                ActualizarEstadoImpresionJornada();
+                _timerImpresionJornada.Start();
+                return;
+            }
+
+            if (components == null)
+            {
+                components = new System.ComponentModel.Container();
+            }
+
+            _timerImpresionJornada =
+                new System.Windows.Forms.Timer(components);
+
+            // Revisar cada 5 segundos.
+            _timerImpresionJornada.Interval = 5000;
+
+            _timerImpresionJornada.Tick += (sender, e) =>
+            {
+                if (IsDisposed || Disposing || !Visible)
+                    return;
+
+                _timerImpresionJornada.Stop();
+
+                try
+                {
+                    bool estabaHabilitado = btnImprimirJornada.Enabled;
+
+                    // Cierra jornadas vencidas, consulta su estado
+                    // y habilita el botón cuando corresponde.
+                    bool puedeImprimir = ActualizarEstadoImpresionJornada();
+
+                    // Actualizar también el texto del formulario
+                    // cuando se detecta que terminó la jornada.
+                    if (puedeImprimir && !estabaHabilitado)
+                    {
+                        CargarJornadaActual();
+                    }
+                }
+                finally
+                {
+                    if (!IsDisposed && !Disposing)
+                    {
+                        _timerImpresionJornada.Start();
+                    }
+                }
+            };
+
+            ActualizarEstadoImpresionJornada();
+            _timerImpresionJornada.Start();
+        }
+
+        private bool ActualizarEstadoImpresionJornada()
+        {
+            btnImprimirJornada.Enabled = false;
+            _idJornadaImpresion = 0;
+
+            if (!Sesion.HaySesion ||
+                !Permisos.TienePermiso(
+                    Sesion.Actual,
+                    PermisoCodigos.JORNADA_ABRIR))
+            {
+                return false;
+            }
+
+            try
+            {
+                _db.ExecuteScalarInt(
+                    "SELECT public.fn_cerrar_jornadas_vencidas()");
+
+                const string sql = @"
+                    SELECT
+                        id_jornada,
+                        fecha_operativa,
+                        estado,
+                        (
+                            estado = 'CERRADA'
+                            AND now() >= fin_real
+                        ) AS puede_imprimir
+                    FROM public.jornada
+                    ORDER BY
+                        CASE
+                            WHEN estado = 'ABIERTA' THEN 0
+                            ELSE 1
+                        END,
+                        inicio_real DESC,
+                        id_jornada DESC
+                    LIMIT 1;";
+
+                using (var datos = _db.ExecuteSelectQuery(sql))
+                {
+                    if (datos == null || datos.Rows.Count == 0)
+                    {
+                        return false;
+                    }
+
+                    DataRow fila = datos.Rows[0];
+
+                    if (fila["puede_imprimir"] == DBNull.Value ||
+                        !Convert.ToBoolean(fila["puede_imprimir"]))
+                    {
+                        return false;
+                    }
+
+                    _idJornadaImpresion =
+                        Convert.ToInt64(fila["id_jornada"]);
+
+                    btnImprimirJornada.Enabled = true;
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "No se pudo verificar la jornada: " + ex.Message);
+
+                return false;
+            }
+        }
+
+        private void ImprimirJornadaCerrada()
+        {
+            if (!ActualizarEstadoImpresionJornada())
+            {
+                MessageBox.Show(
+                    this,
+                    "La jornada debe estar cerrada y su horario "
+                    + "debe haber terminado para imprimir.\n\n"
+                    + "Si ya terminó, verifica la conexión "
+                    + "a la base de datos.",
+                    "Impresión de jornada",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            long idJornada = _idJornadaImpresion;
+
+            try
+            {
+                const string sql = @"
+                    SELECT
+                        j.fecha_operativa,
+                        tc.nombre AS turno_nombre,
+                        e.folio,
+                        l.lote_codigo,
+                        o.op_codigo,
+                        e.numero_cajon,
+                        e.cantidad_kg,
+                        e.humedad,
+                        e.calidad_grupo,
+                        e.jefe_turno_nombre,
+                        e.coordinador_nombre,
+                        e.comentarios
+                    FROM public.jornada j
+                    JOIN public.turno_catalogo tc
+                        ON tc.id_turno = j.id_turno
+                    JOIN public.etiqueta e
+                        ON e.id_jornada = j.id_jornada
+                    LEFT JOIN public.lote l
+                        ON l.id_lote = e.id_lote
+                    LEFT JOIN public.op o
+                        ON o.id_op = l.id_op
+                    WHERE j.id_jornada = @id
+                      AND j.estado = 'CERRADA'
+                      AND now() >= j.fin_real
+                      AND e.estado_ciclo NOT IN
+                          ('BORRADOR', 'ANULADA', 'REEMPLAZADA')
+                    ORDER BY e.numero_cajon, e.folio;";
+
+                var parametros = new[]
+                {
+                    new NpgsqlParameter(
+                        "@id",
+                        NpgsqlTypes.NpgsqlDbType.Bigint)
+                    {
+                        Value = idJornada
+                    }
+                };
+
+                using (var datos = _db.ExecuteSelectQuery(
+                    sql, parametros))
+                {
+                    if (datos == null || datos.Rows.Count == 0)
+                    {
+                        MessageBox.Show(
+                            this,
+                            "La jornada no tiene etiquetas disponibles "
+                            + "para imprimir o su estado cambió.",
+                            "Sin datos",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+
+                        return;
+                    }
+
+                    string supervisor = Sesion.Actual.Usuario;
+                    DateTime fechaImpresion = DateTime.Now;
+
+                    GenerarHojaJornada(
+                        datos,
+                        idJornada,
+                        supervisor,
+                        fechaImpresion);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "No se pudo imprimir la jornada:\n\n" + ex.Message,
+                    "Error de impresión",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private static string TextoHoja(
+            DataRow fila,
+            string columna)
+        {
+            return fila.IsNull(columna)
+                ? ""
+                : Convert.ToString(fila[columna]);
+        }
+
+        private static string NumeroHoja(
+            DataRow fila,
+            string columna)
+        {
+            return fila.IsNull(columna)
+                ? ""
+                : Convert.ToDecimal(fila[columna]).ToString("N2");
+        }
+
+        private void GenerarHojaJornada(
+            DataTable datos,
+            long idJornada,
+            string supervisor,
+            DateTime fechaImpresion)
+        {
+            string[] titulos =
+            {
+                "#",
+                "Folio",
+                "Lote",
+                "OP",
+                "Cajón",
+                "Kg",
+                "Humedad",
+                "Calidad",
+                "Jefe Turno",
+                "Coord. Calidad",
+                "Comentarios"
+            };
+
+            // Los anchos suman el 100% del espacio disponible.
+            float[] proporciones =
+            {
+                0.03f,
+                0.11f,
+                0.10f,
+                0.06f,
+                0.05f,
+                0.06f,
+                0.06f,
+                0.08f,
+                0.12f,
+                0.12f,
+                0.21f
+            };
+
+            DateTime fechaJornada = Convert.ToDateTime(
+                datos.Rows[0]["fecha_operativa"]);
+
+            string turno = TextoHoja(
+                datos.Rows[0], "turno_nombre");
+
+            using (var documento = new PrintDocument())
+            using (var titulo = new Font(
+                "Arial", 12F, FontStyle.Bold))
+            using (var normal = new Font("Arial", 8F))
+            using (var negrita = new Font(
+                "Arial", 8F, FontStyle.Bold))
+            using (var firma = new Font("Arial", 9F))
+            using (var borde = new Pen(
+                Color.FromArgb(100, 100, 100)))
+            {
+                documento.DocumentName = "Jornada_" + idJornada;
+
+                documento.DefaultPageSettings.PaperSize =
+                    new PaperSize("Carta", 850, 1100);
+
+                documento.DefaultPageSettings.Landscape = false;
+
+                documento.DefaultPageSettings.Margins =
+                    new Margins(60, 60, 60, 60);
+
+                int filaActual = 0;
+                int pagina = 1;
+
+                documento.BeginPrint += (s, e) =>
+                {
+                    filaActual = 0;
+                    pagina = 1;
+                };
+
+                documento.PrintPage += (s, e) =>
+                {
+                    Graphics g = e.Graphics;
+
+                    float x = e.MarginBounds.Left;
+                    float y = e.MarginBounds.Top;
+                    float ancho = e.MarginBounds.Width;
+
+                    // Encabezado.
+                    g.DrawString(
+                        "ETIQUETAPRO - HOJA DE ENTREGA A ALMACÉN",
+                        titulo,
+                        Brushes.Black,
+                        x,
+                        y);
+
+                    y += 25;
+
+                    g.DrawString(
+                        "Jornada: " + idJornada +
+                        "   |   Fecha: " +
+                        fechaJornada.ToString("dd/MM/yyyy") +
+                        "   |   Turno: " + turno,
+                        negrita,
+                        Brushes.Black,
+                        x,
+                        y);
+
+                    y += 18;
+
+                    g.DrawString(
+                        "Etiquetas: " + datos.Rows.Count +
+                        "   |   Impreso por: " + supervisor,
+                        normal,
+                        Brushes.Black,
+                        new RectangleF(x, y, ancho, 30));
+
+                    y += 35;
+
+                    // Encabezados de tabla.
+                    DibujarFilaHoja(
+                        g, x, y, ancho, 32,
+                        proporciones, titulos,
+                        negrita, borde, true);
+
+                    y += 32;
+
+                    // Espacio reservado para firmas y pie.
+                    float limiteTabla =
+                        e.MarginBounds.Bottom - 125;
+
+                    float capacidadPagina = limiteTabla - y;
+
+                    while (filaActual < datos.Rows.Count)
+                    {
+                        DataRow fila = datos.Rows[filaActual];
+
+                        string[] valores =
+                        {
+                            (filaActual + 1).ToString(),
+                            TextoHoja(fila, "folio"),
+                            TextoHoja(fila, "lote_codigo"),
+                            TextoHoja(fila, "op_codigo"),
+                            TextoHoja(fila, "numero_cajon"),
+                            NumeroHoja(fila, "cantidad_kg"),
+                            NumeroHoja(fila, "humedad"),
+                            TextoHoja(fila, "calidad_grupo"),
+                            TextoHoja(fila, "jefe_turno_nombre"),
+                            TextoHoja(fila, "coordinador_nombre"),
+                            TextoHoja(fila, "comentarios")
+                        };
+
+                        float alto = MedirFilaHoja(
+                            g, ancho, proporciones,
+                            valores, normal);
+
+                        // Impide repetir páginas sin avanzar
+                        // si una fila es demasiado grande.
+                        if (alto > capacidadPagina)
+                        {
+                            throw new InvalidOperationException(
+                                "El contenido del folio " +
+                                TextoHoja(fila, "folio") +
+                                " excede el espacio de una página. " +
+                                "Se necesita dividir esa fila "
+                                + "en varias páginas.");
+                        }
+
+                        if (y + alto > limiteTabla)
+                        {
+                            break;
+                        }
+
+                        DibujarFilaHoja(
+                            g, x, y, ancho, alto,
+                            proporciones, valores,
+                            normal, borde, false);
+
+                        y += alto;
+                        filaActual++;
+                    }
+
+                    bool ultimaPagina =
+                        filaActual >= datos.Rows.Count;
+
+                    if (ultimaPagina)
+                    {
+                        float inicioFirmas = y + 20;
+                        float columna = ancho / 3F;
+
+                        // Producción: usuario que imprime.
+                        g.DrawString(
+                            "Producción",
+                            negrita,
+                            Brushes.Black,
+                            x,
+                            inicioFirmas);
+
+                        g.DrawString(
+                            supervisor,
+                            firma,
+                            Brushes.Black,
+                            new RectangleF(
+                                x,
+                                inicioFirmas + 18,
+                                columna - 25,
+                                36));
+
+                        g.DrawLine(
+                            borde,
+                            x,
+                            inicioFirmas + 65,
+                            x + columna - 25,
+                            inicioFirmas + 65);
+
+                        g.DrawString(
+                            "Firma",
+                            normal,
+                            Brushes.Black,
+                            x,
+                            inicioFirmas + 68);
+
+                        // Fecha actual.
+                        g.DrawString(
+                            "Fecha de entrega a almacén:",
+                            negrita,
+                            Brushes.Black,
+                            x + columna,
+                            inicioFirmas);
+
+                        g.DrawString(
+                            fechaImpresion.ToString("dd/MM/yyyy"),
+                            firma,
+                            Brushes.Black,
+                            x + columna,
+                            inicioFirmas + 22);
+
+                        // Recibido por almacén.
+                        float xAlmacen = x + columna * 2;
+
+                        g.DrawString(
+                            "Recibido por almacén:",
+                            negrita,
+                            Brushes.Black,
+                            xAlmacen,
+                            inicioFirmas);
+
+                        g.DrawLine(
+                            borde,
+                            xAlmacen,
+                            inicioFirmas + 65,
+                            x + ancho,
+                            inicioFirmas + 65);
+
+                        g.DrawString(
+                            "(Nombre y firma)",
+                            normal,
+                            Brushes.Black,
+                            xAlmacen,
+                            inicioFirmas + 68);
+                    }
+
+                    // Pie de página.
+                    float pie = e.MarginBounds.Bottom - 15;
+
+                    g.DrawLine(
+                        borde,
+                        x,
+                        pie - 5,
+                        x + ancho,
+                        pie - 5);
+
+                    g.DrawString(
+                        "Impreso: " +
+                        fechaImpresion.ToString("dd/MM/yyyy HH:mm"),
+                        normal,
+                        Brushes.Black,
+                        x,
+                        pie);
+
+                    string textoPagina = "Página " + pagina;
+
+                    float anchoPagina = g.MeasureString(
+                        textoPagina, normal).Width;
+
+                    g.DrawString(
+                        textoPagina,
+                        normal,
+                        Brushes.Black,
+                        x + ancho - anchoPagina,
+                        pie);
+
+                    e.HasMorePages = !ultimaPagina;
+                    pagina++;
+                };
+
+                using (var dialogo = new PrintDialog())
+                {
+                    dialogo.Document = documento;
+                    dialogo.UseEXDialog = true;
+                    dialogo.AllowSomePages = false;
+                    dialogo.AllowSelection = false;
+
+                    if (dialogo.ShowDialog(this) != DialogResult.OK)
+                    {
+                        return;
+                    }
+
+                    documento.Print();
+
+                    MessageBox.Show(
+                        this,
+                        "La hoja de la jornada se envió a la impresora.",
+                        "Impresión",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        private static float MedirFilaHoja(
+            Graphics g,
+            float ancho,
+            float[] proporciones,
+            string[] valores,
+            Font fuente)
+        {
+            float alto = 24F;
+
+            using (var formato = new StringFormat())
+            {
+                formato.Trimming = StringTrimming.None;
+
+                for (int i = 0; i < valores.Length; i++)
+                {
+                    float anchoTexto =
+                        ancho * proporciones[i] - 8;
+
+                    SizeF medida = g.MeasureString(
+                        valores[i] ?? "",
+                        fuente,
+                        new SizeF(anchoTexto, 10000),
+                        formato);
+
+                    alto = Math.Max(alto, medida.Height + 8);
+                }
+            }
+
+            return (float)Math.Ceiling(alto);
+        }
+
+        private static void DibujarFilaHoja(
+            Graphics g,
+            float x,
+            float y,
+            float ancho,
+            float alto,
+            float[] proporciones,
+            string[] valores,
+            Font fuente,
+            Pen borde,
+            bool encabezado)
+        {
+            using (var fondo = new SolidBrush(
+                Color.FromArgb(235, 240, 245)))
+            using (var formato = new StringFormat())
+            {
+                formato.Trimming = StringTrimming.None;
+                formato.LineAlignment = StringAlignment.Center;
+
+                for (int i = 0; i < valores.Length; i++)
+                {
+                    float anchoColumna =
+                        ancho * proporciones[i];
+
+                    var rectangulo = new RectangleF(
+                        x, y, anchoColumna, alto);
+
+                    if (encabezado)
+                    {
+                        g.FillRectangle(fondo, rectangulo);
+                    }
+
+                    g.DrawRectangle(
+                        borde,
+                        x,
+                        y,
+                        anchoColumna,
+                        alto);
+
+                    var texto = new RectangleF(
+                        x + 4,
+                        y + 4,
+                        anchoColumna - 8,
+                        alto - 8);
+
+                    g.DrawString(
+                        valores[i] ?? "",
+                        fuente,
+                        Brushes.Black,
+                        texto,
+                        formato);
+
+                    x += anchoColumna;
+                }
+            }
+        }
+    }
+}

@@ -30,6 +30,7 @@ namespace EtiquetaPro.Formularios.Jornada
 
             CargarTurnos();
             CargarJornadaActual();
+            InicializarImpresionJornada();
         }
 
         private void CargarTurnos()
@@ -167,6 +168,7 @@ namespace EtiquetaPro.Formularios.Jornada
 
                 MessageBox.Show("Jornada abierta exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CargarJornadaActual();
+                ActualizarEstadoImpresionJornada();
             }
             catch (Exception ex)
             {
@@ -197,6 +199,7 @@ namespace EtiquetaPro.Formularios.Jornada
                         {
                             MessageBox.Show("Horario actualizado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             CargarJornadaActual(); // Recargamos para ver la nueva hora
+                            ActualizarEstadoImpresionJornada();
                         }
                     }
                 }
@@ -214,7 +217,7 @@ namespace EtiquetaPro.Formularios.Jornada
 
         private void btnImprimirJornada_Click(object sender, EventArgs e)
         {
-
+            ImprimirJornadaCerrada();
         }
     }
 }

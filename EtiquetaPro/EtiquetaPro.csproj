@@ -124,6 +124,9 @@
     <Compile Include="Coneccion_Server.Designer.cs">
       <DependentUpon>Coneccion_Server.cs</DependentUpon>
     </Compile>
+    <Compile Include="Clases\FormJornada.Impresion.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>

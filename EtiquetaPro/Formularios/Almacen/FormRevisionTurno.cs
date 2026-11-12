@@ -324,33 +324,33 @@ namespace EtiquetaPro.Formularios.Almacen
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 // Registrar impresión de hoja carta
-                try
-                {
-                    _db.ExecuteNonQuery(
-                        "SELECT public.fn_registrar_impresion_entrega(@id, @imp, @res, @err, @usr)",
-                        new[]
-                        {
-                    new NpgsqlParameter("@id", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = idEntrega },
-                    new NpgsqlParameter("@imp", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = "ALMACEN-PC" },
-                    new NpgsqlParameter("@res", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = "ENVIADO_A_COLA" },
-                    new NpgsqlParameter("@err", NpgsqlTypes.NpgsqlDbType.Text) { Value = DBNull.Value },
-                    new NpgsqlParameter("@usr", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
-                        });
-                }
-                catch (Exception exImp)
-                {
-                    System.Diagnostics.Debug.WriteLine("No se pudo registrar impresión: " + exImp.Message);
-                }
+                //try
+                //{
+                //    _db.ExecuteNonQuery(
+                //        "SELECT public.fn_registrar_impresion_entrega(@id, @imp, @res, @err, @usr)",
+                //        new[]
+                //        {
+                //    new NpgsqlParameter("@id", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = idEntrega },
+                //    new NpgsqlParameter("@imp", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = "ALMACEN-PC" },
+                //    new NpgsqlParameter("@res", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = "ENVIADO_A_COLA" },
+                //    new NpgsqlParameter("@err", NpgsqlTypes.NpgsqlDbType.Text) { Value = DBNull.Value },
+                //    new NpgsqlParameter("@usr", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
+                //        });
+                //}
+                //catch (Exception exImp)
+                //{
+                //    System.Diagnostics.Debug.WriteLine("No se pudo registrar impresión: " + exImp.Message);
+                //}
 
-                if (Permisos.TienePermiso(Sesion.Actual.Perfil, PermisoCodigos.ENTREGA_IMPRIMIR))
-                {
-                    ImprimirHojaEntrega(idEntrega);
-                }
-                else
-                {
-                    MessageBox.Show($"Entrega {idEntrega} confirmada. No tiene permiso para imprimir la hoja carta.",
-                        "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                //if (Permisos.TienePermiso(Sesion.Actual.Perfil, PermisoCodigos.ENTREGA_IMPRIMIR))
+                //{
+                //    ImprimirHojaEntrega(idEntrega);
+                //}
+                //else
+                //{
+                //    MessageBox.Show($"Entrega {idEntrega} confirmada. No tiene permiso para imprimir la hoja carta.",
+                //        "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //}
 
                 this.DialogResult = DialogResult.OK;
                 this.Close();
