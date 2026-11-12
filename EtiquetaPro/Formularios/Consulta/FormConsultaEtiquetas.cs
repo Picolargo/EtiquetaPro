@@ -296,10 +296,10 @@ namespace EtiquetaPro.Formularios.Consulta
 
                 // Firmas
                 y += 60;
-                float anchoFirma = anchoTotal / 4;
-                string[] firmas = { "ENTREGADO POR PRODUCCIÓN", "VALIDADO POR CALIDAD", "FECHA DE ENTREGA A ALMACÉN", "RECIBIDO POR ALMACÉN" };
+                float anchoFirma = anchoTotal / 2;
+                string[] firmas = { "ENTREGADO POR PRODUCCIÓN", "VALIDADO POR CALIDAD" };
 
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < 2; i++)
                 {
                     Rectangle rectFirma = new Rectangle((int)(margenX + (i * anchoFirma)), (int)y, (int)anchoFirma, 50);
                     g.DrawRectangle(penLinea, rectFirma);

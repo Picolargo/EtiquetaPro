@@ -70,6 +70,7 @@
             this.btnGuardar = new MetroFramework.Controls.MetroButton();
             this.btnLimpiar = new MetroFramework.Controls.MetroButton();
             this.cmbOP = new MetroFramework.Controls.MetroComboBox();
+            this.lbl_receta = new MetroFramework.Controls.MetroLabel();
             ((System.ComponentModel.ISupportInitialize)(this.numCajon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numKg)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numHumedad)).BeginInit();
@@ -400,9 +401,18 @@
             this.cmbOP.TabIndex = 22;
             this.cmbOP.UseSelectable = true;
             // 
+            // lbl_receta
+            // 
+            this.lbl_receta.AutoSize = true;
+            this.lbl_receta.Location = new System.Drawing.Point(20, 414);
+            this.lbl_receta.Name = "lbl_receta";
+            this.lbl_receta.Size = new System.Drawing.Size(0, 0);
+            this.lbl_receta.TabIndex = 23;
+            // 
             // FormCaptura
             // 
             this.ClientSize = new System.Drawing.Size(900, 500);
+            this.Controls.Add(this.lbl_receta);
             this.Controls.Add(this.cmbOP);
             this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.btnGuardar);
@@ -441,5 +451,6 @@
         }
 
         private MetroFramework.Controls.MetroComboBox cmbOP;
+        private MetroFramework.Controls.MetroLabel lbl_receta;
     }
 }

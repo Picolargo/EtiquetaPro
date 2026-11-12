@@ -178,6 +178,12 @@
     <Compile Include="Formularios\Captura\FormCaptura.Designer.cs">
       <DependentUpon>FormCaptura.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\Captura\FormRechazo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Captura\FormRechazo.Designer.cs">
+      <DependentUpon>FormRechazo.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\Consulta\FormConsultaEtiquetas.cs">
       <SubType>Form</SubType>
     </Compile>

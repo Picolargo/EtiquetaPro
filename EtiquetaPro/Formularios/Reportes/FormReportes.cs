@@ -61,6 +61,37 @@ namespace EtiquetaPro.Formularios.Reportes
             gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "jefe", DataPropertyName = "jefe_turno_nombre", HeaderText = "Jefe Turno", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill });
             gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "coord", DataPropertyName = "coordinador_nombre", HeaderText = "Coordinador", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill });
             gridDetalle.Columns.Add(new DataGridViewTextBoxColumn { Name = "estado", DataPropertyName = "estado_ciclo", HeaderText = "Estado", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill });
+
+            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "razon_rechazo",
+                DataPropertyName = "razon_rechazo",
+                HeaderText = "Razón de rechazo",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
+                Width = 250,
+                ReadOnly = true
+            });
+
+            gridDetalle.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "tratamiento",
+                DataPropertyName = "tratamiento",
+                HeaderText = "Tratamiento",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
+                Width = 250,
+                ReadOnly = true
+            });
+
+            gridDetalle.Columns["razon_rechazo"].DefaultCellStyle.WrapMode =
+                DataGridViewTriState.True;
+
+            gridDetalle.Columns["tratamiento"].DefaultCellStyle.WrapMode =
+                DataGridViewTriState.True;
+
+            gridDetalle.AutoSizeRowsMode =
+                DataGridViewAutoSizeRowsMode.AllCells;
+
+            gridDetalle.ScrollBars = ScrollBars.Both;
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)

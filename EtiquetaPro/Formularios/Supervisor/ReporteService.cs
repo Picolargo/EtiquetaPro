@@ -47,25 +47,36 @@ namespace EtiquetaPro.Servicios
         public DataTable ObtenerDetalleJornada(long idJornada)
         {
             string query = @"
-                SELECT 
-                    folio,
-                    lote_codigo,
-                    op_codigo,
-                    numero_cajon,
-                    cantidad_kg,
-                    humedad,
-                    calidad_grupo,
-                    jefe_turno_nombre,
-                    coordinador_nombre,
-                    estado_ciclo
-                FROM public.v_etiqueta_detalle
-                WHERE id_jornada = @id_jornada
-                ORDER BY numero_cajon";
+        SELECT
+            v.folio,
+            v.lote_codigo,
+            v.op_codigo,
+            v.numero_cajon,
+            v.cantidad_kg,
+            v.humedad,
+            v.calidad_grupo,
+            v.jefe_turno_nombre,
+            v.coordinador_nombre,
+            v.estado_ciclo,
+            r.razon_rechazo,
+            r.tratamiento
+        FROM public.v_etiqueta_detalle AS v
+        LEFT JOIN public.etiqueta AS e
+            ON e.folio = v.folio
+        LEFT JOIN public.etiqueta_rechazo_captura AS r
+            ON r.id_etiqueta = e.id_etiqueta
+        WHERE v.id_jornada = @id_jornada
+        ORDER BY v.numero_cajon";
 
             return _db.ExecuteSelectQuery(query, new[]
             {
-                new NpgsqlParameter("@id_jornada", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = idJornada }
-            });
+        new NpgsqlParameter(
+            "@id_jornada",
+            NpgsqlTypes.NpgsqlDbType.Bigint)
+        {
+            Value = idJornada
+        }
+    });
         }
     }
 }

@@ -167,20 +167,65 @@ namespace EtiquetaPro.Formularios.Captura
                 return;
             }
 
+            string razonRechazo = null;
+            string tratamientoRechazo = null;
+
+            if (chkRechazo.Checked)
+            {
+                using (var formulario = new FormRechazo())
+                {
+                    if (formulario.ShowDialog(this) != DialogResult.OK)
+                    {
+                        return;
+                    }
+
+                    razonRechazo = formulario.RazonRechazo;
+                    tratamientoRechazo = formulario.Tratamiento;
+                }
+            }
+
             try
             {
                 // 1. CREAR EL BORRADOR EN LA BASE DE DATOS
                 // Esto nos generará el folio (ej. PL-2026-000001) y el ID de la etiqueta.
-                long idEtiqueta = Convert.ToInt64(_dbEtiquetaPro.ExecuteScalarInt(
-                    "SELECT public.fn_crear_borrador(@id_jornada, @id_usuario)",
-                    new NpgsqlParameter[]
-                    {
-                        new NpgsqlParameter("@id_jornada", _idJornadaActual),
-                        new NpgsqlParameter("@id_usuario", Sesion.Actual.IdUsuario)
-                    }));
+                long idEtiqueta;
 
-                // Arreglo de IDs de Calidad
-                var calidades = new System.Collections.Generic.List<short>();
+                using (var conexion = new NpgsqlConnection(
+                    ConnectionProvider.CadenaEtiquetaPro()))
+                {
+                    conexion.Open();
+
+                    using (var transaccion = conexion.BeginTransaction())
+                    {
+                        using (var comando = new NpgsqlCommand(
+                            "SELECT public.fn_crear_borrador(@id_jornada, @id_usuario)",
+                            conexion,
+                            transaccion))
+                        {
+                            comando.Parameters.Add(
+                                new NpgsqlParameter(
+                                    "@id_jornada",
+                                    NpgsqlTypes.NpgsqlDbType.Bigint)
+                                {
+                                    Value = _idJornadaActual
+                                });
+
+                            comando.Parameters.Add(
+                                new NpgsqlParameter(
+                                    "@id_usuario",
+                                    NpgsqlTypes.NpgsqlDbType.Integer)
+                                {
+                                    Value = Sesion.Actual.IdUsuario
+                                });
+
+                            idEtiqueta = Convert.ToInt64(comando.ExecuteScalar());
+                        }
+
+                        // Aquí continúa el código existente:
+                        // lista de calidades, string query y arreglo de parámetros p.
+
+                        // Arreglo de IDs de Calidad
+                        var calidades = new System.Collections.Generic.List<short>();
                 if (chkVerde.Checked) calidades.Add(1);
                 if (chkDetector.Checked) calidades.Add(2);
                 if (chkInsp.Checked) calidades.Add(3);
@@ -215,7 +260,77 @@ namespace EtiquetaPro.Formularios.Captura
                     new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
                 };
 
-                int nuevaVersion = _dbEtiquetaPro.ExecuteScalarInt(query, p);
+                        using (var comandoGuardar = new NpgsqlCommand(
+            query,
+            conexion,
+            transaccion))
+                        {
+                            comandoGuardar.Parameters.AddRange(p);
+                            comandoGuardar.ExecuteScalar();
+                        }
+
+                        if (chkRechazo.Checked)
+                        {
+                            const string sqlRechazo = @"
+                INSERT INTO public.etiqueta_rechazo_captura
+                (
+                    id_etiqueta,
+                    razon_rechazo,
+                    tratamiento,
+                    creado_por
+                )
+                VALUES
+                (
+                    @id_etiqueta,
+                    @razon,
+                    @tratamiento,
+                    @usuario
+                );";
+
+                            using (var comandoRechazo = new NpgsqlCommand(
+                                sqlRechazo,
+                                conexion,
+                                transaccion))
+                            {
+                                comandoRechazo.Parameters.Add(
+                                    new NpgsqlParameter(
+                                        "@id_etiqueta",
+                                        NpgsqlTypes.NpgsqlDbType.Bigint)
+                                    {
+                                        Value = idEtiqueta
+                                    });
+
+                                comandoRechazo.Parameters.Add(
+                                    new NpgsqlParameter(
+                                        "@razon",
+                                        NpgsqlTypes.NpgsqlDbType.Text)
+                                    {
+                                        Value = razonRechazo
+                                    });
+
+                                comandoRechazo.Parameters.Add(
+                                    new NpgsqlParameter(
+                                        "@tratamiento",
+                                        NpgsqlTypes.NpgsqlDbType.Text)
+                                    {
+                                        Value = tratamientoRechazo
+                                    });
+
+                                comandoRechazo.Parameters.Add(
+                                    new NpgsqlParameter(
+                                        "@usuario",
+                                        NpgsqlTypes.NpgsqlDbType.Integer)
+                                    {
+                                        Value = Sesion.Actual.IdUsuario
+                                    });
+
+                                comandoRechazo.ExecuteNonQuery();
+                            }
+                        }
+
+                        transaccion.Commit();
+                    }
+                }
 
                 // --- OBTENER EL FOLIO RECIÉN CREADO ---
                 string folioGenerado = "";
@@ -387,10 +502,10 @@ namespace EtiquetaPro.Formularios.Captura
 
                 // --- DIBUJO DE LA SECCIÓN INFERIOR (FIRMAS) ---
                 y += 60;
-                float anchoFirma = (anchoTotal) / 4;
-                string[] firmas = { "ENTREGADO POR PRODUCCIÓN", "VALIDADO POR CALIDAD", "FECHA DE ENTREGA A ALMACÉN", "RECIBIDO POR ALMACÉN" };
+                float anchoFirma = (anchoTotal) / 2;
+                string[] firmas = { "ENTREGADO POR PRODUCCIÓN", "VALIDADO POR CALIDAD" };
 
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < 2; i++)
                 {
                     Rectangle rectFirma = new Rectangle((int)(margenX + (i * anchoFirma)), (int)y, (int)anchoFirma, 50);
                     g.DrawRectangle(penLinea, rectFirma);
