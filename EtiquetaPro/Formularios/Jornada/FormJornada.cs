@@ -32,6 +32,50 @@ namespace EtiquetaPro.Formularios.Jornada
             CargarJornadaActual();
             InicializarImpresionJornada();
         }
+        private string ObtenerFolioHojaJornada(long idJornada)
+        {
+            if (!Sesion.HaySesion)
+            {
+                throw new InvalidOperationException(
+                    "No hay una sesión activa.");
+            }
+
+            const string sql = @"
+        SELECT public.fn_obtener_folio_hoja_jornada(
+            @id_jornada,
+            @id_usuario
+        ) AS folio;";
+
+            using (var resultado = _db.ExecuteSelectQuery(
+                sql,
+                new[]
+                {
+            new NpgsqlParameter(
+                "@id_jornada",
+                NpgsqlTypes.NpgsqlDbType.Bigint)
+            {
+                Value = idJornada
+            },
+
+            new NpgsqlParameter(
+                "@id_usuario",
+                NpgsqlTypes.NpgsqlDbType.Integer)
+            {
+                Value = Sesion.Actual.IdUsuario
+            }
+                }))
+            {
+                if (resultado == null ||
+                    resultado.Rows.Count == 0 ||
+                    resultado.Rows[0]["folio"] == DBNull.Value)
+                {
+                    throw new InvalidOperationException(
+                        "No se pudo obtener el folio de la hoja.");
+                }
+
+                return resultado.Rows[0]["folio"].ToString();
+            }
+        }
 
         private void CargarTurnos()
         {

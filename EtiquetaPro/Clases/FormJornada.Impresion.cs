@@ -353,7 +353,6 @@ namespace EtiquetaPro.Formularios.Jornada
                             usuarios.Add(usuario);
                     }
 
-                    folioEntrega = string.Join(", ", folios);
                     confirmacionEntrega = string.Join(", ", fechas);
                     usuarioAlmacen = string.Join(", ", usuarios);
                 }
@@ -413,10 +412,7 @@ namespace EtiquetaPro.Formularios.Jornada
                         $"Jornada: {fechaJornada:yyyy-MM-dd}   |   " +
                         $"Turno: {turno}";
 
-                    string lineaConfirmacion =
-                        $"Confirmada: {confirmacionEntrega}   |   " +
-                        $"Almacén: {usuarioAlmacen}   |   " +
-                        $"Etiquetas: {datos.Rows.Count}";
+                    string lineaConfirmacion = $"Etiquetas: {datos.Rows.Count}";
 
                     using (var subtitulo = new Font("Arial", 9F, FontStyle.Bold))
                     using (var formatoEncabezado = new StringFormat())
@@ -660,6 +656,12 @@ namespace EtiquetaPro.Formularios.Jornada
                     {
                         return;
                     }
+
+                    // Generar el folio o recuperar el de una impresión anterior.
+                    // El evento PrintPage utiliza esta misma variable.
+                    folioEntrega = ObtenerFolioHojaJornada(idJornada);
+
+                    documento.DocumentName = folioEntrega;
 
                     documento.Print();
 
