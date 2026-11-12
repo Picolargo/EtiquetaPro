@@ -146,6 +146,7 @@
             this.btnImprimirJornada.TabIndex = 8;
             this.btnImprimirJornada.Text = "Imprimir Jornada";
             this.btnImprimirJornada.UseSelectable = true;
+            this.btnImprimirJornada.Click += new System.EventHandler(this.btnImprimirJornada_Click);
             // 
             // FormJornada
             // 

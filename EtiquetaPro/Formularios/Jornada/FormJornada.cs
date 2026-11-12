@@ -211,5 +211,10 @@ namespace EtiquetaPro.Formularios.Jornada
         {
             this.Close();
         }
+
+        private void btnImprimirJornada_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
