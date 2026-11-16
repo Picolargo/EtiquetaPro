@@ -264,6 +264,9 @@
     <EmbeddedResource Include="Formularios\Administracion\FormCalidadDialog.resx">
       <DependentUpon>FormCalidadDialog.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Almacen\FormHistorialEntregas.resx">
+      <DependentUpon>FormHistorialEntregas.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Almacen\FormRevisionTurno.resx">
       <DependentUpon>FormRevisionTurno.cs</DependentUpon>
     </EmbeddedResource>

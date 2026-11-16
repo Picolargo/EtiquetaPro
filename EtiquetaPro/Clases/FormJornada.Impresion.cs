@@ -255,12 +255,24 @@ namespace EtiquetaPro.Formularios.Jornada
                 : Convert.ToDecimal(fila[columna]).ToString("N2");
         }
 
-        private void GenerarHojaJornada(
-            DataTable datos,
-            long idJornada,
-            string supervisor,
-            DateTime fechaImpresion)
+        internal void GenerarHojaJornada(
+    DataTable datos,
+    long idJornada,
+    string supervisor,
+    DateTime fechaImpresion,
+    IWin32Window propietario = null,
+    string folioExistente = null)
         {
+            if (!Permisos.TienePermiso(
+    Sesion.Actual,
+    PermisoCodigos.ENTREGA_IMPRIMIR))
+            {
+                throw new UnauthorizedAccessException(
+                    "No tienes permiso para imprimir hojas de jornada.");
+            }
+
+            IWin32Window ventanaPropietaria = propietario ?? this;
+
             string[] titulos =
             {
                 "#",
@@ -652,21 +664,21 @@ namespace EtiquetaPro.Formularios.Jornada
                     dialogo.AllowSomePages = false;
                     dialogo.AllowSelection = false;
 
-                    if (dialogo.ShowDialog(this) != DialogResult.OK)
+                    if (dialogo.ShowDialog(ventanaPropietaria) != DialogResult.OK)
                     {
                         return;
                     }
 
-                    // Generar el folio o recuperar el de una impresión anterior.
-                    // El evento PrintPage utiliza esta misma variable.
-                    folioEntrega = ObtenerFolioHojaJornada(idJornada);
+                    folioEntrega = string.IsNullOrWhiteSpace(folioExistente)
+                        ? ObtenerFolioHojaJornada(idJornada)
+                        : folioExistente;
 
                     documento.DocumentName = folioEntrega;
 
                     documento.Print();
 
                     MessageBox.Show(
-                        this,
+                        ventanaPropietaria,
                         "La hoja de la jornada se envió a la impresora.",
                         "Impresión",
                         MessageBoxButtons.OK,
