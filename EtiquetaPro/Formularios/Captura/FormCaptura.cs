@@ -18,6 +18,7 @@ namespace EtiquetaPro.Formularios.Captura
         private Panel pnlDetalleOP;
         private RichTextBox txtDetalleOP;
         private int _solicitudDetalleOP;
+        private string _loteReferencia = "";
         public FormCaptura()
         {
             InitializeComponent();
@@ -104,23 +105,39 @@ namespace EtiquetaPro.Formularios.Captura
             }
         }
 
-        private void LimpiarFormulario()
+        private void LimpiarCalidad()
         {
-            txtLote.Text = "";
-            cmbOP.SelectedIndex = -1;
-            numCajon.Value = 1;
-            numKg.Value = 0;
-            numHumedad.Value = 0;
-            dtpFechaElaboracion.Value = DateTime.Today;
-            txtComentarios.Text = "";
-
             chkVerde.Checked = false;
             chkDetector.Checked = false;
             chkInsp.Checked = false;
             chkFEspec.Checked = false;
             chkRechazo.Checked = false;
+        }
 
+        private void ReiniciarDatosDelLote()
+        {
+            cmbOP.SelectedIndex = -1;
+            cmbJefeTurno.SelectedIndex = -1;
+            cmbCoordinador.SelectedIndex = -1;
+
+            numCajon.Value = 1;
+            numKg.Value = 0;
+            numHumedad.Value = 0;
+
+            dtpFechaElaboracion.Value = DateTime.Today;
+            txtComentarios.Text = "";
+
+            LimpiarCalidad();
             _versionActual = 0;
+        }
+
+        private void LimpiarFormulario()
+        {
+            _loteReferencia = "";
+            txtLote.Text = "";
+
+            ReiniciarDatosDelLote();
+
             txtLote.Focus();
         }
 
@@ -272,6 +289,7 @@ namespace EtiquetaPro.Formularios.Captura
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
+            RevisarCambioDeLote();
             // --- VALIDACIÓN DE CAMPOS OBLIGATORIOS ---
             if (string.IsNullOrWhiteSpace(txtLote.Text) || cmbOP.SelectedValue == null ||
                 cmbJefeTurno.SelectedValue == null || cmbCoordinador.SelectedValue == null)
@@ -476,22 +494,55 @@ namespace EtiquetaPro.Formularios.Captura
                     }
                 }
 
-                // --- OBTENER EL FOLIO RECIÉN CREADO ---
+                // La transacción ya fue confirmada: la etiqueta está guardada.
                 string folioGenerado = "";
-                string qFolio = "SELECT folio FROM public.etiqueta WHERE id_etiqueta = @id";
-                var dtFolio = _dbEtiquetaPro.ExecuteSelectQuery(qFolio, new NpgsqlParameter[] { new NpgsqlParameter("@id", idEtiqueta) });
-                if (dtFolio != null && dtFolio.Rows.Count > 0)
+
+                try
                 {
+                    const string qFolio =
+                        "SELECT folio FROM public.etiqueta WHERE id_etiqueta = @id";
+
+                    var dtFolio = _dbEtiquetaPro.ExecuteSelectQuery(
+                        qFolio,
+                        new NpgsqlParameter[]
+                        {
+            new NpgsqlParameter("@id", idEtiqueta)
+                        });
+
+                    if (dtFolio == null || dtFolio.Rows.Count == 0)
+                    {
+                        throw new InvalidOperationException(
+                            "No se pudo recuperar el folio de la etiqueta.");
+                    }
+
                     folioGenerado = dtFolio.Rows[0]["folio"].ToString();
+
+                    // Imprimir antes de limpiar: la impresión lee los controles.
+                    ImprimirEtiqueta(folioGenerado);
+
+                    MessageBox.Show(
+                        this,
+                        $"¡Etiqueta guardada exitosamente!\nFolio: {folioGenerado}",
+                        "Éxito",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                 }
-                // --------------------------------------
-
-                // 3. Mandar a Imprimir (Le pasamos el folio)
-                ImprimirEtiqueta(folioGenerado);
-
-                MessageBox.Show($"¡Etiqueta guardada exitosamente!\nFolio: {folioGenerado}", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                LimpiarFormulario();
+                catch (Exception exImpresion)
+                {
+                    MessageBox.Show(
+                        this,
+                        "La etiqueta quedó guardada, pero no se pudo completar " +
+                        "la consulta del folio o la impresión.\n\n" +
+                        "No vuelvas a capturarla; puedes consultarla y reimprimirla." +
+                        "\n\nDetalle: " + exImpresion.Message,
+                        "Etiqueta guardada",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+                finally
+                {
+                    PrepararSiguienteEtiqueta();
+                }
             }
             catch (Exception ex)
             {
@@ -782,6 +833,65 @@ namespace EtiquetaPro.Formularios.Captura
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
+        }
+
+        private void txtLote_Leave(object sender, EventArgs e)
+        {
+            RevisarCambioDeLote();
+        }
+        private void RevisarCambioDeLote()
+        {
+            string loteActual = txtLote.Text.Trim().ToUpperInvariant();
+
+            if (string.Equals(
+                loteActual,
+                _loteReferencia,
+                StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            // Si ya había un lote, se reinician los datos para el nuevo.
+            // En la primera captura no se borra lo que ya se haya llenado.
+            if (!string.IsNullOrEmpty(_loteReferencia))
+            {
+                ReiniciarDatosDelLote();
+            }
+
+            _loteReferencia = loteActual;
+
+            // Se conserva el nuevo lote escrito por el usuario.
+            txtLote.Text = loteActual;
+        }
+        private void PrepararSiguienteEtiqueta()
+        {
+            _loteReferencia = txtLote.Text.Trim().ToUpperInvariant();
+
+            // Conservamos lote, fecha, OP, jefe y coordinador.
+            numKg.Value = 0;
+            numHumedad.Value = 0;
+            txtComentarios.Text = "";
+
+            // Se conserva la limpieza de calidad que ya hacía tu formulario.
+            LimpiarCalidad();
+            _versionActual = 0;
+
+            if (numCajon.Value < numCajon.Maximum)
+            {
+                numCajon.Value += 1;
+            }
+            else
+            {
+                MessageBox.Show(
+                    this,
+                    "Se alcanzó el número máximo de cajón permitido. " +
+                    "Revisa el número antes de guardar otra etiqueta.",
+                    "Número de cajón",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+
+            numKg.Focus();
         }
     }
 }

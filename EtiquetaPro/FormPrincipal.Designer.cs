@@ -25,7 +25,6 @@
 
         // Controles del área de contenido
         private System.Windows.Forms.Panel pnlContenido;
-        private MetroFramework.Controls.MetroLabel lblBienvenida;
 
         protected override void Dispose(bool disposing)
         {
@@ -54,10 +53,8 @@
             this.lblPerfil = new MetroFramework.Controls.MetroLabel();
             this.lblUsuario = new MetroFramework.Controls.MetroLabel();
             this.pnlContenido = new System.Windows.Forms.Panel();
-            this.lblBienvenida = new MetroFramework.Controls.MetroLabel();
             this.pnlMenu.SuspendLayout();
             this.pnlStatus.SuspendLayout();
-            this.pnlContenido.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlMenu
@@ -118,7 +115,7 @@
             this.btnMenuAlmacen.Name = "btnMenuAlmacen";
             this.btnMenuAlmacen.Size = new System.Drawing.Size(200, 50);
             this.btnMenuAlmacen.TabIndex = 4;
-            this.btnMenuAlmacen.Text = "Revisión Almacén";
+            this.btnMenuAlmacen.Text = "Revisión Inventarios";
             this.btnMenuAlmacen.UseSelectable = true;
             this.btnMenuAlmacen.Click += new System.EventHandler(this.btnMenuAlmacen_Click);
             // 
@@ -178,7 +175,7 @@
             // 
             // pnlStatus
             // 
-            this.pnlStatus.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.pnlStatus.BackColor = System.Drawing.Color.Transparent;
             this.pnlStatus.Controls.Add(this.lblNotificaciones);
             this.pnlStatus.Controls.Add(this.lblJornada);
             this.pnlStatus.Controls.Add(this.lblPerfil);
@@ -231,22 +228,13 @@
             // 
             // pnlContenido
             // 
-            this.pnlContenido.Controls.Add(this.lblBienvenida);
+            this.pnlContenido.BackgroundImage = global::EtiquetaPro.Properties.Resources.Bienvenida_a_EtiquetaPro_con_manzanas;
+            this.pnlContenido.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlContenido.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContenido.Location = new System.Drawing.Point(220, 60);
             this.pnlContenido.Name = "pnlContenido";
             this.pnlContenido.Size = new System.Drawing.Size(760, 480);
             this.pnlContenido.TabIndex = 2;
-            // 
-            // lblBienvenida
-            // 
-            this.lblBienvenida.AutoSize = true;
-            this.lblBienvenida.FontSize = MetroFramework.MetroLabelSize.Tall;
-            this.lblBienvenida.Location = new System.Drawing.Point(250, 200);
-            this.lblBienvenida.Name = "lblBienvenida";
-            this.lblBienvenida.Size = new System.Drawing.Size(202, 25);
-            this.lblBienvenida.TabIndex = 0;
-            this.lblBienvenida.Text = "Bienvenido a EtiquetaPro";
             // 
             // FormPrincipal
             // 
@@ -257,13 +245,12 @@
             this.Controls.Add(this.pnlStatus);
             this.Controls.Add(this.pnlMenu);
             this.Name = "FormPrincipal";
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro";
             this.Load += new System.EventHandler(this.FormPrincipal_Load);
             this.pnlMenu.ResumeLayout(false);
             this.pnlStatus.ResumeLayout(false);
             this.pnlStatus.PerformLayout();
-            this.pnlContenido.ResumeLayout(false);
-            this.pnlContenido.PerformLayout();
             this.ResumeLayout(false);
 
         }

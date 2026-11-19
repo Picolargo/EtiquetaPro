@@ -126,6 +126,7 @@
             this.txtLote.UseSelectable = true;
             this.txtLote.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
             this.txtLote.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
+            this.txtLote.Leave += new System.EventHandler(this.txtLote_Leave);
             // 
             // lblOp
             // 
@@ -439,6 +440,7 @@
             this.MaximizeBox = false;
             this.Name = "FormCaptura";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro - Captura";
             this.Load += new System.EventHandler(this.FormCaptura_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numCajon)).EndInit();
