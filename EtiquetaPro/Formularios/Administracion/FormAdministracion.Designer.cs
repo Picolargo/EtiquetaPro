@@ -58,6 +58,7 @@
             this.btn_agregar_clave = new MetroFramework.Controls.MetroButton();
             this.grid_claves_desh = new MetroFramework.Controls.MetroGrid();
             this.lbl_titulo_claves = new MetroFramework.Controls.MetroLabel();
+            this.btn_delete_clave = new MetroFramework.Controls.MetroButton();
             this.tabControl.SuspendLayout();
             this.tabCalidades.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridCalidades)).BeginInit();
@@ -326,6 +327,7 @@
             // tabPage1
             // 
             this.tabPage1.BackColor = System.Drawing.Color.White;
+            this.tabPage1.Controls.Add(this.btn_delete_clave);
             this.tabPage1.Controls.Add(this.btn_agregar_clave);
             this.tabPage1.Controls.Add(this.grid_claves_desh);
             this.tabPage1.Controls.Add(this.lbl_titulo_claves);
@@ -339,7 +341,7 @@
             // 
             this.btn_agregar_clave.Location = new System.Drawing.Point(506, 21);
             this.btn_agregar_clave.Name = "btn_agregar_clave";
-            this.btn_agregar_clave.Size = new System.Drawing.Size(150, 25);
+            this.btn_agregar_clave.Size = new System.Drawing.Size(110, 25);
             this.btn_agregar_clave.TabIndex = 4;
             this.btn_agregar_clave.Text = "+ Agregar Clave";
             this.btn_agregar_clave.UseSelectable = true;
@@ -401,6 +403,15 @@
             this.lbl_titulo_claves.TabIndex = 5;
             this.lbl_titulo_claves.Text = "CLAVES DE PRODUCTOS MANZANA DESHIDRATADA";
             // 
+            // btn_delete_clave
+            // 
+            this.btn_delete_clave.Location = new System.Drawing.Point(632, 21);
+            this.btn_delete_clave.Name = "btn_delete_clave";
+            this.btn_delete_clave.Size = new System.Drawing.Size(109, 25);
+            this.btn_delete_clave.TabIndex = 7;
+            this.btn_delete_clave.Text = "- Borrar Clave";
+            this.btn_delete_clave.UseSelectable = true;
+            // 
             // FormAdministracion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -429,5 +440,6 @@
         private MetroFramework.Controls.MetroButton btn_agregar_clave;
         private MetroFramework.Controls.MetroGrid grid_claves_desh;
         private MetroFramework.Controls.MetroLabel lbl_titulo_claves;
+        private MetroFramework.Controls.MetroButton btn_delete_clave;
     }
 }
