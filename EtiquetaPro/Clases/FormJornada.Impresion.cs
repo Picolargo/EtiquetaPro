@@ -171,6 +171,21 @@ namespace EtiquetaPro.Formularios.Jornada
                         e.cantidad_kg,
                         e.humedad,
                         e.calidad_grupo,
+
+COALESCE(
+    (
+        SELECT string_agg(
+            replace(ce.codigo, '_', ' '),
+            chr(10)
+            ORDER BY ce.orden, ce.id_calidad
+        )
+        FROM public.etiqueta_calidad ec
+        JOIN public.calidad_estatus ce
+            ON ce.id_calidad = ec.id_calidad
+        WHERE ec.id_etiqueta = e.id_etiqueta
+    ),
+    'SIN ESTATUS'
+) AS calidad_detalle,
                         e.jefe_turno_nombre,
                         e.coordinador_nombre,
                         e.comentarios
@@ -290,18 +305,18 @@ namespace EtiquetaPro.Formularios.Jornada
 
             // Los anchos suman el 100% del espacio disponible.
             float[] proporciones =
-{
+            {
     0.03f, // #
-    0.11f, // Folio
+    0.10f, // Folio
     0.10f, // Lote
-    0.06f, // OP
+    0.05f, // OP
     0.05f, // Cajón
     0.06f, // Kg
-    0.07f, // Humedad
-    0.08f, // Calidad
-    0.12f, // Jefe Turno
-    0.12f, // Coord. Calidad
-    0.20f  // Comentarios
+    0.06f, // Humedad
+    0.17f, // Calidad: más espacio para los estados
+    0.11f, // Jefe Turno
+    0.11f, // Coord. Calidad
+    0.16f  // Comentarios: más compacta
 };
 
             DateTime fechaJornada = Convert.ToDateTime(
@@ -507,7 +522,7 @@ namespace EtiquetaPro.Formularios.Jornada
                             TextoHoja(fila, "numero_cajon"),
                             NumeroHoja(fila, "cantidad_kg"),
                             NumeroHoja(fila, "humedad"),
-                            TextoHoja(fila, "calidad_grupo"),
+                            TextoHoja(fila, "calidad_detalle"),
                             TextoHoja(fila, "jefe_turno_nombre"),
                             TextoHoja(fila, "coordinador_nombre"),
                             TextoHoja(fila, "comentarios")
@@ -535,9 +550,10 @@ namespace EtiquetaPro.Formularios.Jornada
                         }
 
                         DibujarFilaHoja(
-                            g, x, y, ancho, alto,
-                            proporciones, valores,
-                            normal, borde, false);
+    g, x, y, ancho, alto,
+    proporciones, valores,
+    normal, borde, false,
+    TextoHoja(fila, "calidad_grupo"));
 
                         y += alto;
                         filaActual++;
@@ -730,7 +746,8 @@ namespace EtiquetaPro.Formularios.Jornada
     string[] valores,
     Font fuente,
     Pen borde,
-    bool encabezado)
+    bool encabezado,
+string grupoCalidad = null)
         {
             using (var fondoEncabezado = new SolidBrush(
                 Color.FromArgb(230, 230, 230)))
@@ -757,7 +774,8 @@ namespace EtiquetaPro.Formularios.Jornada
                     }
                     else if (i == 7) // Columna Calidad.
                     {
-                        string calidad = (valores[i] ?? "")
+                        // El texto muestra los estados; el grupo determina el color.
+                        string calidad = (grupoCalidad ?? "")
                             .Trim()
                             .ToUpperInvariant();
 
