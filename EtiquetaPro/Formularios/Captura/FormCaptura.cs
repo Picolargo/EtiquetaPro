@@ -26,6 +26,48 @@ namespace EtiquetaPro.Formularios.Captura
             _dbReporteo = new DatabaseHelper(ConnectionProvider.CadenaReporteo());
             ConfigurarPanelDetalleOP();
         }
+        private bool ValidarLoteAntesDeGuardar()
+        {
+            try
+            {
+                string loteNormalizado;
+                string mensaje;
+
+                if (!ValidadorLote.Validar(
+                    txtLote.Text,
+                    out loteNormalizado,
+                    out mensaje))
+                {
+                    MessageBox.Show(
+                        this,
+                        mensaje,
+                        "Lote incorrecto",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    txtLote.Focus();
+                    txtLote.SelectAll();
+                    return false;
+                }
+
+                txtLote.Text = loteNormalizado;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "No se pudo consultar el catálogo de claves de producto.\n" +
+                    "No se guardó la etiqueta. Verifica la conexión y que " +
+                    "el catálogo exista en EtiquetaPro.\n\n" +
+                    "Detalle: " + ex.Message,
+                    "Validación de lote",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return false;
+            }
+        }
 
         private void FormCaptura_Load(object sender, EventArgs e)
         {
@@ -289,6 +331,8 @@ namespace EtiquetaPro.Formularios.Captura
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
+            if (!ValidarLoteAntesDeGuardar())
+                return;
             RevisarCambioDeLote();
             // --- VALIDACIÓN DE CAMPOS OBLIGATORIOS ---
             if (string.IsNullOrWhiteSpace(txtLote.Text) || cmbOP.SelectedValue == null ||
@@ -697,16 +741,71 @@ namespace EtiquetaPro.Formularios.Captura
 
                 // --- DIBUJO DE LA SECCIÓN INFERIOR (FIRMAS) ---
                 y += 60;
-                float anchoFirma = (anchoTotal) / 2;
-                string[] firmas = { "ENTREGADO POR PRODUCCIÓN", "VALIDADO POR CALIDAD" };
 
-                for (int i = 0; i < 2; i++)
+                // Usamos el mismo estatus que aparece impreso en la etiqueta.
+                bool esRechazo = string.Equals(
+                    textoCalidad,
+                    "RECHAZO",
+                    StringComparison.OrdinalIgnoreCase);
+
+                string[] firmas = esRechazo
+                    ? new[]
+                    {
+        "ENTREGADO POR PRODUCCIÓN",
+        "VALIDADO POR CALIDAD",
+        "GERENTE OPERATIVO",
+        "ASEGURAMIENTO DE CALIDAD"
+                    }
+                    : new[]
+                    {
+        "ENTREGADO POR PRODUCCIÓN",
+        "VALIDADO POR CALIDAD"
+                    };
+
+                float anchoFirma = anchoTotal / firmas.Length;
+
+                using (var fuenteFirma = new Font("Arial", 7, FontStyle.Bold))
+                using (var formatoFirma = new StringFormat
                 {
-                    Rectangle rectFirma = new Rectangle((int)(margenX + (i * anchoFirma)), (int)y, (int)anchoFirma, 50);
-                    g.DrawRectangle(penLinea, rectFirma);
+                    Alignment = StringAlignment.Center,
+                    LineAlignment = StringAlignment.Near
+                })
+                {
+                    for (int i = 0; i < firmas.Length; i++)
+                    {
+                        // Calcular los bordes evita huecos entre los recuadros.
+                        int izquierda = (int)(margenX + i * anchoFirma);
+                        int derecha = (int)(margenX + (i + 1) * anchoFirma);
 
-                    StringFormat sfTopCenter = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Near };
-                    g.DrawString(firmas[i], new Font("Arial", 7, FontStyle.Bold), brushNegro, rectFirma, sfTopCenter);
+                        Rectangle rectFirma = new Rectangle(
+                            izquierda,
+                            (int)y,
+                            derecha - izquierda,
+                            50);
+
+                        g.DrawRectangle(penLinea, rectFirma);
+
+                        // En rechazo damos margen al título y permitimos
+                        // que se distribuya en varias líneas.
+                        RectangleF rectTextoFirma = esRechazo
+                            ? new RectangleF(
+                                rectFirma.X + 3,
+                                rectFirma.Y + 2,
+                                rectFirma.Width - 6,
+                                rectFirma.Height - 4)
+                            : new RectangleF(
+                                rectFirma.X,
+                                rectFirma.Y,
+                                rectFirma.Width,
+                                rectFirma.Height);
+
+                        g.DrawString(
+                            firmas[i],
+                            fuenteFirma,
+                            brushNegro,
+                            rectTextoFirma,
+                            formatoFirma);
+                    }
                 }
             };
 

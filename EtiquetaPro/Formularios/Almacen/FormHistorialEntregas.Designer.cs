@@ -27,12 +27,12 @@
             this.dtpFiltro = new System.Windows.Forms.DateTimePicker();
             this.btnBuscar = new MetroFramework.Controls.MetroButton();
             this.gridEntregas = new MetroFramework.Controls.MetroGrid();
-            this.btnReimprimir = new MetroFramework.Controls.MetroButton();
             this.colIdEntrega = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFolio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFecha = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTurno = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnReimprimir = new MetroFramework.Controls.MetroButton();
             ((System.ComponentModel.ISupportInitialize)(this.gridEntregas)).BeginInit();
             this.SuspendLayout();
             // 
@@ -129,17 +129,6 @@
             this.gridEntregas.Size = new System.Drawing.Size(860, 420);
             this.gridEntregas.TabIndex = 4;
             // 
-            // btnReimprimir
-            // 
-            this.btnReimprimir.FontSize = MetroFramework.MetroButtonSize.Medium;
-            this.btnReimprimir.Location = new System.Drawing.Point(20, 575);
-            this.btnReimprimir.Name = "btnReimprimir";
-            this.btnReimprimir.Size = new System.Drawing.Size(200, 40);
-            this.btnReimprimir.TabIndex = 5;
-            this.btnReimprimir.Text = "Reimprimir Hoja Carta";
-            this.btnReimprimir.UseSelectable = true;
-            this.btnReimprimir.Click += new System.EventHandler(this.btnReimprimir_Click);
-            // 
             // colIdEntrega
             // 
             this.colIdEntrega.DataPropertyName = "id_entrega";
@@ -177,6 +166,17 @@
             this.colTotal.HeaderText = "Etiquetas";
             this.colTotal.Name = "colTotal";
             this.colTotal.ReadOnly = true;
+            // 
+            // btnReimprimir
+            // 
+            this.btnReimprimir.FontSize = MetroFramework.MetroButtonSize.Medium;
+            this.btnReimprimir.Location = new System.Drawing.Point(20, 575);
+            this.btnReimprimir.Name = "btnReimprimir";
+            this.btnReimprimir.Size = new System.Drawing.Size(200, 40);
+            this.btnReimprimir.TabIndex = 5;
+            this.btnReimprimir.Text = "Reimprimir Hoja Carta";
+            this.btnReimprimir.UseSelectable = true;
+            this.btnReimprimir.Click += new System.EventHandler(this.btnReimprimir_Click);
             // 
             // FormHistorialEntregas
             // 

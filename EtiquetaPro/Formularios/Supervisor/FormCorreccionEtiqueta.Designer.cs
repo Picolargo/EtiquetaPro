@@ -516,6 +516,7 @@
             this.MinimizeBox = false;
             this.Name = "FormCorreccionEtiqueta";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro - Corregir Etiqueta";
             this.Load += new System.EventHandler(this.FormCorreccionEtiqueta_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numCajon)).EndInit();

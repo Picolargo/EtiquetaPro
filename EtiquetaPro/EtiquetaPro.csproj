@@ -118,6 +118,7 @@
   <ItemGroup>
     <Compile Include="Clases\DatabaseHelper.cs" />
     <Compile Include="Clases\LabelAnimator.cs" />
+    <Compile Include="Clases\ValidadorLote.cs" />
     <Compile Include="Coneccion_Server.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -272,6 +273,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Captura\FormCaptura.resx">
       <DependentUpon>FormCaptura.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Consulta\FormConsultaEtiquetas.resx">
+      <DependentUpon>FormConsultaEtiquetas.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Jornada\FormJornada.resx">
       <DependentUpon>FormJornada.cs</DependentUpon>
