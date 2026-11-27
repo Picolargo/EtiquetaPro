@@ -146,6 +146,9 @@
     <Compile Include="Formularios\Administracion\FormCalidadDialog.Designer.cs">
       <DependentUpon>FormCalidadDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\Administracion\FormClaveProductoDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Formularios\Administracion\FormMotivoDialog.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -345,6 +345,7 @@
             this.btn_agregar_clave.TabIndex = 4;
             this.btn_agregar_clave.Text = "+ Agregar Clave";
             this.btn_agregar_clave.UseSelectable = true;
+            this.btn_agregar_clave.Click += new System.EventHandler(this.btn_agregar_clave_Click);
             // 
             // grid_claves_desh
             // 
@@ -390,8 +391,9 @@
             this.grid_claves_desh.RowHeadersVisible = false;
             this.grid_claves_desh.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.grid_claves_desh.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.grid_claves_desh.Size = new System.Drawing.Size(820, 180);
+            this.grid_claves_desh.Size = new System.Drawing.Size(820, 350);
             this.grid_claves_desh.TabIndex = 6;
+            this.grid_claves_desh.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.grid_claves_desh_CellDoubleClick);
             // 
             // lbl_titulo_claves
             // 
@@ -411,6 +413,7 @@
             this.btn_delete_clave.TabIndex = 7;
             this.btn_delete_clave.Text = "- Borrar Clave";
             this.btn_delete_clave.UseSelectable = true;
+            this.btn_delete_clave.Click += new System.EventHandler(this.btn_delete_clave_Click);
             // 
             // FormAdministracion
             // 

@@ -40,7 +40,7 @@ namespace EtiquetaPro.Formularios.Almacen
 
             ConfigurarColumnas();
 
-            dtpFiltro.Value = DateTime.Today;
+            dtpFiltro_1.Value = DateTime.Today;
 
             CargarHistorial();
         }
@@ -150,7 +150,7 @@ namespace EtiquetaPro.Formularios.Almacen
                             "@fecha",
                             NpgsqlTypes.NpgsqlDbType.Date)
                         {
-                            Value = dtpFiltro.Value.Date
+                            Value = dtpFiltro_1.Value.Date
                         }
                     });
 

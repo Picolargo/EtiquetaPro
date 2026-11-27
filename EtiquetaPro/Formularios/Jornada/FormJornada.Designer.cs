@@ -164,6 +164,7 @@
             this.MinimizeBox = false;
             this.Name = "FormJornada";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro - Jornadas";
             this.Load += new System.EventHandler(this.FormJornada_Load);
             this.pnlEstado.ResumeLayout(false);

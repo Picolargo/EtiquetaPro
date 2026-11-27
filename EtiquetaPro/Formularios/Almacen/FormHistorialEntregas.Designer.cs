@@ -5,7 +5,7 @@
         private System.ComponentModel.IContainer components = null;
         private MetroFramework.Controls.MetroLabel lblTitulo;
         private MetroFramework.Controls.MetroLabel lblFiltro;
-        private System.Windows.Forms.DateTimePicker dtpFiltro;
+        private System.Windows.Forms.DateTimePicker dtpFiltro_1;
         private MetroFramework.Controls.MetroButton btnBuscar;
         private MetroFramework.Controls.MetroGrid gridEntregas;
         private MetroFramework.Controls.MetroButton btnReimprimir;
@@ -24,7 +24,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
             this.lblFiltro = new MetroFramework.Controls.MetroLabel();
-            this.dtpFiltro = new System.Windows.Forms.DateTimePicker();
+            this.dtpFiltro_1 = new System.Windows.Forms.DateTimePicker();
             this.btnBuscar = new MetroFramework.Controls.MetroButton();
             this.gridEntregas = new MetroFramework.Controls.MetroGrid();
             this.colIdEntrega = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -33,6 +33,7 @@
             this.colTurno = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnReimprimir = new MetroFramework.Controls.MetroButton();
+            this.dtpFiltro_2 = new System.Windows.Forms.DateTimePicker();
             ((System.ComponentModel.ISupportInitialize)(this.gridEntregas)).BeginInit();
             this.SuspendLayout();
             // 
@@ -56,17 +57,17 @@
             this.lblFiltro.TabIndex = 1;
             this.lblFiltro.Text = "Filtrar por Fecha:";
             // 
-            // dtpFiltro
+            // dtpFiltro_1
             // 
-            this.dtpFiltro.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpFiltro.Location = new System.Drawing.Point(146, 100);
-            this.dtpFiltro.Name = "dtpFiltro";
-            this.dtpFiltro.Size = new System.Drawing.Size(120, 20);
-            this.dtpFiltro.TabIndex = 2;
+            this.dtpFiltro_1.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpFiltro_1.Location = new System.Drawing.Point(146, 100);
+            this.dtpFiltro_1.Name = "dtpFiltro_1";
+            this.dtpFiltro_1.Size = new System.Drawing.Size(120, 20);
+            this.dtpFiltro_1.TabIndex = 2;
             // 
             // btnBuscar
             // 
-            this.btnBuscar.Location = new System.Drawing.Point(280, 98);
+            this.btnBuscar.Location = new System.Drawing.Point(398, 100);
             this.btnBuscar.Name = "btnBuscar";
             this.btnBuscar.Size = new System.Drawing.Size(100, 25);
             this.btnBuscar.TabIndex = 3;
@@ -178,16 +179,26 @@
             this.btnReimprimir.UseSelectable = true;
             this.btnReimprimir.Click += new System.EventHandler(this.btnReimprimir_Click);
             // 
+            // dtpFiltro_2
+            // 
+            this.dtpFiltro_2.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpFiltro_2.Location = new System.Drawing.Point(272, 99);
+            this.dtpFiltro_2.Name = "dtpFiltro_2";
+            this.dtpFiltro_2.Size = new System.Drawing.Size(120, 20);
+            this.dtpFiltro_2.TabIndex = 6;
+            // 
             // FormHistorialEntregas
             // 
             this.ClientSize = new System.Drawing.Size(900, 630);
+            this.Controls.Add(this.dtpFiltro_2);
             this.Controls.Add(this.btnReimprimir);
             this.Controls.Add(this.gridEntregas);
             this.Controls.Add(this.btnBuscar);
-            this.Controls.Add(this.dtpFiltro);
+            this.Controls.Add(this.dtpFiltro_1);
             this.Controls.Add(this.lblFiltro);
             this.Controls.Add(this.lblTitulo);
             this.Name = "FormHistorialEntregas";
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro - Historial de Entregas";
             this.Load += new System.EventHandler(this.FormHistorialEntregas_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridEntregas)).EndInit();
@@ -201,5 +212,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colFecha;
         private System.Windows.Forms.DataGridViewTextBoxColumn colTurno;
         private System.Windows.Forms.DataGridViewTextBoxColumn colTotal;
+        private System.Windows.Forms.DateTimePicker dtpFiltro_2;
     }
 }

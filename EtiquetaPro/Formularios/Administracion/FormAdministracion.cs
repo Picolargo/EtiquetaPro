@@ -15,6 +15,13 @@ namespace EtiquetaPro.Formularios.Administracion
         {
             InitializeComponent();
             _db = new DatabaseHelper();
+
+            grid_claves_desh.MultiSelect = false;
+            grid_claves_desh.ReadOnly = true;
+            grid_claves_desh.AllowUserToAddRows = false;
+            grid_claves_desh.AllowUserToDeleteRows = false;
+            grid_claves_desh.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
         }
 
         private void FormAdministracion_Load(object sender, EventArgs e)
@@ -28,6 +35,173 @@ namespace EtiquetaPro.Formularios.Administracion
 
             CargarCalidades();
             CargarMotivos();
+            CargarClavesProducto();
+        }
+        // ==========================================
+        // PESTAÑA: CLAVES DE PRODUCTO
+        // ==========================================
+        private void CargarClavesProducto()
+        {
+            try
+            {
+                const string query = @"
+            SELECT clave, producto, activo
+            FROM public.cat_claves_producto_lote
+            ORDER BY clave;";
+
+                grid_claves_desh.DataSource = _db.ExecuteSelectQuery(query);
+
+                grid_claves_desh.Columns["clave"].HeaderText = "Clave";
+                grid_claves_desh.Columns["producto"].HeaderText = "Producto";
+                grid_claves_desh.Columns["activo"].HeaderText = "Activo";
+
+                grid_claves_desh.AutoSizeColumnsMode =
+                    DataGridViewAutoSizeColumnsMode.Fill;
+
+                grid_claves_desh.Columns["clave"].FillWeight = 20;
+                grid_claves_desh.Columns["producto"].FillWeight = 65;
+                grid_claves_desh.Columns["activo"].FillWeight = 15;
+
+                grid_claves_desh.ClearSelection();
+                grid_claves_desh.CurrentCell = null;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "Error al cargar las claves:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void btn_agregar_clave_Click(object sender, EventArgs e)
+        {
+            if (!Permisos.TienePermiso(
+                Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
+
+            using (var formulario = new FormClaveProductoDialog())
+            {
+                if (formulario.ShowDialog(this) == DialogResult.OK)
+                    CargarClavesProducto();
+            }
+        }
+
+        private void grid_claves_desh_CellDoubleClick(
+            object sender,
+            DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            if (!Permisos.TienePermiso(
+                Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
+
+            var fila = grid_claves_desh.Rows[e.RowIndex];
+
+            if (fila.IsNewRow)
+                return;
+
+            string clave = Convert.ToString(fila.Cells["clave"].Value);
+            string producto = Convert.ToString(fila.Cells["producto"].Value);
+            bool activo = Convert.ToBoolean(fila.Cells["activo"].Value);
+
+            using (var formulario = new FormClaveProductoDialog(
+                clave, producto, activo))
+            {
+                if (formulario.ShowDialog(this) == DialogResult.OK)
+                    CargarClavesProducto();
+            }
+        }
+
+        private void btn_delete_clave_Click(object sender, EventArgs e)
+        {
+            if (!Permisos.TienePermiso(
+                Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
+
+            if (grid_claves_desh.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(
+                    this,
+                    "Selecciona la clave que deseas borrar.",
+                    "Seleccionar clave",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            var fila = grid_claves_desh.SelectedRows[0];
+            string clave = Convert.ToString(fila.Cells["clave"].Value);
+            string producto = Convert.ToString(fila.Cells["producto"].Value);
+
+            if (MessageBox.Show(
+                this,
+                "¿Deseas borrar la clave " + clave + " (" + producto + ")?\n\n" +
+                "Los lotes existentes no se modificarán, pero esta clave " +
+                "dejará de aceptarse al guardar capturas o correcciones.\n\n" +
+                "También puedes desactivarla desde la ventana de edición.",
+                "Confirmar eliminación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                const string query = @"
+            DELETE FROM public.cat_claves_producto_lote
+            WHERE clave = @clave;";
+
+                int afectados;
+
+                using (var conexion = new NpgsqlConnection(
+                    ConnectionProvider.CadenaEtiquetaPro()))
+                using (var comando = new NpgsqlCommand(query, conexion))
+                {
+                    comando.Parameters.AddWithValue("@clave", clave);
+
+                    conexion.Open();
+                    afectados = comando.ExecuteNonQuery();
+                }
+
+                MessageBox.Show(
+                    this,
+                    afectados == 1
+                        ? "Clave eliminada correctamente."
+                        : "La clave ya no existe. Se actualizará el catálogo.",
+                    "Catálogo de claves",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                CargarClavesProducto();
+            }
+            catch (PostgresException ex)
+            {
+                MessageBox.Show(
+                    this,
+                    ex.SqlState == "23503"
+                        ? "No se puede borrar la clave porque tiene registros relacionados."
+                        : "Error al borrar la clave:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "Error al borrar la clave:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         // ==========================================

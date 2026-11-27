@@ -721,22 +721,22 @@ namespace EtiquetaPro.Formularios.Jornada
         }
 
         private static void DibujarFilaHoja(
-            Graphics g,
-            float x,
-            float y,
-            float ancho,
-            float alto,
-            float[] proporciones,
-            string[] valores,
-            Font fuente,
-            Pen borde,
-            bool encabezado)
+    Graphics g,
+    float x,
+    float y,
+    float ancho,
+    float alto,
+    float[] proporciones,
+    string[] valores,
+    Font fuente,
+    Pen borde,
+    bool encabezado)
         {
-            using (var fondo = new SolidBrush(
+            using (var fondoEncabezado = new SolidBrush(
                 Color.FromArgb(230, 230, 230)))
             using (var formato = new StringFormat())
             {
-                // Permitir que el texto continúe en varios renglones.
+                // Conservar el ajuste de texto en varios renglones.
                 formato.FormatFlags = 0;
                 formato.Trimming = StringTrimming.None;
                 formato.LineAlignment = StringAlignment.Center;
@@ -748,9 +748,49 @@ namespace EtiquetaPro.Formularios.Jornada
                     var celda = new RectangleF(
                         x, y, anchoColumna, alto);
 
-                    if (encabezado)
-                        g.FillRectangle(fondo, celda);
+                    Color colorTexto = Color.Black;
+                    Color colorFondo = Color.Empty;
 
+                    if (encabezado)
+                    {
+                        g.FillRectangle(fondoEncabezado, celda);
+                    }
+                    else if (i == 7) // Columna Calidad.
+                    {
+                        string calidad = (valores[i] ?? "")
+                            .Trim()
+                            .ToUpperInvariant();
+
+                        switch (calidad)
+                        {
+                            case "VERDE":
+                            case "APROBADO":
+                                colorFondo = Color.FromArgb(220, 240, 226);
+                                colorTexto = Color.FromArgb(25, 90, 50);
+                                break;
+
+                            case "AMARILLO":
+                                colorFondo = Color.FromArgb(255, 242, 194);
+                                colorTexto = Color.FromArgb(105, 75, 0);
+                                break;
+
+                            case "ROJO":
+                            case "RECHAZO":
+                                colorFondo = Color.FromArgb(250, 222, 222);
+                                colorTexto = Color.FromArgb(145, 35, 35);
+                                break;
+                        }
+
+                        if (!colorFondo.IsEmpty)
+                        {
+                            using (var fondoCalidad = new SolidBrush(colorFondo))
+                            {
+                                g.FillRectangle(fondoCalidad, celda);
+                            }
+                        }
+                    }
+
+                    // Dibujar el borde después del fondo.
                     g.DrawRectangle(
                         borde,
                         celda.X,
@@ -758,7 +798,7 @@ namespace EtiquetaPro.Formularios.Jornada
                         celda.Width,
                         celda.Height);
 
-                    if (i == 0 || i == 4)
+                    if (i == 0 || i == 4 || (!encabezado && i == 7))
                     {
                         formato.Alignment = StringAlignment.Center;
                     }
@@ -777,12 +817,15 @@ namespace EtiquetaPro.Formularios.Jornada
                         anchoColumna - 8F,
                         alto - 8F);
 
-                    g.DrawString(
-                        valores[i] ?? "",
-                        fuente,
-                        Brushes.Black,
-                        areaTexto,
-                        formato);
+                    using (var pincelTexto = new SolidBrush(colorTexto))
+                    {
+                        g.DrawString(
+                            valores[i] ?? "",
+                            fuente,
+                            pincelTexto,
+                            areaTexto,
+                            formato);
+                    }
 
                     x += anchoColumna;
                 }
