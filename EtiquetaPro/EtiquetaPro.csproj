@@ -283,6 +283,9 @@
     <EmbeddedResource Include="Formularios\Jornada\FormJornada.resx">
       <DependentUpon>FormJornada.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Reportes\FormReportes.resx">
+      <DependentUpon>FormReportes.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Supervisor\FormCorreccionEtiqueta.resx">
       <DependentUpon>FormCorreccionEtiqueta.cs</DependentUpon>
     </EmbeddedResource>
