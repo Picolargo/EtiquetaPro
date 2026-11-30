@@ -203,5 +203,13 @@ namespace EtiquetaPro
                 frm.ShowDialog(this);
             }
         }
+
+        private void btn_tratamiento_Click(object sender, EventArgs e)
+        {
+            using (var frm = new EtiquetaPro.Formularios.Calidad.FormTratamientos())
+            {
+                frm.ShowDialog(this);
+            }
+        }
     }
 }

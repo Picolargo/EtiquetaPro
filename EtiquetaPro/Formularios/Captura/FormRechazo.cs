@@ -10,9 +10,9 @@ namespace EtiquetaPro.Formularios.Captura
             get { return txtRazonRechazo.Text.Trim(); }
         }
 
-        public string Tratamiento
+        public string Ubicacion
         {
-            get { return txtTratamiento.Text.Trim(); }
+            get { return txtUbicacion.Text.Trim(); }
         }
 
         public FormRechazo()
@@ -35,16 +35,16 @@ namespace EtiquetaPro.Formularios.Captura
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtTratamiento.Text))
+            if (string.IsNullOrWhiteSpace(txtUbicacion.Text))
             {
                 MessageBox.Show(
                     this,
-                    "Escribe el tratamiento que se le dará al producto.",
+                    "Escribe la ubicación donde se encuentra el producto rechazado.",
                     "Dato obligatorio",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
 
-                txtTratamiento.Focus();
+                txtUbicacion.Focus();
                 return;
             }
 

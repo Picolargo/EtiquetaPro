@@ -59,12 +59,11 @@ namespace EtiquetaPro.Servicios
             v.coordinador_nombre,
             v.estado_ciclo,
             r.razon_rechazo,
+            r.ubicacion,
             r.tratamiento
         FROM public.v_etiqueta_detalle AS v
-        LEFT JOIN public.etiqueta AS e
-            ON e.folio = v.folio
         LEFT JOIN public.etiqueta_rechazo_captura AS r
-            ON r.id_etiqueta = e.id_etiqueta
+            ON r.id_etiqueta = v.id_etiqueta
         WHERE v.id_jornada = @id_jornada
         ORDER BY v.numero_cajon";
 

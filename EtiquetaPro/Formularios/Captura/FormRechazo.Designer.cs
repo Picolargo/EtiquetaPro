@@ -6,8 +6,8 @@
 
         private System.Windows.Forms.Label lblRazonRechazo;
         private System.Windows.Forms.TextBox txtRazonRechazo;
-        private System.Windows.Forms.Label lblTratamiento;
-        private System.Windows.Forms.TextBox txtTratamiento;
+        private System.Windows.Forms.Label lblUbicacion;
+        private System.Windows.Forms.TextBox txtUbicacion;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.Button btnCancelar;
 
@@ -25,8 +25,8 @@
         {
             this.lblRazonRechazo = new System.Windows.Forms.Label();
             this.txtRazonRechazo = new System.Windows.Forms.TextBox();
-            this.lblTratamiento = new System.Windows.Forms.Label();
-            this.txtTratamiento = new System.Windows.Forms.TextBox();
+            this.lblUbicacion = new System.Windows.Forms.Label();
+            this.txtUbicacion = new System.Windows.Forms.TextBox();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.btnCancelar = new System.Windows.Forms.Button();
             this.SuspendLayout();
@@ -54,32 +54,28 @@
                 new System.Drawing.Size(512, 110);
             this.txtRazonRechazo.TabIndex = 1;
 
-            // lblTratamiento
-            this.lblTratamiento.AutoSize = true;
-            this.lblTratamiento.Location =
+            // lblUbicacion
+            this.lblUbicacion.AutoSize = true;
+            this.lblUbicacion.Location =
                 new System.Drawing.Point(22, 178);
-            this.lblTratamiento.Name = "lblTratamiento";
-            this.lblTratamiento.Size =
-                new System.Drawing.Size(85, 19);
-            this.lblTratamiento.TabIndex = 2;
-            this.lblTratamiento.Text = "Tratamiento";
+            this.lblUbicacion.Name = "lblUbicacion";
+            this.lblUbicacion.Size =
+                new System.Drawing.Size(70, 19);
+            this.lblUbicacion.TabIndex = 2;
+            this.lblUbicacion.Text = "Ubicación";
 
-            // txtTratamiento
-            this.txtTratamiento.AcceptsReturn = true;
-            this.txtTratamiento.Location =
+            // txtUbicacion
+            this.txtUbicacion.Location =
                 new System.Drawing.Point(26, 205);
-            this.txtTratamiento.MaxLength = 10000;
-            this.txtTratamiento.Multiline = true;
-            this.txtTratamiento.Name = "txtTratamiento";
-            this.txtTratamiento.ScrollBars =
-                System.Windows.Forms.ScrollBars.Vertical;
-            this.txtTratamiento.Size =
-                new System.Drawing.Size(512, 110);
-            this.txtTratamiento.TabIndex = 3;
+            this.txtUbicacion.MaxLength = 200;
+            this.txtUbicacion.Name = "txtUbicacion";
+            this.txtUbicacion.Size =
+                new System.Drawing.Size(512, 25);
+            this.txtUbicacion.TabIndex = 3;
 
             // btnAceptar
             this.btnAceptar.Location =
-                new System.Drawing.Point(270, 337);
+                new System.Drawing.Point(270, 262);
             this.btnAceptar.Name = "btnAceptar";
             this.btnAceptar.Size =
                 new System.Drawing.Size(130, 36);
@@ -93,7 +89,7 @@
             this.btnCancelar.DialogResult =
                 System.Windows.Forms.DialogResult.Cancel;
             this.btnCancelar.Location =
-                new System.Drawing.Point(408, 337);
+                new System.Drawing.Point(408, 262);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size =
                 new System.Drawing.Size(130, 36);
@@ -107,11 +103,11 @@
             this.AutoScaleMode =
                 System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnCancelar;
-            this.ClientSize = new System.Drawing.Size(564, 395);
+            this.ClientSize = new System.Drawing.Size(564, 320);
             this.Controls.Add(this.lblRazonRechazo);
             this.Controls.Add(this.txtRazonRechazo);
-            this.Controls.Add(this.lblTratamiento);
-            this.Controls.Add(this.txtTratamiento);
+            this.Controls.Add(this.lblUbicacion);
+            this.Controls.Add(this.txtUbicacion);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.btnCancelar);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);

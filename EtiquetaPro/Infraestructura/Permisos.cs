@@ -28,6 +28,8 @@ namespace EtiquetaPro.Infraestructura
         public const string REPORTE_EXPORTAR = "REPORTE_EXPORTAR";
         public const string AUDITORIA_VER = "AUDITORIA_VER";
         public const string CATALOGO_ADMIN = "CATALOGO_ADMIN";
+        public const string TRATAMIENTO_GESTIONAR = "TRATAMIENTO_GESTIONAR";
+        public const string REPORTE_SEGUIMIENTO_TRATAMIENTO = "REPORTE_SEGUIMIENTO_TRATAMIENTO";
     }
 
     /// <summary>
@@ -67,6 +69,15 @@ namespace EtiquetaPro.Infraestructura
                 PermisoCodigos.DEVOLUCION_CONSULTAR,
                 PermisoCodigos.NOTIFICACION_VER,
                 PermisoCodigos.REPORTE_VER,
+                PermisoCodigos.REPORTE_EXPORTAR,
+                PermisoCodigos.REPORTE_SEGUIMIENTO_TRATAMIENTO
+            },
+                // CALIDAD
+                [PerfilCodigo.CALIDAD] = new HashSet<string>(System.StringComparer.Ordinal)
+            {
+                PermisoCodigos.ETIQUETA_CONSULTAR,
+                PermisoCodigos.TRATAMIENTO_GESTIONAR,
+                PermisoCodigos.REPORTE_VER,
                 PermisoCodigos.REPORTE_EXPORTAR
             },
                 // ADMIN (y Súper Administrador)
@@ -98,6 +109,7 @@ namespace EtiquetaPro.Infraestructura
                 PermisoCodigos.NOTIFICACION_VER,
                 PermisoCodigos.REPORTE_VER,
                 PermisoCodigos.REPORTE_EXPORTAR,
+                PermisoCodigos.REPORTE_SEGUIMIENTO_TRATAMIENTO,
                 
                 // Auditoría y Catálogos
                 PermisoCodigos.AUDITORIA_VER,

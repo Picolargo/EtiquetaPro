@@ -9,7 +9,8 @@
         DESCONOCIDO = 0,
         SUPERVISOR = 1,
         ALMACEN = 2,
-        ADMIN = 3
+        ADMIN = 3,
+        CALIDAD = 4
     }
 
     public static class PerfilCodigoExtensions
@@ -21,6 +22,7 @@
                 case PerfilCodigo.SUPERVISOR: return "SUPERVISOR";
                 case PerfilCodigo.ALMACEN: return "ALMACEN";
                 case PerfilCodigo.ADMIN: return "ADMIN";
+                case PerfilCodigo.CALIDAD: return "CALIDAD";
                 default: return string.Empty;
             }
         }
@@ -32,6 +34,7 @@
                 case PerfilCodigo.SUPERVISOR: return "Supervisor";
                 case PerfilCodigo.ALMACEN: return "Almacén";
                 case PerfilCodigo.ADMIN: return "Administrador";
+                case PerfilCodigo.CALIDAD: return "Calidad";
                 default: return "Desconocido";
             }
         }
@@ -52,6 +55,7 @@
                 case "ALMACÉN": return PerfilCodigo.ALMACEN;
                 case "ADMINISTRADOR":
                 case "SUPER ADMINISTRADOR": return PerfilCodigo.ADMIN;
+                case "CALIDAD": return PerfilCodigo.CALIDAD;
                 default: return PerfilCodigo.DESCONOCIDO;
             }
         }

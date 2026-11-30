@@ -53,6 +53,7 @@
             this.lblPerfil = new MetroFramework.Controls.MetroLabel();
             this.lblUsuario = new MetroFramework.Controls.MetroLabel();
             this.pnlContenido = new System.Windows.Forms.Panel();
+            this.btn_tratamiento = new MetroFramework.Controls.MetroButton();
             this.pnlMenu.SuspendLayout();
             this.pnlStatus.SuspendLayout();
             this.SuspendLayout();
@@ -60,6 +61,7 @@
             // pnlMenu
             // 
             this.pnlMenu.BackColor = System.Drawing.Color.White;
+            this.pnlMenu.Controls.Add(this.btn_tratamiento);
             this.pnlMenu.Controls.Add(this.btnMenuAdmin);
             this.pnlMenu.Controls.Add(this.btnMenuReportes);
             this.pnlMenu.Controls.Add(this.btnMenuEntregas);
@@ -236,6 +238,17 @@
             this.pnlContenido.Size = new System.Drawing.Size(760, 480);
             this.pnlContenido.TabIndex = 2;
             // 
+            // btn_tratamiento
+            // 
+            this.btn_tratamiento.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_tratamiento.Location = new System.Drawing.Point(0, 450);
+            this.btn_tratamiento.Name = "btn_tratamiento";
+            this.btn_tratamiento.Size = new System.Drawing.Size(200, 50);
+            this.btn_tratamiento.TabIndex = 9;
+            this.btn_tratamiento.Text = "Tratamiento";
+            this.btn_tratamiento.UseSelectable = true;
+            this.btn_tratamiento.Click += new System.EventHandler(this.btn_tratamiento_Click);
+            // 
             // FormPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -255,6 +268,6 @@
 
         }
 
-        
+        private MetroFramework.Controls.MetroButton btn_tratamiento;
     }
 }

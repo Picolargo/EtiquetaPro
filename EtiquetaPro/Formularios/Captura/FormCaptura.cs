@@ -374,7 +374,7 @@ namespace EtiquetaPro.Formularios.Captura
             }
 
             string razonRechazo = null;
-            string tratamientoRechazo = null;
+            string ubicacionRechazo = null;
 
             if (chkRechazo.Checked)
             {
@@ -386,7 +386,7 @@ namespace EtiquetaPro.Formularios.Captura
                     }
 
                     razonRechazo = formulario.RazonRechazo;
-                    tratamientoRechazo = formulario.Tratamiento;
+                    ubicacionRechazo = formulario.Ubicacion;
                 }
             }
 
@@ -482,14 +482,14 @@ namespace EtiquetaPro.Formularios.Captura
                 (
                     id_etiqueta,
                     razon_rechazo,
-                    tratamiento,
+                    ubicacion,
                     creado_por
                 )
                 VALUES
                 (
                     @id_etiqueta,
                     @razon,
-                    @tratamiento,
+                    @ubicacion,
                     @usuario
                 );";
 
@@ -516,10 +516,10 @@ namespace EtiquetaPro.Formularios.Captura
 
                                 comandoRechazo.Parameters.Add(
                                     new NpgsqlParameter(
-                                        "@tratamiento",
+                                        "@ubicacion",
                                         NpgsqlTypes.NpgsqlDbType.Text)
                                     {
-                                        Value = tratamientoRechazo
+                                        Value = ubicacionRechazo
                                     });
 
                                 comandoRechazo.Parameters.Add(
