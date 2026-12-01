@@ -30,6 +30,7 @@ namespace EtiquetaPro.Infraestructura
         public const string CATALOGO_ADMIN = "CATALOGO_ADMIN";
         public const string TRATAMIENTO_GESTIONAR = "TRATAMIENTO_GESTIONAR";
         public const string REPORTE_SEGUIMIENTO_TRATAMIENTO = "REPORTE_SEGUIMIENTO_TRATAMIENTO";
+        public const string REPORTE_HUMEDAD = "REPORTE_HUMEDAD";
     }
 
     /// <summary>
@@ -78,6 +79,7 @@ namespace EtiquetaPro.Infraestructura
                 PermisoCodigos.ETIQUETA_CONSULTAR,
                 PermisoCodigos.TRATAMIENTO_GESTIONAR,
                 PermisoCodigos.REPORTE_VER,
+                PermisoCodigos.REPORTE_HUMEDAD,
                 PermisoCodigos.REPORTE_EXPORTAR
             },
                 // ADMIN (y Súper Administrador)
@@ -116,6 +118,7 @@ namespace EtiquetaPro.Infraestructura
                 PermisoCodigos.CATALOGO_ADMIN,
                     //calidad
                 PermisoCodigos.TRATAMIENTO_GESTIONAR,
+                PermisoCodigos.REPORTE_HUMEDAD
             }
             };
 

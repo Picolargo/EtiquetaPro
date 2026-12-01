@@ -49,7 +49,62 @@ namespace EtiquetaPro.Servicios
 
         public static void Exportar(DataGridView grid, string hoja, string titulo, string ruta)
         {
+            ExportarVarias(ruta, new[] { new HojaExcel(grid, hoja, titulo) });
+        }
+
+        public class HojaExcel
+        {
+            public DataGridView Grid;
+            public string Nombre;
+            public string Titulo;
+            public HojaExcel(DataGridView grid, string nombre, string titulo)
+            {
+                Grid = grid; Nombre = nombre; Titulo = titulo;
+            }
+        }
+
+        /// <summary>Exporta varias grids, cada una en su propia hoja.</summary>
+        public static void ExportarVarias(IWin32Window owner, string nombreBase, params HojaExcel[] hojas)
+        {
+            if (hojas == null || hojas.Length == 0 || hojas[0].Grid == null || hojas[0].Grid.Rows.Count == 0)
+            {
+                MessageBox.Show(owner, "No hay datos para exportar.", "Exportar",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (var dlg = new SaveFileDialog())
+            {
+                dlg.Filter = "Libro de Excel (*.xlsx)|*.xlsx";
+                dlg.FileName = nombreBase + "_" + DateTime.Now.ToString("yyyyMMdd_HHmm") + ".xlsx";
+                if (dlg.ShowDialog(owner) != DialogResult.OK) return;
+
+                try
+                {
+                    ExportarVarias(dlg.FileName, hojas);
+                    MessageBox.Show(owner, "Archivo guardado correctamente.", "Exportar",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(owner, "No se pudo exportar: " + ex.Message, "Exportar",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private static void ExportarVarias(string ruta, HojaExcel[] hojas)
+        {
             using (var pkg = new ExcelPackage())
+            {
+                foreach (var h in hojas)
+                    if (h.Grid != null) AgregarHoja(pkg, h.Grid, h.Nombre, h.Titulo);
+                pkg.SaveAs(new FileInfo(ruta));
+            }
+        }
+
+        private static void AgregarHoja(ExcelPackage pkg, DataGridView grid, string hoja, string titulo)
+        {
             {
                 var ws = pkg.Workbook.Worksheets.Add(hoja);
 
@@ -117,7 +172,6 @@ namespace EtiquetaPro.Servicios
                     ws.Column(i).Style.WrapText = true;
                 ws.View.FreezePanes(encabezado + 1, 1);
 
-                pkg.SaveAs(new FileInfo(ruta));
             }
         }
     }

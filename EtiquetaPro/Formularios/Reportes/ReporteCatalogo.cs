@@ -44,6 +44,20 @@ namespace EtiquetaPro.Formularios.Reportes
                     Nombre = "Seguimiento de tratamiento de rechazos",
                     Permiso = PermisoCodigos.REPORTE_SEGUIMIENTO_TRATAMIENTO,
                     Crear = () => new RptSeguimientoTratamientoControl()
+                },
+                new ReporteDefinicion
+                {
+                    Id = "RECHAZADOS",
+                    Nombre = "Producto rechazado",
+                    Permiso = PermisoCodigos.REPORTE_VER,          // todos los niveles
+                    Crear = () => new RptRechazadosControl()
+                },
+                new ReporteDefinicion
+                {
+                    Id = "HUMEDAD",
+                    Nombre = "Humedad por cajón, OP y turno",
+                    Permiso = PermisoCodigos.REPORTE_HUMEDAD,      // Administrador y Calidad
+                    Crear = () => new RptHumedadControl()
                 }
             };
         }

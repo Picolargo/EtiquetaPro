@@ -6,15 +6,6 @@
 
         // Controles del menú lateral
         private System.Windows.Forms.Panel pnlMenu;
-        private MetroFramework.Controls.MetroButton btnMenuInicio;
-        private MetroFramework.Controls.MetroButton btnMenuJornada;
-        private MetroFramework.Controls.MetroButton btnMenuCaptura;
-        private MetroFramework.Controls.MetroButton btnMenuCorrecciones;
-        private MetroFramework.Controls.MetroButton btnMenuConsulta;
-        private MetroFramework.Controls.MetroButton btnMenuAlmacen;
-        private MetroFramework.Controls.MetroButton btnMenuEntregas;
-        private MetroFramework.Controls.MetroButton btnMenuReportes;
-        private MetroFramework.Controls.MetroButton btnMenuAdmin;
 
         // Controles de la barra de estado (Abajo)
         private System.Windows.Forms.Panel pnlStatus;
@@ -38,16 +29,16 @@
         private void InitializeComponent()
         {
             this.pnlMenu = new System.Windows.Forms.Panel();
-            this.btn_tratamiento = new MetroFramework.Controls.MetroButton();
-            this.btnMenuAdmin = new MetroFramework.Controls.MetroButton();
-            this.btnMenuReportes = new MetroFramework.Controls.MetroButton();
-            this.btnMenuEntregas = new MetroFramework.Controls.MetroButton();
-            this.btnMenuAlmacen = new MetroFramework.Controls.MetroButton();
-            this.btnMenuConsulta = new MetroFramework.Controls.MetroButton();
-            this.btnMenuCorrecciones = new MetroFramework.Controls.MetroButton();
-            this.btnMenuCaptura = new MetroFramework.Controls.MetroButton();
-            this.btnMenuJornada = new MetroFramework.Controls.MetroButton();
-            this.btnMenuInicio = new MetroFramework.Controls.MetroButton();
+            this.btn_tratamiento = new Sunny.UI.UIButton();
+            this.btn_MenuAdmin = new Sunny.UI.UIButton();
+            this.btn_MenuReportes = new Sunny.UI.UIButton();
+            this.btn_MenuEntregas = new Sunny.UI.UIButton();
+            this.btn_MenuAlmacen = new Sunny.UI.UIButton();
+            this.btn_MenuConsulta = new Sunny.UI.UIButton();
+            this.btn_MenuCorrecciones = new Sunny.UI.UIButton();
+            this.btn_MenuCaptura = new Sunny.UI.UIButton();
+            this.btn_MenuJornada = new Sunny.UI.UIButton();
+            this.btn_inicio = new Sunny.UI.UIButton();
             this.pnlStatus = new System.Windows.Forms.Panel();
             this.lblNotificaciones = new MetroFramework.Controls.MetroLabel();
             this.lblJornada = new MetroFramework.Controls.MetroLabel();
@@ -62,130 +53,279 @@
             // 
             this.pnlMenu.BackColor = System.Drawing.Color.White;
             this.pnlMenu.Controls.Add(this.btn_tratamiento);
-            this.pnlMenu.Controls.Add(this.btnMenuAdmin);
-            this.pnlMenu.Controls.Add(this.btnMenuReportes);
-            this.pnlMenu.Controls.Add(this.btnMenuEntregas);
-            this.pnlMenu.Controls.Add(this.btnMenuAlmacen);
-            this.pnlMenu.Controls.Add(this.btnMenuConsulta);
-            this.pnlMenu.Controls.Add(this.btnMenuCorrecciones);
-            this.pnlMenu.Controls.Add(this.btnMenuCaptura);
-            this.pnlMenu.Controls.Add(this.btnMenuJornada);
-            this.pnlMenu.Controls.Add(this.btnMenuInicio);
+            this.pnlMenu.Controls.Add(this.btn_MenuAdmin);
+            this.pnlMenu.Controls.Add(this.btn_MenuReportes);
+            this.pnlMenu.Controls.Add(this.btn_MenuEntregas);
+            this.pnlMenu.Controls.Add(this.btn_MenuAlmacen);
+            this.pnlMenu.Controls.Add(this.btn_MenuConsulta);
+            this.pnlMenu.Controls.Add(this.btn_MenuCorrecciones);
+            this.pnlMenu.Controls.Add(this.btn_MenuCaptura);
+            this.pnlMenu.Controls.Add(this.btn_MenuJornada);
+            this.pnlMenu.Controls.Add(this.btn_inicio);
             this.pnlMenu.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlMenu.Location = new System.Drawing.Point(20, 60);
             this.pnlMenu.Name = "pnlMenu";
-            this.pnlMenu.Size = new System.Drawing.Size(200, 520);
+            this.pnlMenu.Size = new System.Drawing.Size(200, 582);
             this.pnlMenu.TabIndex = 0;
             // 
             // btn_tratamiento
             // 
+            this.btn_tratamiento.BackColor = System.Drawing.Color.White;
+            this.btn_tratamiento.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btn_tratamiento.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btn_tratamiento.Location = new System.Drawing.Point(0, 450);
+            this.btn_tratamiento.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_tratamiento.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_tratamiento.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_tratamiento.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_tratamiento.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_tratamiento.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_tratamiento.Location = new System.Drawing.Point(0, 315);
+            this.btn_tratamiento.MinimumSize = new System.Drawing.Size(1, 1);
             this.btn_tratamiento.Name = "btn_tratamiento";
-            this.btn_tratamiento.Size = new System.Drawing.Size(200, 50);
-            this.btn_tratamiento.TabIndex = 9;
+            this.btn_tratamiento.Radius = 0;
+            this.btn_tratamiento.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.Size = new System.Drawing.Size(200, 35);
+            this.btn_tratamiento.TabIndex = 18;
             this.btn_tratamiento.Text = "Tratamiento";
-            this.btn_tratamiento.UseSelectable = true;
-            this.btn_tratamiento.Visible = false;
+            this.btn_tratamiento.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btn_tratamiento.Click += new System.EventHandler(this.btn_tratamiento_Click);
             // 
-            // btnMenuAdmin
+            // btn_MenuAdmin
             // 
-            this.btnMenuAdmin.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuAdmin.Location = new System.Drawing.Point(0, 400);
-            this.btnMenuAdmin.Name = "btnMenuAdmin";
-            this.btnMenuAdmin.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuAdmin.TabIndex = 7;
-            this.btnMenuAdmin.Text = "Administración";
-            this.btnMenuAdmin.UseSelectable = true;
-            this.btnMenuAdmin.Click += new System.EventHandler(this.btnMenuAdmin_Click);
+            this.btn_MenuAdmin.BackColor = System.Drawing.Color.White;
+            this.btn_MenuAdmin.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuAdmin.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_MenuAdmin.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuAdmin.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_MenuAdmin.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_MenuAdmin.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_MenuAdmin.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_MenuAdmin.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuAdmin.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuAdmin.Location = new System.Drawing.Point(0, 280);
+            this.btn_MenuAdmin.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_MenuAdmin.Name = "btn_MenuAdmin";
+            this.btn_MenuAdmin.Radius = 0;
+            this.btn_MenuAdmin.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuAdmin.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuAdmin.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuAdmin.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuAdmin.Size = new System.Drawing.Size(200, 35);
+            this.btn_MenuAdmin.TabIndex = 17;
+            this.btn_MenuAdmin.Text = "Administración";
+            this.btn_MenuAdmin.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuAdmin.Click += new System.EventHandler(this.btn_MenuAdmin_Click);
             // 
-            // btnMenuReportes
+            // btn_MenuReportes
             // 
-            this.btnMenuReportes.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuReportes.Location = new System.Drawing.Point(0, 350);
-            this.btnMenuReportes.Name = "btnMenuReportes";
-            this.btnMenuReportes.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuReportes.TabIndex = 6;
-            this.btnMenuReportes.Text = "Reportes";
-            this.btnMenuReportes.UseSelectable = true;
-            this.btnMenuReportes.Click += new System.EventHandler(this.btnMenuReportes_Click);
+            this.btn_MenuReportes.BackColor = System.Drawing.Color.White;
+            this.btn_MenuReportes.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuReportes.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_MenuReportes.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuReportes.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_MenuReportes.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_MenuReportes.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_MenuReportes.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_MenuReportes.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuReportes.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuReportes.Location = new System.Drawing.Point(0, 245);
+            this.btn_MenuReportes.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_MenuReportes.Name = "btn_MenuReportes";
+            this.btn_MenuReportes.Radius = 0;
+            this.btn_MenuReportes.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuReportes.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuReportes.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuReportes.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuReportes.Size = new System.Drawing.Size(200, 35);
+            this.btn_MenuReportes.TabIndex = 16;
+            this.btn_MenuReportes.Text = "Reportes";
+            this.btn_MenuReportes.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuReportes.Click += new System.EventHandler(this.btn_MenuReportes_Click);
             // 
-            // btnMenuEntregas
+            // btn_MenuEntregas
             // 
-            this.btnMenuEntregas.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuEntregas.Location = new System.Drawing.Point(0, 300);
-            this.btnMenuEntregas.Name = "btnMenuEntregas";
-            this.btnMenuEntregas.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuEntregas.TabIndex = 5;
-            this.btnMenuEntregas.Text = "Entregas";
-            this.btnMenuEntregas.UseSelectable = true;
-            this.btnMenuEntregas.Click += new System.EventHandler(this.btnMenuEntregas_Click);
+            this.btn_MenuEntregas.BackColor = System.Drawing.Color.White;
+            this.btn_MenuEntregas.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuEntregas.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_MenuEntregas.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuEntregas.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_MenuEntregas.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_MenuEntregas.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_MenuEntregas.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_MenuEntregas.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuEntregas.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuEntregas.Location = new System.Drawing.Point(0, 210);
+            this.btn_MenuEntregas.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_MenuEntregas.Name = "btn_MenuEntregas";
+            this.btn_MenuEntregas.Radius = 0;
+            this.btn_MenuEntregas.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuEntregas.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuEntregas.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuEntregas.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuEntregas.Size = new System.Drawing.Size(200, 35);
+            this.btn_MenuEntregas.TabIndex = 15;
+            this.btn_MenuEntregas.Text = "Entregas";
+            this.btn_MenuEntregas.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuEntregas.Click += new System.EventHandler(this.btn_MenuEntregas_Click);
             // 
-            // btnMenuAlmacen
+            // btn_MenuAlmacen
             // 
-            this.btnMenuAlmacen.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuAlmacen.Location = new System.Drawing.Point(0, 250);
-            this.btnMenuAlmacen.Name = "btnMenuAlmacen";
-            this.btnMenuAlmacen.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuAlmacen.TabIndex = 4;
-            this.btnMenuAlmacen.Text = "Revisión Inventarios";
-            this.btnMenuAlmacen.UseSelectable = true;
-            this.btnMenuAlmacen.Click += new System.EventHandler(this.btnMenuAlmacen_Click);
+            this.btn_MenuAlmacen.BackColor = System.Drawing.Color.White;
+            this.btn_MenuAlmacen.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuAlmacen.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_MenuAlmacen.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuAlmacen.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_MenuAlmacen.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_MenuAlmacen.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_MenuAlmacen.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_MenuAlmacen.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuAlmacen.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuAlmacen.Location = new System.Drawing.Point(0, 175);
+            this.btn_MenuAlmacen.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_MenuAlmacen.Name = "btn_MenuAlmacen";
+            this.btn_MenuAlmacen.Radius = 0;
+            this.btn_MenuAlmacen.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuAlmacen.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuAlmacen.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuAlmacen.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuAlmacen.Size = new System.Drawing.Size(200, 35);
+            this.btn_MenuAlmacen.TabIndex = 14;
+            this.btn_MenuAlmacen.Text = "Revisión Almacen";
+            this.btn_MenuAlmacen.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuAlmacen.Click += new System.EventHandler(this.btn_MenuAlmacen_Click);
             // 
-            // btnMenuConsulta
+            // btn_MenuConsulta
             // 
-            this.btnMenuConsulta.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuConsulta.Location = new System.Drawing.Point(0, 200);
-            this.btnMenuConsulta.Name = "btnMenuConsulta";
-            this.btnMenuConsulta.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuConsulta.TabIndex = 3;
-            this.btnMenuConsulta.Text = "Consultar Etiquetas";
-            this.btnMenuConsulta.UseSelectable = true;
-            this.btnMenuConsulta.Click += new System.EventHandler(this.btnMenuConsulta_Click);
+            this.btn_MenuConsulta.BackColor = System.Drawing.Color.White;
+            this.btn_MenuConsulta.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuConsulta.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_MenuConsulta.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuConsulta.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_MenuConsulta.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_MenuConsulta.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_MenuConsulta.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_MenuConsulta.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuConsulta.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuConsulta.Location = new System.Drawing.Point(0, 140);
+            this.btn_MenuConsulta.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_MenuConsulta.Name = "btn_MenuConsulta";
+            this.btn_MenuConsulta.Radius = 0;
+            this.btn_MenuConsulta.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuConsulta.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuConsulta.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuConsulta.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuConsulta.Size = new System.Drawing.Size(200, 35);
+            this.btn_MenuConsulta.TabIndex = 13;
+            this.btn_MenuConsulta.Text = "Consultar Etiquetas";
+            this.btn_MenuConsulta.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuConsulta.Click += new System.EventHandler(this.btn_MenuConsulta_Click);
             // 
-            // btnMenuCorrecciones
+            // btn_MenuCorrecciones
             // 
-            this.btnMenuCorrecciones.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuCorrecciones.Location = new System.Drawing.Point(0, 150);
-            this.btnMenuCorrecciones.Name = "btnMenuCorrecciones";
-            this.btnMenuCorrecciones.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuCorrecciones.TabIndex = 8;
-            this.btnMenuCorrecciones.Text = "Correcciones de Etiquetas";
-            this.btnMenuCorrecciones.UseSelectable = true;
-            this.btnMenuCorrecciones.Click += new System.EventHandler(this.btnMenuCorrecciones_Click);
+            this.btn_MenuCorrecciones.BackColor = System.Drawing.Color.White;
+            this.btn_MenuCorrecciones.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuCorrecciones.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_MenuCorrecciones.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuCorrecciones.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_MenuCorrecciones.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_MenuCorrecciones.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_MenuCorrecciones.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_MenuCorrecciones.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuCorrecciones.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuCorrecciones.Location = new System.Drawing.Point(0, 105);
+            this.btn_MenuCorrecciones.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_MenuCorrecciones.Name = "btn_MenuCorrecciones";
+            this.btn_MenuCorrecciones.Radius = 0;
+            this.btn_MenuCorrecciones.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuCorrecciones.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuCorrecciones.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuCorrecciones.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuCorrecciones.Size = new System.Drawing.Size(200, 35);
+            this.btn_MenuCorrecciones.TabIndex = 12;
+            this.btn_MenuCorrecciones.Text = "Correcciones de Etiquetas";
+            this.btn_MenuCorrecciones.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuCorrecciones.Click += new System.EventHandler(this.btn_MenuCorrecciones_Click);
             // 
-            // btnMenuCaptura
+            // btn_MenuCaptura
             // 
-            this.btnMenuCaptura.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuCaptura.Location = new System.Drawing.Point(0, 100);
-            this.btnMenuCaptura.Name = "btnMenuCaptura";
-            this.btnMenuCaptura.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuCaptura.TabIndex = 2;
-            this.btnMenuCaptura.Text = "Captura de Etiquetas";
-            this.btnMenuCaptura.UseSelectable = true;
-            this.btnMenuCaptura.Click += new System.EventHandler(this.btnMenuCaptura_Click);
+            this.btn_MenuCaptura.BackColor = System.Drawing.Color.White;
+            this.btn_MenuCaptura.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuCaptura.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_MenuCaptura.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuCaptura.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_MenuCaptura.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_MenuCaptura.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_MenuCaptura.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_MenuCaptura.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuCaptura.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuCaptura.Location = new System.Drawing.Point(0, 70);
+            this.btn_MenuCaptura.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_MenuCaptura.Name = "btn_MenuCaptura";
+            this.btn_MenuCaptura.Radius = 0;
+            this.btn_MenuCaptura.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuCaptura.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuCaptura.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuCaptura.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuCaptura.Size = new System.Drawing.Size(200, 35);
+            this.btn_MenuCaptura.TabIndex = 11;
+            this.btn_MenuCaptura.Text = "Captura de Etiquetas";
+            this.btn_MenuCaptura.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuCaptura.Click += new System.EventHandler(this.btn_MenuCaptura_Click);
             // 
-            // btnMenuJornada
+            // btn_MenuJornada
             // 
-            this.btnMenuJornada.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuJornada.Location = new System.Drawing.Point(0, 50);
-            this.btnMenuJornada.Name = "btnMenuJornada";
-            this.btnMenuJornada.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuJornada.TabIndex = 1;
-            this.btnMenuJornada.Text = "Jornadas";
-            this.btnMenuJornada.UseSelectable = true;
-            this.btnMenuJornada.Click += new System.EventHandler(this.btnMenuJornada_Click);
+            this.btn_MenuJornada.BackColor = System.Drawing.Color.White;
+            this.btn_MenuJornada.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_MenuJornada.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_MenuJornada.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuJornada.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_MenuJornada.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_MenuJornada.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_MenuJornada.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_MenuJornada.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_MenuJornada.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuJornada.Location = new System.Drawing.Point(0, 35);
+            this.btn_MenuJornada.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_MenuJornada.Name = "btn_MenuJornada";
+            this.btn_MenuJornada.Radius = 0;
+            this.btn_MenuJornada.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuJornada.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuJornada.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuJornada.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_MenuJornada.Size = new System.Drawing.Size(200, 35);
+            this.btn_MenuJornada.TabIndex = 10;
+            this.btn_MenuJornada.Text = "Jornada";
+            this.btn_MenuJornada.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_MenuJornada.Click += new System.EventHandler(this.btn_MenuJornada_Click);
             // 
-            // btnMenuInicio
+            // btn_inicio
             // 
-            this.btnMenuInicio.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnMenuInicio.Location = new System.Drawing.Point(0, 0);
-            this.btnMenuInicio.Name = "btnMenuInicio";
-            this.btnMenuInicio.Size = new System.Drawing.Size(200, 50);
-            this.btnMenuInicio.TabIndex = 0;
-            this.btnMenuInicio.Text = "Inicio";
-            this.btnMenuInicio.UseSelectable = true;
+            this.btn_inicio.BackColor = System.Drawing.Color.White;
+            this.btn_inicio.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_inicio.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_inicio.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_inicio.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_inicio.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_inicio.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_inicio.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_inicio.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_inicio.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_inicio.Location = new System.Drawing.Point(0, 0);
+            this.btn_inicio.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_inicio.Name = "btn_inicio";
+            this.btn_inicio.Radius = 0;
+            this.btn_inicio.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_inicio.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_inicio.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_inicio.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_inicio.Size = new System.Drawing.Size(200, 35);
+            this.btn_inicio.TabIndex = 3;
+            this.btn_inicio.Text = "Inicio";
+            this.btn_inicio.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             // 
             // pnlStatus
             // 
@@ -195,9 +335,9 @@
             this.pnlStatus.Controls.Add(this.lblPerfil);
             this.pnlStatus.Controls.Add(this.lblUsuario);
             this.pnlStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlStatus.Location = new System.Drawing.Point(220, 540);
+            this.pnlStatus.Location = new System.Drawing.Point(220, 602);
             this.pnlStatus.Name = "pnlStatus";
-            this.pnlStatus.Size = new System.Drawing.Size(760, 40);
+            this.pnlStatus.Size = new System.Drawing.Size(763, 40);
             this.pnlStatus.TabIndex = 1;
             // 
             // lblNotificaciones
@@ -247,20 +387,21 @@
             this.pnlContenido.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContenido.Location = new System.Drawing.Point(220, 60);
             this.pnlContenido.Name = "pnlContenido";
-            this.pnlContenido.Size = new System.Drawing.Size(760, 480);
+            this.pnlContenido.Size = new System.Drawing.Size(763, 542);
             this.pnlContenido.TabIndex = 2;
             // 
             // FormPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1000, 600);
+            this.ClientSize = new System.Drawing.Size(1003, 662);
             this.Controls.Add(this.pnlContenido);
             this.Controls.Add(this.pnlStatus);
             this.Controls.Add(this.pnlMenu);
             this.Name = "FormPrincipal";
             this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.FormPrincipal_Load);
             this.pnlMenu.ResumeLayout(false);
             this.pnlStatus.ResumeLayout(false);
@@ -268,7 +409,15 @@
             this.ResumeLayout(false);
 
         }
-
-        private MetroFramework.Controls.MetroButton btn_tratamiento;
+        private Sunny.UI.UIButton btn_inicio;
+        private Sunny.UI.UIButton btn_MenuJornada;
+        private Sunny.UI.UIButton btn_MenuCaptura;
+        private Sunny.UI.UIButton btn_MenuCorrecciones;
+        private Sunny.UI.UIButton btn_MenuConsulta;
+        private Sunny.UI.UIButton btn_MenuAlmacen;
+        private Sunny.UI.UIButton btn_MenuEntregas;
+        private Sunny.UI.UIButton btn_MenuReportes;
+        private Sunny.UI.UIButton btn_MenuAdmin;
+        private Sunny.UI.UIButton btn_tratamiento;
     }
 }

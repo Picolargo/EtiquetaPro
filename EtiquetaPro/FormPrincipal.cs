@@ -70,14 +70,14 @@ namespace EtiquetaPro
             var perfil = Sesion.Actual.Perfil;
 
             // Ejemplo: Ocultar botones si no tienen permiso
-            btnMenuAdmin.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.CATALOGO_ADMIN);
-            btnMenuJornada.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.JORNADA_ABRIR);
-            btnMenuCaptura.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_CREAR);
-            btnMenuAlmacen.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.REVISION_CONSULTAR);
-            btnMenuEntregas.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ENTREGA_CONSULTAR);
-            btnMenuReportes.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.REPORTE_VER);
-            btnMenuConsulta.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_CONSULTAR);
-            btnMenuCorrecciones.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_EDITAR);
+            btn_MenuAdmin.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.CATALOGO_ADMIN);
+            btn_MenuJornada.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.JORNADA_ABRIR);
+            btn_MenuCaptura.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_CREAR);
+            btn_MenuAlmacen.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.REVISION_CONSULTAR);
+            btn_MenuEntregas.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ENTREGA_CONSULTAR);
+            btn_MenuReportes.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.REPORTE_VER);
+            btn_MenuConsulta.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_CONSULTAR);
+            btn_MenuCorrecciones.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_EDITAR);
             btn_tratamiento.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.TRATAMIENTO_GESTIONAR);
         }
 
@@ -141,15 +141,7 @@ namespace EtiquetaPro
             }
         }
 
-        private void btnMenuAdmin_Click(object sender, EventArgs e)
-        {
-            using (var frm = new EtiquetaPro.Formularios.Administracion.FormAdministracion())
-            {
-                frm.ShowDialog(this);
-            }
-        }
-
-        private void btnMenuJornada_Click(object sender, EventArgs e)
+        private void btn_MenuJornada_Click(object sender, EventArgs e)
         {
             using (var frm = new EtiquetaPro.Formularios.Jornada.FormJornada())
             {
@@ -157,7 +149,7 @@ namespace EtiquetaPro
             }
         }
 
-        private void btnMenuCaptura_Click(object sender, EventArgs e)
+        private void btn_MenuCaptura_Click(object sender, EventArgs e)
         {
             using (var frm = new EtiquetaPro.Formularios.Captura.FormCaptura())
             {
@@ -165,23 +157,7 @@ namespace EtiquetaPro
             }
         }
 
-        private void btnMenuConsulta_Click(object sender, EventArgs e)
-        {
-            using (var frm = new EtiquetaPro.Formularios.Consulta.FormConsultaEtiquetas())
-            {
-                frm.ShowDialog(this);
-            }
-        }
-
-        private void btnMenuAlmacen_Click(object sender, EventArgs e)
-        {
-            using (var frm = new EtiquetaPro.Formularios.Almacen.FormTurnosAlmacen())
-            {
-                frm.ShowDialog(this);
-            }
-        }
-
-        private void btnMenuCorrecciones_Click(object sender, EventArgs e)
+        private void btn_MenuCorrecciones_Click(object sender, EventArgs e)
         {
             using (var frm = new EtiquetaPro.Formularios.Supervisor.FormPanelSupervisor())
             {
@@ -189,7 +165,23 @@ namespace EtiquetaPro
             }
         }
 
-        private void btnMenuEntregas_Click(object sender, EventArgs e)
+        private void btn_MenuConsulta_Click(object sender, EventArgs e)
+        {
+            using (var frm = new EtiquetaPro.Formularios.Consulta.FormConsultaEtiquetas())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
+        private void btn_MenuAlmacen_Click(object sender, EventArgs e)
+        {
+            using (var frm = new EtiquetaPro.Formularios.Almacen.FormTurnosAlmacen())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
+        private void btn_MenuEntregas_Click(object sender, EventArgs e)
         {
             using (var frm = new EtiquetaPro.Formularios.Almacen.FormHistorialEntregas())
             {
@@ -197,9 +189,17 @@ namespace EtiquetaPro
             }
         }
 
-        private void btnMenuReportes_Click(object sender, EventArgs e)
+        private void btn_MenuReportes_Click(object sender, EventArgs e)
         {
             using (var frm = new EtiquetaPro.Formularios.Reportes.FormReportes())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
+        private void btn_MenuAdmin_Click(object sender, EventArgs e)
+        {
+            using (var frm = new EtiquetaPro.Formularios.Administracion.FormAdministracion())
             {
                 frm.ShowDialog(this);
             }

@@ -113,9 +113,39 @@ namespace EtiquetaPro.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap arrow_14996019 {
+            get {
+                object obj = ResourceManager.GetObject("arrow_14996019", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Bienvenida_a_EtiquetaPro_con_manzanas {
             get {
                 object obj = ResourceManager.GetObject("Bienvenida a EtiquetaPro con manzanas", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap house {
+            get {
+                object obj = ResourceManager.GetObject("house", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap house_3318471 {
+            get {
+                object obj = ResourceManager.GetObject("house_3318471", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
