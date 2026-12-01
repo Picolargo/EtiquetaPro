@@ -38,6 +38,7 @@
         private void InitializeComponent()
         {
             this.pnlMenu = new System.Windows.Forms.Panel();
+            this.btn_tratamiento = new MetroFramework.Controls.MetroButton();
             this.btnMenuAdmin = new MetroFramework.Controls.MetroButton();
             this.btnMenuReportes = new MetroFramework.Controls.MetroButton();
             this.btnMenuEntregas = new MetroFramework.Controls.MetroButton();
@@ -53,7 +54,6 @@
             this.lblPerfil = new MetroFramework.Controls.MetroLabel();
             this.lblUsuario = new MetroFramework.Controls.MetroLabel();
             this.pnlContenido = new System.Windows.Forms.Panel();
-            this.btn_tratamiento = new MetroFramework.Controls.MetroButton();
             this.pnlMenu.SuspendLayout();
             this.pnlStatus.SuspendLayout();
             this.SuspendLayout();
@@ -76,6 +76,18 @@
             this.pnlMenu.Name = "pnlMenu";
             this.pnlMenu.Size = new System.Drawing.Size(200, 520);
             this.pnlMenu.TabIndex = 0;
+            // 
+            // btn_tratamiento
+            // 
+            this.btn_tratamiento.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_tratamiento.Location = new System.Drawing.Point(0, 450);
+            this.btn_tratamiento.Name = "btn_tratamiento";
+            this.btn_tratamiento.Size = new System.Drawing.Size(200, 50);
+            this.btn_tratamiento.TabIndex = 9;
+            this.btn_tratamiento.Text = "Tratamiento";
+            this.btn_tratamiento.UseSelectable = true;
+            this.btn_tratamiento.Visible = false;
+            this.btn_tratamiento.Click += new System.EventHandler(this.btn_tratamiento_Click);
             // 
             // btnMenuAdmin
             // 
@@ -237,17 +249,6 @@
             this.pnlContenido.Name = "pnlContenido";
             this.pnlContenido.Size = new System.Drawing.Size(760, 480);
             this.pnlContenido.TabIndex = 2;
-            // 
-            // btn_tratamiento
-            // 
-            this.btn_tratamiento.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btn_tratamiento.Location = new System.Drawing.Point(0, 450);
-            this.btn_tratamiento.Name = "btn_tratamiento";
-            this.btn_tratamiento.Size = new System.Drawing.Size(200, 50);
-            this.btn_tratamiento.TabIndex = 9;
-            this.btn_tratamiento.Text = "Tratamiento";
-            this.btn_tratamiento.UseSelectable = true;
-            this.btn_tratamiento.Click += new System.EventHandler(this.btn_tratamiento_Click);
             // 
             // FormPrincipal
             // 

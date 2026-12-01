@@ -113,7 +113,9 @@ namespace EtiquetaPro.Infraestructura
                 
                 // Auditoría y Catálogos
                 PermisoCodigos.AUDITORIA_VER,
-                PermisoCodigos.CATALOGO_ADMIN
+                PermisoCodigos.CATALOGO_ADMIN,
+                    //calidad
+                PermisoCodigos.TRATAMIENTO_GESTIONAR,
             }
             };
 

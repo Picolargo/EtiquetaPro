@@ -78,6 +78,7 @@ namespace EtiquetaPro
             btnMenuReportes.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.REPORTE_VER);
             btnMenuConsulta.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_CONSULTAR);
             btnMenuCorrecciones.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.ETIQUETA_EDITAR);
+            btn_tratamiento.Visible = Permisos.TienePermiso(perfil, PermisoCodigos.TRATAMIENTO_GESTIONAR);
         }
 
         // =========================================================

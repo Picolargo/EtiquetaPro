@@ -92,8 +92,7 @@ namespace EtiquetaPro.Formularios.Calidad
             grid.AutoGenerateColumns = false;
             grid.Columns.Clear();
 
-            grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "id_etiqueta", DataPropertyName = "id_etiqueta", Visible = false });
-            grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "es_rechazo", DataPropertyName = "es_rechazo", Visible = false });
+            
 
             var folio = Col("folio", "Folio", 120);
             folio.Frozen = true; // se queda fija al desplazar horizontalmente
@@ -114,6 +113,8 @@ namespace EtiquetaPro.Formularios.Calidad
             grid.Columns.Add(Col("tratamiento", "Tratamiento", 300, null, true));
             grid.Columns.Add(Col("tratamiento_por", "Tratamiento por", 130));
             grid.Columns.Add(Col("tratamiento_en", "Fecha tratamiento", 140, "dd/MM/yyyy HH:mm"));
+            grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "id_etiqueta", DataPropertyName = "id_etiqueta", Visible = false });
+            grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "es_rechazo", DataPropertyName = "es_rechazo", Visible = false });
 
             grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             grid.ScrollBars = ScrollBars.Both;
