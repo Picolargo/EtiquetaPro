@@ -51,7 +51,7 @@ namespace EtiquetaPro.Formularios.Reportes
 
             dtpDesde.Value = DateTime.Today.AddDays(-30);
             dtpHasta.Value = DateTime.Today;
-            btnExportar.Visible = Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.REPORTE_EXPORTAR);
+            btn_Exportar.Visible = Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.REPORTE_EXPORTAR);
             _cargando = false;
 
             Buscar();
@@ -142,9 +142,29 @@ namespace EtiquetaPro.Formularios.Reportes
             }
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e) { Buscar(); }
+        private void txtBuscar_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Buscar(); }
+        }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
+        private void cmbEstado_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (!_cargando && IsHandleCreated) Buscar();
+        }
+
+        private void grid_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || grid.Columns[e.ColumnIndex].Name != "tratamiento") return;
+            if (e.Value == null || e.Value == DBNull.Value || string.IsNullOrEmpty(Convert.ToString(e.Value)))
+                e.CellStyle.BackColor = Color.FromArgb(255, 243, 205);
+        }
+
+        private void btn_Buscar_Click(object sender, EventArgs e)
+        {
+            Buscar();
+        }
+
+        private void btn_Limpiar_Click(object sender, EventArgs e)
         {
             _cargando = true;
             dtpDesde.Value = DateTime.Today.AddDays(-30);
@@ -156,27 +176,10 @@ namespace EtiquetaPro.Formularios.Reportes
             Buscar();
         }
 
-        private void txtBuscar_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Buscar(); }
-        }
-
-        private void cmbEstado_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (!_cargando && IsHandleCreated) Buscar();
-        }
-
-        private void btnExportar_Click(object sender, EventArgs e)
+        private void btn_Exportar_Click(object sender, EventArgs e)
         {
             ExcelExportador.ExportarConDialogo(FindForm(), grid, "Seguimiento",
                 "Seguimiento de tratamiento de rechazos", "SeguimientoTratamiento");
-        }
-
-        private void grid_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-        {
-            if (e.RowIndex < 0 || grid.Columns[e.ColumnIndex].Name != "tratamiento") return;
-            if (e.Value == null || e.Value == DBNull.Value || string.IsNullOrEmpty(Convert.ToString(e.Value)))
-                e.CellStyle.BackColor = Color.FromArgb(255, 243, 205);
         }
     }
 }

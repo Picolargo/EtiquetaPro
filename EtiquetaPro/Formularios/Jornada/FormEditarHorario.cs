@@ -28,7 +28,7 @@ namespace EtiquetaPro.Formularios.Jornada
             lblInfoJornada.Text = $"Cambiando jornada del día: {_fechaOperativa:dd/MM/yyyy}\nInició a las: {_horaInicioReal:HH:mm}";
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private void btn_Guardar_Click(object sender, EventArgs e)
         {
             if (!mtbHoraFin.MaskCompleted)
             {
@@ -88,7 +88,7 @@ namespace EtiquetaPro.Formularios.Jornada
             }
         }
 
-        private void btnCancelar_Click(object sender, EventArgs e)
+        private void btn_Cancelar_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
             this.Close();

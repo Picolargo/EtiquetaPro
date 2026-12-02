@@ -58,8 +58,38 @@ namespace EtiquetaPro.Formularios.Administracion
             }
             return "#FFFFFF"; // Color por defecto
         }
+        /// <summary>
+        /// Valida si el número de orden ya está ocupado por otra calidad.
+        /// Retorna true si el orden está disponible, false si ya existe.
+        /// </summary>
+        private bool ValidarOrdenDisponible(int orden)
+        {
+            try
+            {
+                // Si estamos editando, excluimos nuestra propia calidad de la búsqueda
+                string query = "SELECT COUNT(1) FROM public.calidad_estatus WHERE orden = @orden";
+                if (_idCalidad.HasValue)
+                {
+                    query += " AND id_calidad != @id";
+                }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+                var p = new NpgsqlParameter[]
+                {
+                    new NpgsqlParameter("@orden", (short)orden),
+                    new NpgsqlParameter("@id", _idCalidad ?? 0)
+                };
+
+                int count = _db.ExecuteScalarInt(query, p);
+                return count == 0; // Si es 0, el orden está libre
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al validar el orden: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        private void btn_Guardar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtCodigo.Text) || string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -126,40 +156,10 @@ namespace EtiquetaPro.Formularios.Administracion
             }
         }
 
-        private void btnCancelar_Click(object sender, EventArgs e)
+        private void btn_Cancelar_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
             this.Close();
-        }
-        /// <summary>
-        /// Valida si el número de orden ya está ocupado por otra calidad.
-        /// Retorna true si el orden está disponible, false si ya existe.
-        /// </summary>
-        private bool ValidarOrdenDisponible(int orden)
-        {
-            try
-            {
-                // Si estamos editando, excluimos nuestra propia calidad de la búsqueda
-                string query = "SELECT COUNT(1) FROM public.calidad_estatus WHERE orden = @orden";
-                if (_idCalidad.HasValue)
-                {
-                    query += " AND id_calidad != @id";
-                }
-
-                var p = new NpgsqlParameter[]
-                {
-                    new NpgsqlParameter("@orden", (short)orden),
-                    new NpgsqlParameter("@id", _idCalidad ?? 0)
-                };
-
-                int count = _db.ExecuteScalarInt(query, p);
-                return count == 0; // Si es 0, el orden está libre
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al validar el orden: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
         }
     }
 }

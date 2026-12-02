@@ -39,7 +39,7 @@ namespace EtiquetaPro.Formularios.Reportes
             }
             dtpDesde.Value = DateTime.Today.AddDays(-7);
             dtpHasta.Value = DateTime.Today;
-            btnExportar.Visible = Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.REPORTE_EXPORTAR);
+            btn_Exportar.Visible = Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.REPORTE_EXPORTAR);
             _cargando = false;
 
             Buscar();
@@ -125,9 +125,17 @@ namespace EtiquetaPro.Formularios.Reportes
             }
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e) { Buscar(); }
+        private void txtBuscar_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Buscar(); }
+        }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
+        private void btn_Buscar_Click(object sender, EventArgs e)
+        {
+            Buscar();
+        }
+
+        private void btn_Limpiar_Click(object sender, EventArgs e)
         {
             _cargando = true;
             dtpDesde.Value = DateTime.Today.AddDays(-7);
@@ -138,12 +146,7 @@ namespace EtiquetaPro.Formularios.Reportes
             Buscar();
         }
 
-        private void txtBuscar_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Buscar(); }
-        }
-
-        private void btnExportar_Click(object sender, EventArgs e)
+        private void btn_Exportar_Click(object sender, EventArgs e)
         {
             ExcelExportador.ExportarVarias(FindForm(), "Humedad",
                 new ExcelExportador.HojaExcel(gridResumen, "Resumen", "Humedad - resumen por turno y OP"),

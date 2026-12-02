@@ -89,7 +89,7 @@ namespace EtiquetaPro.Formularios.Almacen
                 gridEntregas.Columns.Remove("colConfirmada");
             }
 
-            btnReimprimir.Enabled = false;
+            btn_Reimprimir.Enabled = false;
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
@@ -103,7 +103,7 @@ namespace EtiquetaPro.Formularios.Almacen
                 Sesion.Actual,
                 PermisoCodigos.ENTREGA_CONSULTAR))
             {
-                btnReimprimir.Enabled = false;
+                btn_Reimprimir.Enabled = false;
                 return;
             }
 
@@ -125,8 +125,8 @@ namespace EtiquetaPro.Formularios.Almacen
                 return;
             }
 
-            btnBuscar.Enabled = false;
-            btnReimprimir.Enabled = false;
+            btn_Buscar.Enabled = false;
+            btn_Reimprimir.Enabled = false;
 
             try
             {
@@ -243,14 +243,14 @@ namespace EtiquetaPro.Formularios.Almacen
             }
             finally
             {
-                btnBuscar.Enabled = true;
+                btn_Buscar.Enabled = true;
                 ActualizarBotonReimprimir();
             }
         }
 
         private void ActualizarBotonReimprimir()
         {
-            btnReimprimir.Enabled =
+            btn_Reimprimir.Enabled =
                 Permisos.TienePermiso(
                     Sesion.Actual,
                     PermisoCodigos.ENTREGA_CONSULTAR) &&
@@ -260,9 +260,7 @@ namespace EtiquetaPro.Formularios.Almacen
                 gridEntregas.Rows.Count > 0;
         }
 
-        private void btnReimprimir_Click(
-            object sender,
-            EventArgs e)
+        private void btn_Reimprimir_Click(object sender, EventArgs e)
         {
             if (!Permisos.TienePermiso(
                     Sesion.Actual,
@@ -318,7 +316,7 @@ namespace EtiquetaPro.Formularios.Almacen
                 return;
             }
 
-            btnReimprimir.Enabled = false;
+            btn_Reimprimir.Enabled = false;
 
             try
             {
@@ -444,6 +442,11 @@ namespace EtiquetaPro.Formularios.Almacen
             {
                 ActualizarBotonReimprimir();
             }
+        }
+
+        private void btn_Buscar_Click(object sender, EventArgs e)
+        {
+            CargarHistorial();
         }
     }
 }

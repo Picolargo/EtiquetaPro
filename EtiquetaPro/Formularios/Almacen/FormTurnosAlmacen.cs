@@ -68,7 +68,7 @@ namespace EtiquetaPro.Formularios.Almacen
             }
         }
 
-        private void btnRevisar_Click(object sender, EventArgs e)
+        private void btn_Revisar_Click(object sender, EventArgs e)
         {
             if (gridJornadas.CurrentRow == null)
             {
@@ -88,7 +88,7 @@ namespace EtiquetaPro.Formularios.Almacen
             CargarJornadasCerradas(); // refrescar contadores
         }
 
-        private void btnActualizar_Click(object sender, EventArgs e)
+        private void btn_Actualizar_Click(object sender, EventArgs e)
         {
             CargarJornadasCerradas();
         }

@@ -76,18 +76,6 @@ namespace EtiquetaPro.Formularios.Reportes
             return c;
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e)
-        {
-            // Desconectar el evento temporalmente para evitar errores al limpiar
-            gridResumen.SelectionChanged -= gridResumen_SelectionChanged;
-
-            gridDetalle.DataSource = null;
-            CargarResumen();
-
-            // Reconectar el evento
-            gridResumen.SelectionChanged += gridResumen_SelectionChanged;
-        }
-
         private void CargarResumen()
         {
             try
@@ -166,6 +154,18 @@ namespace EtiquetaPro.Formularios.Reportes
                 // Si falla el detalle, no bloqueamos toda la app, solo mostramos un mensaje silencioso
                 System.Diagnostics.Debug.WriteLine("Error al cargar detalle: " + ex.Message);
             }
+        }
+
+        private void btn_Buscar_Click(object sender, EventArgs e)
+        {
+            // Desconectar el evento temporalmente para evitar errores al limpiar
+            gridResumen.SelectionChanged -= gridResumen_SelectionChanged;
+
+            gridDetalle.DataSource = null;
+            CargarResumen();
+
+            // Reconectar el evento
+            gridResumen.SelectionChanged += gridResumen_SelectionChanged;
         }
     }
 }

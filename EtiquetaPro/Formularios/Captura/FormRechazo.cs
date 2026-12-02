@@ -20,7 +20,7 @@ namespace EtiquetaPro.Formularios.Captura
             InitializeComponent();
         }
 
-        private void btnAceptar_Click(object sender, EventArgs e)
+        private void btn_Aceptar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtRazonRechazo.Text))
             {
@@ -49,6 +49,11 @@ namespace EtiquetaPro.Formularios.Captura
             }
 
             DialogResult = DialogResult.OK;
+            Close();
+        }
+
+        private void btn_Cancelar_Click(object sender, EventArgs e)
+        {
             Close();
         }
     }

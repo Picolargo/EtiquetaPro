@@ -32,11 +32,6 @@ namespace EtiquetaPro.Formularios.Consulta
             BuscarEtiquetas();
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e)
-        {
-            BuscarEtiquetas();
-        }
-
         private void BuscarEtiquetas()
         {
             try
@@ -99,47 +94,6 @@ namespace EtiquetaPro.Formularios.Consulta
             {
                 MessageBox.Show("Error al buscar etiquetas: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-        private void btnLimpiar_Click(object sender, EventArgs e)
-        {
-            txtFiltroFolio.Text = "";
-            txtFiltroLote.Text = "";
-            txtFiltroOP.Text = "";
-            BuscarEtiquetas();
-        }
-
-        private void btnReimprimir_Click(object sender, EventArgs e)
-        {
-            if (gridEtiquetas.CurrentRow == null)
-            {
-                MessageBox.Show("Por favor, selecciona una etiqueta de la tabla.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            var row = gridEtiquetas.CurrentRow;
-            string folio = row.Cells["folio"].Value.ToString();
-            string estado = row.Cells["estado_ciclo"].Value.ToString();
-            int cajon = Convert.ToInt32(row.Cells["numero_cajon"].Value);
-            decimal kg = Convert.ToDecimal(row.Cells["cantidad_kg"].Value);
-            decimal humedad = Convert.ToDecimal(row.Cells["humedad"].Value); // <-- Extrae la humedad
-            string lote = row.Cells["lote_codigo"].Value.ToString();
-            string op = row.Cells["op_codigo"].Value.ToString();
-            string calidad = row.Cells["calidad_codigos"].Value.ToString();
-            DateTime fechaElab = Convert.ToDateTime(row.Cells["fecha_elaboracion"].Value);
-            string jefe = row.Cells["jefe_turno_nombre"].Value.ToString();
-            string coord = row.Cells["coordinador_nombre"].Value.ToString();
-            string comentarios = row.Cells["comentarios"].Value?.ToString() ?? ""; // <-- Extrae comentarios
-            int idEtiqueta = Convert.ToInt32(row.Cells["id_etiqueta"].Value);
-
-            // Validación: No imprimir anuladas o reemplazadas
-            if (estado == "ANULADA" || estado == "REEMPLAZADA" || estado == "BORRADOR")
-            {
-                MessageBox.Show($"No se puede imprimir una etiqueta en estado {estado}.", "Impresión Bloqueada", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-                return;
-            }
-
-            // Mandar a imprimir
-            ImprimirEtiquetaDesdeConsulta(folio, lote, op, cajon, kg, humedad, fechaElab, jefe, coord, calidad, comentarios);
         }
 
         // --- LÓGICA DE IMPRESIÓN (Adaptada de FormCaptura) ---
@@ -368,6 +322,53 @@ namespace EtiquetaPro.Formularios.Consulta
             PrintPreviewDialog preview = new PrintPreviewDialog();
             preview.Document = pd;
             preview.ShowDialog();
+        }
+
+        private void btn_Reimprimir_Click(object sender, EventArgs e)
+        {
+            if (gridEtiquetas.CurrentRow == null)
+            {
+                MessageBox.Show("Por favor, selecciona una etiqueta de la tabla.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var row = gridEtiquetas.CurrentRow;
+            string folio = row.Cells["folio"].Value.ToString();
+            string estado = row.Cells["estado_ciclo"].Value.ToString();
+            int cajon = Convert.ToInt32(row.Cells["numero_cajon"].Value);
+            decimal kg = Convert.ToDecimal(row.Cells["cantidad_kg"].Value);
+            decimal humedad = Convert.ToDecimal(row.Cells["humedad"].Value); // <-- Extrae la humedad
+            string lote = row.Cells["lote_codigo"].Value.ToString();
+            string op = row.Cells["op_codigo"].Value.ToString();
+            string calidad = row.Cells["calidad_codigos"].Value.ToString();
+            DateTime fechaElab = Convert.ToDateTime(row.Cells["fecha_elaboracion"].Value);
+            string jefe = row.Cells["jefe_turno_nombre"].Value.ToString();
+            string coord = row.Cells["coordinador_nombre"].Value.ToString();
+            string comentarios = row.Cells["comentarios"].Value?.ToString() ?? ""; // <-- Extrae comentarios
+            int idEtiqueta = Convert.ToInt32(row.Cells["id_etiqueta"].Value);
+
+            // Validación: No imprimir anuladas o reemplazadas
+            if (estado == "ANULADA" || estado == "REEMPLAZADA" || estado == "BORRADOR")
+            {
+                MessageBox.Show($"No se puede imprimir una etiqueta en estado {estado}.", "Impresión Bloqueada", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
+
+            // Mandar a imprimir
+            ImprimirEtiquetaDesdeConsulta(folio, lote, op, cajon, kg, humedad, fechaElab, jefe, coord, calidad, comentarios);
+        }
+
+        private void btn_Limpiar_Click(object sender, EventArgs e)
+        {
+            txtFiltroFolio.Text = "";
+            txtFiltroLote.Text = "";
+            txtFiltroOP.Text = "";
+            BuscarEtiquetas();
+        }
+
+        private void btn_Buscar_Click(object sender, EventArgs e)
+        {
+            BuscarEtiquetas();
         }
     }
 }

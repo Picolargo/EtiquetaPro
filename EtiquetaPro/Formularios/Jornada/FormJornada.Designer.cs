@@ -7,12 +7,9 @@
         private MetroFramework.Controls.MetroLabel lblSubtitulo;
         private MetroFramework.Controls.MetroLabel lblTurno;
         private MetroFramework.Controls.MetroComboBox cmbTurno;
-        private MetroFramework.Controls.MetroButton btnAbrirJornada;
         private System.Windows.Forms.Panel pnlEstado;
         private MetroFramework.Controls.MetroLabel lblEstadoJornada;
         private MetroFramework.Controls.MetroLabel lblDetalleJornada;
-        private MetroFramework.Controls.MetroButton btnCerrar;
-        private MetroFramework.Controls.MetroButton btnEditarHorario;
 
         protected override void Dispose(bool disposing)
         {
@@ -26,13 +23,13 @@
             this.lblSubtitulo = new MetroFramework.Controls.MetroLabel();
             this.lblTurno = new MetroFramework.Controls.MetroLabel();
             this.cmbTurno = new MetroFramework.Controls.MetroComboBox();
-            this.btnAbrirJornada = new MetroFramework.Controls.MetroButton();
             this.pnlEstado = new System.Windows.Forms.Panel();
             this.lblDetalleJornada = new MetroFramework.Controls.MetroLabel();
             this.lblEstadoJornada = new MetroFramework.Controls.MetroLabel();
-            this.btnCerrar = new MetroFramework.Controls.MetroButton();
-            this.btnEditarHorario = new MetroFramework.Controls.MetroButton();
-            this.btnImprimirJornada = new MetroFramework.Controls.MetroButton();
+            this.btn_ImprimirJornada = new Sunny.UI.UIButton();
+            this.btn_Cerrar = new Sunny.UI.UIButton();
+            this.btn_AbrirJornada = new Sunny.UI.UIButton();
+            this.btn_EditarHorario = new Sunny.UI.UIButton();
             this.pnlEstado.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -75,16 +72,6 @@
             this.cmbTurno.TabIndex = 3;
             this.cmbTurno.UseSelectable = true;
             // 
-            // btnAbrirJornada
-            // 
-            this.btnAbrirJornada.Location = new System.Drawing.Point(350, 140);
-            this.btnAbrirJornada.Name = "btnAbrirJornada";
-            this.btnAbrirJornada.Size = new System.Drawing.Size(120, 30);
-            this.btnAbrirJornada.TabIndex = 4;
-            this.btnAbrirJornada.Text = "Abrir Jornada";
-            this.btnAbrirJornada.UseSelectable = true;
-            this.btnAbrirJornada.Click += new System.EventHandler(this.btnAbrirJornada_Click);
-            // 
             // pnlEstado
             // 
             this.pnlEstado.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -117,49 +104,118 @@
             this.lblEstadoJornada.Text = "Consultando estado...";
             this.lblEstadoJornada.UseCustomBackColor = true;
             // 
-            // btnCerrar
+            // btn_ImprimirJornada
             // 
-            this.btnCerrar.Location = new System.Drawing.Point(360, 380);
-            this.btnCerrar.Name = "btnCerrar";
-            this.btnCerrar.Size = new System.Drawing.Size(110, 30);
-            this.btnCerrar.TabIndex = 6;
-            this.btnCerrar.Text = "Regresar";
-            this.btnCerrar.UseSelectable = true;
-            this.btnCerrar.Click += new System.EventHandler(this.btnCerrar_Click);
+            this.btn_ImprimirJornada.BackColor = System.Drawing.Color.White;
+            this.btn_ImprimirJornada.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_ImprimirJornada.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_ImprimirJornada.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_ImprimirJornada.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_ImprimirJornada.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_ImprimirJornada.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_ImprimirJornada.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_ImprimirJornada.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_ImprimirJornada.Location = new System.Drawing.Point(20, 375);
+            this.btn_ImprimirJornada.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_ImprimirJornada.Name = "btn_ImprimirJornada";
+            this.btn_ImprimirJornada.Radius = 0;
+            this.btn_ImprimirJornada.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_ImprimirJornada.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_ImprimirJornada.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_ImprimirJornada.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_ImprimirJornada.Size = new System.Drawing.Size(138, 35);
+            this.btn_ImprimirJornada.TabIndex = 27;
+            this.btn_ImprimirJornada.Text = "Imprimir Jornada";
+            this.btn_ImprimirJornada.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_ImprimirJornada.Click += new System.EventHandler(this.btn_ImprimirJornada_Click);
             // 
-            // btnEditarHorario
+            // btn_Cerrar
             // 
-            this.btnEditarHorario.Location = new System.Drawing.Point(350, 175);
-            this.btnEditarHorario.Name = "btnEditarHorario";
-            this.btnEditarHorario.Size = new System.Drawing.Size(120, 30);
-            this.btnEditarHorario.TabIndex = 7;
-            this.btnEditarHorario.Text = "Editar Horario";
-            this.btnEditarHorario.UseSelectable = true;
-            this.btnEditarHorario.Click += new System.EventHandler(this.btnEditarHorario_Click);
+            this.btn_Cerrar.BackColor = System.Drawing.Color.White;
+            this.btn_Cerrar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Cerrar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cerrar.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cerrar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Cerrar.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(65)))), ((int)(((byte)(55)))));
+            this.btn_Cerrar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cerrar.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cerrar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Cerrar.Location = new System.Drawing.Point(370, 375);
+            this.btn_Cerrar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Cerrar.Name = "btn_Cerrar";
+            this.btn_Cerrar.Radius = 0;
+            this.btn_Cerrar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cerrar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cerrar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cerrar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cerrar.Size = new System.Drawing.Size(100, 35);
+            this.btn_Cerrar.TabIndex = 29;
+            this.btn_Cerrar.Text = "Regresar";
+            this.btn_Cerrar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Cerrar.Click += new System.EventHandler(this.btn_Cerrar_Click);
             // 
-            // btnImprimirJornada
+            // btn_AbrirJornada
             // 
-            this.btnImprimirJornada.Enabled = false;
-            this.btnImprimirJornada.Location = new System.Drawing.Point(20, 380);
-            this.btnImprimirJornada.Name = "btnImprimirJornada";
-            this.btnImprimirJornada.Size = new System.Drawing.Size(110, 30);
-            this.btnImprimirJornada.TabIndex = 8;
-            this.btnImprimirJornada.Text = "Imprimir Jornada";
-            this.btnImprimirJornada.UseSelectable = true;
-            this.btnImprimirJornada.Click += new System.EventHandler(this.btnImprimirJornada_Click);
+            this.btn_AbrirJornada.BackColor = System.Drawing.Color.White;
+            this.btn_AbrirJornada.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_AbrirJornada.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_AbrirJornada.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_AbrirJornada.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_AbrirJornada.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_AbrirJornada.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_AbrirJornada.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_AbrirJornada.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_AbrirJornada.Location = new System.Drawing.Point(350, 124);
+            this.btn_AbrirJornada.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_AbrirJornada.Name = "btn_AbrirJornada";
+            this.btn_AbrirJornada.Radius = 0;
+            this.btn_AbrirJornada.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_AbrirJornada.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_AbrirJornada.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_AbrirJornada.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_AbrirJornada.Size = new System.Drawing.Size(120, 35);
+            this.btn_AbrirJornada.TabIndex = 30;
+            this.btn_AbrirJornada.Text = "Abrir Jornada";
+            this.btn_AbrirJornada.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_AbrirJornada.Click += new System.EventHandler(this.btn_AbrirJornada_Click);
+            // 
+            // btn_EditarHorario
+            // 
+            this.btn_EditarHorario.BackColor = System.Drawing.Color.White;
+            this.btn_EditarHorario.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_EditarHorario.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_EditarHorario.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_EditarHorario.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_EditarHorario.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_EditarHorario.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_EditarHorario.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_EditarHorario.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_EditarHorario.Location = new System.Drawing.Point(350, 165);
+            this.btn_EditarHorario.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_EditarHorario.Name = "btn_EditarHorario";
+            this.btn_EditarHorario.Radius = 0;
+            this.btn_EditarHorario.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_EditarHorario.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_EditarHorario.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_EditarHorario.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_EditarHorario.Size = new System.Drawing.Size(120, 35);
+            this.btn_EditarHorario.TabIndex = 31;
+            this.btn_EditarHorario.Text = "Editar Horario";
+            this.btn_EditarHorario.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_EditarHorario.Click += new System.EventHandler(this.btn_EditarHorario_Click);
             // 
             // FormJornada
             // 
             this.ClientSize = new System.Drawing.Size(500, 430);
-            this.Controls.Add(this.btnImprimirJornada);
-            this.Controls.Add(this.btnCerrar);
+            this.Controls.Add(this.btn_EditarHorario);
+            this.Controls.Add(this.btn_AbrirJornada);
+            this.Controls.Add(this.btn_Cerrar);
+            this.Controls.Add(this.btn_ImprimirJornada);
             this.Controls.Add(this.pnlEstado);
-            this.Controls.Add(this.btnAbrirJornada);
             this.Controls.Add(this.cmbTurno);
             this.Controls.Add(this.lblTurno);
             this.Controls.Add(this.lblSubtitulo);
             this.Controls.Add(this.lblTitulo);
-            this.Controls.Add(this.btnEditarHorario);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormJornada";
@@ -173,7 +229,9 @@
             this.PerformLayout();
 
         }
-
-        private MetroFramework.Controls.MetroButton btnImprimirJornada;
+        private Sunny.UI.UIButton btn_ImprimirJornada;
+        private Sunny.UI.UIButton btn_Cerrar;
+        private Sunny.UI.UIButton btn_AbrirJornada;
+        private Sunny.UI.UIButton btn_EditarHorario;
     }
 }

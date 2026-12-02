@@ -10,8 +10,6 @@
         private MetroFramework.Controls.MetroLabel lblDetalle;
         private MetroFramework.Controls.MetroLabel lblDetalleRequerido;
         private MetroFramework.Controls.MetroTextBox txtDetalle;
-        private MetroFramework.Controls.MetroButton btnAceptar;
-        private MetroFramework.Controls.MetroButton btnCancelar;
 
         protected override void Dispose(bool disposing)
         {
@@ -28,8 +26,8 @@
             this.lblDetalle = new MetroFramework.Controls.MetroLabel();
             this.lblDetalleRequerido = new MetroFramework.Controls.MetroLabel();
             this.txtDetalle = new MetroFramework.Controls.MetroTextBox();
-            this.btnAceptar = new MetroFramework.Controls.MetroButton();
-            this.btnCancelar = new MetroFramework.Controls.MetroButton();
+            this.btn_Aceptar = new Sunny.UI.UIButton();
+            this.btn_Cancelar = new Sunny.UI.UIButton();
             this.SuspendLayout();
             // 
             // lblTitulo
@@ -124,31 +122,61 @@
             this.txtDetalle.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
             this.txtDetalle.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             // 
-            // btnAceptar
+            // btn_Aceptar
             // 
-            this.btnAceptar.Location = new System.Drawing.Point(280, 350);
-            this.btnAceptar.Name = "btnAceptar";
-            this.btnAceptar.Size = new System.Drawing.Size(90, 40);
-            this.btnAceptar.TabIndex = 7;
-            this.btnAceptar.Text = "Devolver";
-            this.btnAceptar.UseSelectable = true;
-            this.btnAceptar.Click += new System.EventHandler(this.btnAceptar_Click);
+            this.btn_Aceptar.BackColor = System.Drawing.Color.White;
+            this.btn_Aceptar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Aceptar.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Aceptar.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Aceptar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Aceptar.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Aceptar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Aceptar.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Aceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Aceptar.Location = new System.Drawing.Point(20, 355);
+            this.btn_Aceptar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Aceptar.Name = "btn_Aceptar";
+            this.btn_Aceptar.Radius = 0;
+            this.btn_Aceptar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Aceptar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Aceptar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Aceptar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Aceptar.Size = new System.Drawing.Size(165, 35);
+            this.btn_Aceptar.TabIndex = 9;
+            this.btn_Aceptar.Text = "Devolver";
+            this.btn_Aceptar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Aceptar.Click += new System.EventHandler(this.btn_Aceptar_Click);
             // 
-            // btnCancelar
+            // btn_Cancelar
             // 
-            this.btnCancelar.Location = new System.Drawing.Point(380, 350);
-            this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(80, 40);
-            this.btnCancelar.TabIndex = 8;
-            this.btnCancelar.Text = "Cancelar";
-            this.btnCancelar.UseSelectable = true;
-            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
+            this.btn_Cancelar.BackColor = System.Drawing.Color.White;
+            this.btn_Cancelar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Cancelar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cancelar.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cancelar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Cancelar.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(65)))), ((int)(((byte)(55)))));
+            this.btn_Cancelar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Cancelar.Location = new System.Drawing.Point(295, 355);
+            this.btn_Cancelar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Cancelar.Name = "btn_Cancelar";
+            this.btn_Cancelar.Radius = 0;
+            this.btn_Cancelar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.Size = new System.Drawing.Size(165, 35);
+            this.btn_Cancelar.TabIndex = 10;
+            this.btn_Cancelar.Text = "Cancelar";
+            this.btn_Cancelar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Cancelar.Click += new System.EventHandler(this.btn_Cancelar_Click);
             // 
             // FormDevolucionDialog
             // 
             this.ClientSize = new System.Drawing.Size(490, 420);
-            this.Controls.Add(this.btnCancelar);
-            this.Controls.Add(this.btnAceptar);
+            this.Controls.Add(this.btn_Cancelar);
+            this.Controls.Add(this.btn_Aceptar);
             this.Controls.Add(this.txtDetalle);
             this.Controls.Add(this.lblDetalleRequerido);
             this.Controls.Add(this.lblDetalle);
@@ -166,5 +194,8 @@
             this.PerformLayout();
 
         }
+
+        private Sunny.UI.UIButton btn_Aceptar;
+        private Sunny.UI.UIButton btn_Cancelar;
     }
 }

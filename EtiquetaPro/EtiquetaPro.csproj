@@ -250,12 +250,6 @@
     <Compile Include="Formularios\Jornada\FormJornada.Designer.cs">
       <DependentUpon>FormJornada.cs</DependentUpon>
     </Compile>
-    <Compile Include="Formularios\Prototipo\FormPrototipo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Formularios\Prototipo\FormPrototipo.Designer.cs">
-      <DependentUpon>FormPrototipo.cs</DependentUpon>
-    </Compile>
     <Compile Include="Formularios\Reportes\FormReportes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -349,8 +343,14 @@
     <EmbeddedResource Include="Formularios\Almacen\FormTurnosAlmacen.resx">
       <DependentUpon>FormTurnosAlmacen.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Calidad\FormTratamientos.resx">
+      <DependentUpon>FormTratamientos.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Captura\FormCaptura.resx">
       <DependentUpon>FormCaptura.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Captura\FormRechazo.resx">
+      <DependentUpon>FormRechazo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Consulta\FormConsultaEtiquetas.resx">
       <DependentUpon>FormConsultaEtiquetas.cs</DependentUpon>
@@ -361,11 +361,20 @@
     <EmbeddedResource Include="Formularios\Jornada\FormJornada.resx">
       <DependentUpon>FormJornada.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Formularios\Prototipo\FormPrototipo.resx">
-      <DependentUpon>FormPrototipo.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Reportes\FormReportes.resx">
       <DependentUpon>FormReportes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Reportes\RptHumedadControl.resx">
+      <DependentUpon>RptHumedadControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Reportes\RptProduccionControl.resx">
+      <DependentUpon>RptProduccionControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Reportes\RptRechazadosControl.resx">
+      <DependentUpon>RptRechazadosControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Reportes\RptSeguimientoTratamientoControl.resx">
+      <DependentUpon>RptSeguimientoTratamientoControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Supervisor\FormCorreccionEtiqueta.resx">
       <DependentUpon>FormCorreccionEtiqueta.cs</DependentUpon>

@@ -6,8 +6,6 @@
         private MetroFramework.Controls.MetroLabel lblTitulo;
         private MetroFramework.Controls.MetroLabel lblInfo;
         private MetroFramework.Controls.MetroGrid gridPendientes;
-        private MetroFramework.Controls.MetroButton btnCorregir;
-        private MetroFramework.Controls.MetroButton btnActualizar;
 
         // Columnas del Grid
         private System.Windows.Forms.DataGridViewTextBoxColumn colIdEtiqueta;
@@ -21,9 +19,9 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
             this.lblInfo = new MetroFramework.Controls.MetroLabel();
             this.gridPendientes = new MetroFramework.Controls.MetroGrid();
@@ -37,8 +35,8 @@
             this.colDetalle = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDevueltoPor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFecha = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnCorregir = new MetroFramework.Controls.MetroButton();
-            this.btnActualizar = new MetroFramework.Controls.MetroButton();
+            this.btn_Actualizar = new Sunny.UI.UIButton();
+            this.btn_Corregir = new Sunny.UI.UIButton();
             ((System.ComponentModel.ISupportInitialize)(this.gridPendientes)).BeginInit();
             this.SuspendLayout();
             // 
@@ -72,14 +70,14 @@
             this.gridPendientes.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.gridPendientes.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.gridPendientes.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.gridPendientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle19.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle19.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.gridPendientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle19;
             this.gridPendientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridPendientes.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.id_etiqueta,
@@ -92,14 +90,14 @@
             this.colDetalle,
             this.colDevueltoPor,
             this.colFecha});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.gridPendientes.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle20.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle20.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle20.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
+            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.gridPendientes.DefaultCellStyle = dataGridViewCellStyle20;
             this.gridPendientes.EnableHeadersVisualStyles = false;
             this.gridPendientes.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridPendientes.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
@@ -108,14 +106,14 @@
             this.gridPendientes.Name = "gridPendientes";
             this.gridPendientes.ReadOnly = true;
             this.gridPendientes.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.gridPendientes.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle21.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle21.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle21.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle21.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.gridPendientes.RowHeadersDefaultCellStyle = dataGridViewCellStyle21;
             this.gridPendientes.RowHeadersVisible = false;
             this.gridPendientes.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.gridPendientes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -194,32 +192,61 @@
             this.colFecha.Name = "colFecha";
             this.colFecha.ReadOnly = true;
             // 
-            // btnCorregir
+            // btn_Actualizar
             // 
-            this.btnCorregir.FontSize = MetroFramework.MetroButtonSize.Medium;
-            this.btnCorregir.Location = new System.Drawing.Point(20, 595);
-            this.btnCorregir.Name = "btnCorregir";
-            this.btnCorregir.Size = new System.Drawing.Size(180, 40);
-            this.btnCorregir.TabIndex = 3;
-            this.btnCorregir.Text = "Corregir y Reimprimir";
-            this.btnCorregir.UseSelectable = true;
-            this.btnCorregir.Click += new System.EventHandler(this.btnCorregir_Click);
+            this.btn_Actualizar.BackColor = System.Drawing.Color.White;
+            this.btn_Actualizar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Actualizar.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Actualizar.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Actualizar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Actualizar.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Actualizar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Actualizar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Actualizar.Location = new System.Drawing.Point(189, 586);
+            this.btn_Actualizar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Actualizar.Name = "btn_Actualizar";
+            this.btn_Actualizar.Radius = 0;
+            this.btn_Actualizar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.Size = new System.Drawing.Size(147, 35);
+            this.btn_Actualizar.TabIndex = 1004;
+            this.btn_Actualizar.Text = "Actualizar";
+            this.btn_Actualizar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Actualizar.Click += new System.EventHandler(this.btn_Actualizar_Click);
             // 
-            // btnActualizar
+            // btn_Corregir
             // 
-            this.btnActualizar.Location = new System.Drawing.Point(210, 595);
-            this.btnActualizar.Name = "btnActualizar";
-            this.btnActualizar.Size = new System.Drawing.Size(120, 40);
-            this.btnActualizar.TabIndex = 4;
-            this.btnActualizar.Text = "Actualizar";
-            this.btnActualizar.UseSelectable = true;
-            this.btnActualizar.Click += new System.EventHandler(this.btnActualizar_Click);
+            this.btn_Corregir.BackColor = System.Drawing.Color.White;
+            this.btn_Corregir.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Corregir.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Corregir.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Corregir.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Corregir.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Corregir.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Corregir.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Corregir.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Corregir.Location = new System.Drawing.Point(20, 586);
+            this.btn_Corregir.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Corregir.Name = "btn_Corregir";
+            this.btn_Corregir.Radius = 0;
+            this.btn_Corregir.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Corregir.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Corregir.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Corregir.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Corregir.Size = new System.Drawing.Size(163, 35);
+            this.btn_Corregir.TabIndex = 1003;
+            this.btn_Corregir.Text = "Corregir y Reimprimir";
+            this.btn_Corregir.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Corregir.Click += new System.EventHandler(this.btn_Corregir_Click);
             // 
             // FormPanelSupervisor
             // 
             this.ClientSize = new System.Drawing.Size(1000, 650);
-            this.Controls.Add(this.btnActualizar);
-            this.Controls.Add(this.btnCorregir);
+            this.Controls.Add(this.btn_Actualizar);
+            this.Controls.Add(this.btn_Corregir);
             this.Controls.Add(this.gridPendientes);
             this.Controls.Add(this.lblInfo);
             this.Controls.Add(this.lblTitulo);
@@ -243,5 +270,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colDetalle;
         private System.Windows.Forms.DataGridViewTextBoxColumn colDevueltoPor;
         private System.Windows.Forms.DataGridViewTextBoxColumn colFecha;
+        private Sunny.UI.UIButton btn_Actualizar;
+        private Sunny.UI.UIButton btn_Corregir;
     }
 }

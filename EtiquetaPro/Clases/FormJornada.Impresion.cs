@@ -15,7 +15,7 @@ namespace EtiquetaPro.Formularios.Jornada
 
         private void InicializarImpresionJornada()
         {
-            btnImprimirJornada.Enabled = false;
+            btn_ImprimirJornada.Enabled = false;
 
             // Evitar crear temporizadores duplicados.
             if (_timerImpresionJornada != null)
@@ -45,7 +45,7 @@ namespace EtiquetaPro.Formularios.Jornada
 
                 try
                 {
-                    bool estabaHabilitado = btnImprimirJornada.Enabled;
+                    bool estabaHabilitado = btn_ImprimirJornada.Enabled;
 
                     // Cierra jornadas vencidas, consulta su estado
                     // y habilita el botón cuando corresponde.
@@ -73,7 +73,7 @@ namespace EtiquetaPro.Formularios.Jornada
 
         private bool ActualizarEstadoImpresionJornada()
         {
-            btnImprimirJornada.Enabled = false;
+            btn_ImprimirJornada.Enabled = false;
             _idJornadaImpresion = 0;
 
             if (!Sesion.HaySesion ||
@@ -126,7 +126,7 @@ namespace EtiquetaPro.Formularios.Jornada
                     _idJornadaImpresion =
                         Convert.ToInt64(fila["id_jornada"]);
 
-                    btnImprimirJornada.Enabled = true;
+                    btn_ImprimirJornada.Enabled = true;
                     return true;
                 }
             }

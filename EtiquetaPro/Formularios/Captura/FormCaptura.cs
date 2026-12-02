@@ -182,11 +182,6 @@ namespace EtiquetaPro.Formularios.Captura
 
             txtLote.Focus();
         }
-
-        private void btnLimpiar_Click(object sender, EventArgs e)
-        {
-            LimpiarFormulario();
-        }
         private void ConfigurarPanelDetalleOP()
         {
             ClientSize = new Size(900, 680);
@@ -327,272 +322,6 @@ namespace EtiquetaPro.Formularios.Captura
             txtDetalleOP.SelectionStart = 0;
             txtDetalleOP.SelectionLength = 0;
             txtDetalleOP.ScrollToCaret();
-        }
-
-        private void btnGuardar_Click(object sender, EventArgs e)
-        {
-            if (!ValidarLoteAntesDeGuardar())
-                return;
-            RevisarCambioDeLote();
-            // --- VALIDACIÓN DE CAMPOS OBLIGATORIOS ---
-            if (string.IsNullOrWhiteSpace(txtLote.Text) || cmbOP.SelectedValue == null ||
-                cmbJefeTurno.SelectedValue == null || cmbCoordinador.SelectedValue == null)
-            {
-                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Coordinador son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (numKg.Value <= 0)
-            {
-                MessageBox.Show("La cantidad debe ser mayor a cero.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // --- VALIDACIÓN DE CALIDAD ---
-            int cantidad = 0;
-            if (chkVerde.Checked) cantidad++;
-            if (chkRechazo.Checked) cantidad++;
-            if (chkDetector.Checked) cantidad++;
-            if (chkInsp.Checked) cantidad++;
-            if (chkFEspec.Checked) cantidad++;
-
-            if (cantidad == 0)
-            {
-                MessageBox.Show("Debes seleccionar al menos un estatus de calidad.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (chkVerde.Checked && (chkRechazo.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
-            {
-                MessageBox.Show("El estatus VERDE (Aprobado) es excluyente. No puedes combinarlo con otros.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (chkRechazo.Checked && (chkVerde.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
-            {
-                MessageBox.Show("El estatus RECHAZO (Rojo) es excluyente. No puedes combinarlo con otros.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            string razonRechazo = null;
-            string ubicacionRechazo = null;
-
-            if (chkRechazo.Checked)
-            {
-                using (var formulario = new FormRechazo())
-                {
-                    if (formulario.ShowDialog(this) != DialogResult.OK)
-                    {
-                        return;
-                    }
-
-                    razonRechazo = formulario.RazonRechazo;
-                    ubicacionRechazo = formulario.Ubicacion;
-                }
-            }
-
-            try
-            {
-                // 1. CREAR EL BORRADOR EN LA BASE DE DATOS
-                // Esto nos generará el folio (ej. PL-2026-000001) y el ID de la etiqueta.
-                long idEtiqueta;
-
-                using (var conexion = new NpgsqlConnection(
-                    ConnectionProvider.CadenaEtiquetaPro()))
-                {
-                    conexion.Open();
-
-                    using (var transaccion = conexion.BeginTransaction())
-                    {
-                        using (var comando = new NpgsqlCommand(
-                            "SELECT public.fn_crear_borrador(@id_jornada, @id_usuario)",
-                            conexion,
-                            transaccion))
-                        {
-                            comando.Parameters.Add(
-                                new NpgsqlParameter(
-                                    "@id_jornada",
-                                    NpgsqlTypes.NpgsqlDbType.Bigint)
-                                {
-                                    Value = _idJornadaActual
-                                });
-
-                            comando.Parameters.Add(
-                                new NpgsqlParameter(
-                                    "@id_usuario",
-                                    NpgsqlTypes.NpgsqlDbType.Integer)
-                                {
-                                    Value = Sesion.Actual.IdUsuario
-                                });
-
-                            idEtiqueta = Convert.ToInt64(comando.ExecuteScalar());
-                        }
-
-                        // Aquí continúa el código existente:
-                        // lista de calidades, string query y arreglo de parámetros p.
-
-                        // Arreglo de IDs de Calidad
-                        var calidades = new System.Collections.Generic.List<short>();
-                if (chkVerde.Checked) calidades.Add(1);
-                if (chkDetector.Checked) calidades.Add(2);
-                if (chkInsp.Checked) calidades.Add(3);
-                if (chkFEspec.Checked) calidades.Add(4);
-                if (chkRechazo.Checked) calidades.Add(5);
-
-                short[] arrayCalidades = calidades.ToArray();
-
-                // 2. GUARDAR LOS DATOS EN EL BORRADOR CREADO
-                string query = @"SELECT public.fn_guardar_etiqueta(
-                    @id_etiqueta, @version, @lote, @op, @cajon, @kg, @humedad, @fecha, 
-                    @id_jefe, @nombre_jefe, @id_coord, @nombre_coord, @comentarios, 
-                    @calidades, @motivo, @id_usuario)";
-
-                var p = new NpgsqlParameter[]
-                {
-                    new NpgsqlParameter("@id_etiqueta", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = idEtiqueta }, // <-- Usamos el ID recién creado
-                    new NpgsqlParameter("@version", NpgsqlTypes.NpgsqlDbType.Integer) { Value = _versionActual },
-                    new NpgsqlParameter("@lote", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = txtLote.Text.Trim().ToUpper() },
-                    new NpgsqlParameter("@op", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbOP.Text },
-                    new NpgsqlParameter("@cajon", NpgsqlTypes.NpgsqlDbType.Integer) { Value = (int)numCajon.Value },
-                    new NpgsqlParameter("@kg", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numKg.Value },
-                    new NpgsqlParameter("@humedad", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numHumedad.Value },
-                    new NpgsqlParameter("@fecha", NpgsqlTypes.NpgsqlDbType.Date) { Value = dtpFechaElaboracion.Value.Date },
-                    new NpgsqlParameter("@id_jefe", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbJefeTurno.SelectedValue },
-                    new NpgsqlParameter("@nombre_jefe", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbJefeTurno.Text },
-                    new NpgsqlParameter("@id_coord", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbCoordinador.SelectedValue },
-                    new NpgsqlParameter("@nombre_coord", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbCoordinador.Text },
-                    new NpgsqlParameter("@comentarios", NpgsqlTypes.NpgsqlDbType.Text) { Value = string.IsNullOrWhiteSpace(txtComentarios.Text) ? (object)DBNull.Value : txtComentarios.Text.Trim() },
-                    new NpgsqlParameter("@calidades", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Smallint) { Value = arrayCalidades },
-                    new NpgsqlParameter("@motivo", NpgsqlTypes.NpgsqlDbType.Text) { Value = DBNull.Value },
-                    new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
-                };
-
-                        using (var comandoGuardar = new NpgsqlCommand(
-            query,
-            conexion,
-            transaccion))
-                        {
-                            comandoGuardar.Parameters.AddRange(p);
-                            comandoGuardar.ExecuteScalar();
-                        }
-
-                        if (chkRechazo.Checked)
-                        {
-                            const string sqlRechazo = @"
-                INSERT INTO public.etiqueta_rechazo_captura
-                (
-                    id_etiqueta,
-                    razon_rechazo,
-                    ubicacion,
-                    creado_por
-                )
-                VALUES
-                (
-                    @id_etiqueta,
-                    @razon,
-                    @ubicacion,
-                    @usuario
-                );";
-
-                            using (var comandoRechazo = new NpgsqlCommand(
-                                sqlRechazo,
-                                conexion,
-                                transaccion))
-                            {
-                                comandoRechazo.Parameters.Add(
-                                    new NpgsqlParameter(
-                                        "@id_etiqueta",
-                                        NpgsqlTypes.NpgsqlDbType.Bigint)
-                                    {
-                                        Value = idEtiqueta
-                                    });
-
-                                comandoRechazo.Parameters.Add(
-                                    new NpgsqlParameter(
-                                        "@razon",
-                                        NpgsqlTypes.NpgsqlDbType.Text)
-                                    {
-                                        Value = razonRechazo
-                                    });
-
-                                comandoRechazo.Parameters.Add(
-                                    new NpgsqlParameter(
-                                        "@ubicacion",
-                                        NpgsqlTypes.NpgsqlDbType.Text)
-                                    {
-                                        Value = ubicacionRechazo
-                                    });
-
-                                comandoRechazo.Parameters.Add(
-                                    new NpgsqlParameter(
-                                        "@usuario",
-                                        NpgsqlTypes.NpgsqlDbType.Integer)
-                                    {
-                                        Value = Sesion.Actual.IdUsuario
-                                    });
-
-                                comandoRechazo.ExecuteNonQuery();
-                            }
-                        }
-
-                        transaccion.Commit();
-                    }
-                }
-
-                // La transacción ya fue confirmada: la etiqueta está guardada.
-                string folioGenerado = "";
-
-                try
-                {
-                    const string qFolio =
-                        "SELECT folio FROM public.etiqueta WHERE id_etiqueta = @id";
-
-                    var dtFolio = _dbEtiquetaPro.ExecuteSelectQuery(
-                        qFolio,
-                        new NpgsqlParameter[]
-                        {
-            new NpgsqlParameter("@id", idEtiqueta)
-                        });
-
-                    if (dtFolio == null || dtFolio.Rows.Count == 0)
-                    {
-                        throw new InvalidOperationException(
-                            "No se pudo recuperar el folio de la etiqueta.");
-                    }
-
-                    folioGenerado = dtFolio.Rows[0]["folio"].ToString();
-
-                    // Imprimir antes de limpiar: la impresión lee los controles.
-                    ImprimirEtiqueta(folioGenerado);
-
-                    MessageBox.Show(
-                        this,
-                        $"¡Etiqueta guardada exitosamente!\nFolio: {folioGenerado}",
-                        "Éxito",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                }
-                catch (Exception exImpresion)
-                {
-                    MessageBox.Show(
-                        this,
-                        "La etiqueta quedó guardada, pero no se pudo completar " +
-                        "la consulta del folio o la impresión.\n\n" +
-                        "No vuelvas a capturarla; puedes consultarla y reimprimirla." +
-                        "\n\nDetalle: " + exImpresion.Message,
-                        "Etiqueta guardada",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                }
-                finally
-                {
-                    PrepararSiguienteEtiqueta();
-                }
-            }
-            catch (Exception ex)
-            {
-                string errorReal = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
-                MessageBox.Show("Error al guardar etiqueta:\n\n" + errorReal, "Error de Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
         // --- LÓGICA DE IMPRESIÓN ---
@@ -991,6 +720,277 @@ namespace EtiquetaPro.Formularios.Captura
             }
 
             numKg.Focus();
+        }
+
+        private void btn_Limpiar_Click(object sender, EventArgs e)
+        {
+            LimpiarFormulario();
+        }
+
+        private void btn_Guardar_Click(object sender, EventArgs e)
+        {
+            if (!ValidarLoteAntesDeGuardar())
+                return;
+            RevisarCambioDeLote();
+            // --- VALIDACIÓN DE CAMPOS OBLIGATORIOS ---
+            if (string.IsNullOrWhiteSpace(txtLote.Text) || cmbOP.SelectedValue == null ||
+                cmbJefeTurno.SelectedValue == null || cmbCoordinador.SelectedValue == null)
+            {
+                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Coordinador son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (numKg.Value <= 0)
+            {
+                MessageBox.Show("La cantidad debe ser mayor a cero.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // --- VALIDACIÓN DE CALIDAD ---
+            int cantidad = 0;
+            if (chkVerde.Checked) cantidad++;
+            if (chkRechazo.Checked) cantidad++;
+            if (chkDetector.Checked) cantidad++;
+            if (chkInsp.Checked) cantidad++;
+            if (chkFEspec.Checked) cantidad++;
+
+            if (cantidad == 0)
+            {
+                MessageBox.Show("Debes seleccionar al menos un estatus de calidad.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (chkVerde.Checked && (chkRechazo.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
+            {
+                MessageBox.Show("El estatus VERDE (Aprobado) es excluyente. No puedes combinarlo con otros.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (chkRechazo.Checked && (chkVerde.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
+            {
+                MessageBox.Show("El estatus RECHAZO (Rojo) es excluyente. No puedes combinarlo con otros.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string razonRechazo = null;
+            string ubicacionRechazo = null;
+
+            if (chkRechazo.Checked)
+            {
+                using (var formulario = new FormRechazo())
+                {
+                    if (formulario.ShowDialog(this) != DialogResult.OK)
+                    {
+                        return;
+                    }
+
+                    razonRechazo = formulario.RazonRechazo;
+                    ubicacionRechazo = formulario.Ubicacion;
+                }
+            }
+
+            try
+            {
+                // 1. CREAR EL BORRADOR EN LA BASE DE DATOS
+                // Esto nos generará el folio (ej. PL-2026-000001) y el ID de la etiqueta.
+                long idEtiqueta;
+
+                using (var conexion = new NpgsqlConnection(
+                    ConnectionProvider.CadenaEtiquetaPro()))
+                {
+                    conexion.Open();
+
+                    using (var transaccion = conexion.BeginTransaction())
+                    {
+                        using (var comando = new NpgsqlCommand(
+                            "SELECT public.fn_crear_borrador(@id_jornada, @id_usuario)",
+                            conexion,
+                            transaccion))
+                        {
+                            comando.Parameters.Add(
+                                new NpgsqlParameter(
+                                    "@id_jornada",
+                                    NpgsqlTypes.NpgsqlDbType.Bigint)
+                                {
+                                    Value = _idJornadaActual
+                                });
+
+                            comando.Parameters.Add(
+                                new NpgsqlParameter(
+                                    "@id_usuario",
+                                    NpgsqlTypes.NpgsqlDbType.Integer)
+                                {
+                                    Value = Sesion.Actual.IdUsuario
+                                });
+
+                            idEtiqueta = Convert.ToInt64(comando.ExecuteScalar());
+                        }
+
+                        // Aquí continúa el código existente:
+                        // lista de calidades, string query y arreglo de parámetros p.
+
+                        // Arreglo de IDs de Calidad
+                        var calidades = new System.Collections.Generic.List<short>();
+                        if (chkVerde.Checked) calidades.Add(1);
+                        if (chkDetector.Checked) calidades.Add(2);
+                        if (chkInsp.Checked) calidades.Add(3);
+                        if (chkFEspec.Checked) calidades.Add(4);
+                        if (chkRechazo.Checked) calidades.Add(5);
+
+                        short[] arrayCalidades = calidades.ToArray();
+
+                        // 2. GUARDAR LOS DATOS EN EL BORRADOR CREADO
+                        string query = @"SELECT public.fn_guardar_etiqueta(
+                    @id_etiqueta, @version, @lote, @op, @cajon, @kg, @humedad, @fecha, 
+                    @id_jefe, @nombre_jefe, @id_coord, @nombre_coord, @comentarios, 
+                    @calidades, @motivo, @id_usuario)";
+
+                        var p = new NpgsqlParameter[]
+                        {
+                    new NpgsqlParameter("@id_etiqueta", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = idEtiqueta }, // <-- Usamos el ID recién creado
+                    new NpgsqlParameter("@version", NpgsqlTypes.NpgsqlDbType.Integer) { Value = _versionActual },
+                    new NpgsqlParameter("@lote", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = txtLote.Text.Trim().ToUpper() },
+                    new NpgsqlParameter("@op", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbOP.Text },
+                    new NpgsqlParameter("@cajon", NpgsqlTypes.NpgsqlDbType.Integer) { Value = (int)numCajon.Value },
+                    new NpgsqlParameter("@kg", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numKg.Value },
+                    new NpgsqlParameter("@humedad", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numHumedad.Value },
+                    new NpgsqlParameter("@fecha", NpgsqlTypes.NpgsqlDbType.Date) { Value = dtpFechaElaboracion.Value.Date },
+                    new NpgsqlParameter("@id_jefe", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbJefeTurno.SelectedValue },
+                    new NpgsqlParameter("@nombre_jefe", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbJefeTurno.Text },
+                    new NpgsqlParameter("@id_coord", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbCoordinador.SelectedValue },
+                    new NpgsqlParameter("@nombre_coord", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbCoordinador.Text },
+                    new NpgsqlParameter("@comentarios", NpgsqlTypes.NpgsqlDbType.Text) { Value = string.IsNullOrWhiteSpace(txtComentarios.Text) ? (object)DBNull.Value : txtComentarios.Text.Trim() },
+                    new NpgsqlParameter("@calidades", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Smallint) { Value = arrayCalidades },
+                    new NpgsqlParameter("@motivo", NpgsqlTypes.NpgsqlDbType.Text) { Value = DBNull.Value },
+                    new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
+                        };
+
+                        using (var comandoGuardar = new NpgsqlCommand(
+            query,
+            conexion,
+            transaccion))
+                        {
+                            comandoGuardar.Parameters.AddRange(p);
+                            comandoGuardar.ExecuteScalar();
+                        }
+
+                        if (chkRechazo.Checked)
+                        {
+                            const string sqlRechazo = @"
+                INSERT INTO public.etiqueta_rechazo_captura
+                (
+                    id_etiqueta,
+                    razon_rechazo,
+                    ubicacion,
+                    creado_por
+                )
+                VALUES
+                (
+                    @id_etiqueta,
+                    @razon,
+                    @ubicacion,
+                    @usuario
+                );";
+
+                            using (var comandoRechazo = new NpgsqlCommand(
+                                sqlRechazo,
+                                conexion,
+                                transaccion))
+                            {
+                                comandoRechazo.Parameters.Add(
+                                    new NpgsqlParameter(
+                                        "@id_etiqueta",
+                                        NpgsqlTypes.NpgsqlDbType.Bigint)
+                                    {
+                                        Value = idEtiqueta
+                                    });
+
+                                comandoRechazo.Parameters.Add(
+                                    new NpgsqlParameter(
+                                        "@razon",
+                                        NpgsqlTypes.NpgsqlDbType.Text)
+                                    {
+                                        Value = razonRechazo
+                                    });
+
+                                comandoRechazo.Parameters.Add(
+                                    new NpgsqlParameter(
+                                        "@ubicacion",
+                                        NpgsqlTypes.NpgsqlDbType.Text)
+                                    {
+                                        Value = ubicacionRechazo
+                                    });
+
+                                comandoRechazo.Parameters.Add(
+                                    new NpgsqlParameter(
+                                        "@usuario",
+                                        NpgsqlTypes.NpgsqlDbType.Integer)
+                                    {
+                                        Value = Sesion.Actual.IdUsuario
+                                    });
+
+                                comandoRechazo.ExecuteNonQuery();
+                            }
+                        }
+
+                        transaccion.Commit();
+                    }
+                }
+
+                // La transacción ya fue confirmada: la etiqueta está guardada.
+                string folioGenerado = "";
+
+                try
+                {
+                    const string qFolio =
+                        "SELECT folio FROM public.etiqueta WHERE id_etiqueta = @id";
+
+                    var dtFolio = _dbEtiquetaPro.ExecuteSelectQuery(
+                        qFolio,
+                        new NpgsqlParameter[]
+                        {
+            new NpgsqlParameter("@id", idEtiqueta)
+                        });
+
+                    if (dtFolio == null || dtFolio.Rows.Count == 0)
+                    {
+                        throw new InvalidOperationException(
+                            "No se pudo recuperar el folio de la etiqueta.");
+                    }
+
+                    folioGenerado = dtFolio.Rows[0]["folio"].ToString();
+
+                    // Imprimir antes de limpiar: la impresión lee los controles.
+                    ImprimirEtiqueta(folioGenerado);
+
+                    MessageBox.Show(
+                        this,
+                        $"¡Etiqueta guardada exitosamente!\nFolio: {folioGenerado}",
+                        "Éxito",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                catch (Exception exImpresion)
+                {
+                    MessageBox.Show(
+                        this,
+                        "La etiqueta quedó guardada, pero no se pudo completar " +
+                        "la consulta del folio o la impresión.\n\n" +
+                        "No vuelvas a capturarla; puedes consultarla y reimprimirla." +
+                        "\n\nDetalle: " + exImpresion.Message,
+                        "Etiqueta guardada",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+                finally
+                {
+                    PrepararSiguienteEtiqueta();
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorReal = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                MessageBox.Show("Error al guardar etiqueta:\n\n" + errorReal, "Error de Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

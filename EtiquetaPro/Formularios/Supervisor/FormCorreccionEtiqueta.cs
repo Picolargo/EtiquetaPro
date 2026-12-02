@@ -190,130 +190,6 @@ namespace EtiquetaPro.Formularios.Supervisor
             }
         }
 
-        private void btnCancelar_Click(object sender, EventArgs e)
-        {
-            this.DialogResult = DialogResult.Cancel;
-            this.Close();
-        }
-
-        private void btnGuardar_Click(object sender, EventArgs e)
-        {
-            if (!ValidarLoteAntesDeGuardar())
-                return;
-            // Validaciones (idénticas a FormCaptura)
-            if (string.IsNullOrWhiteSpace(txtLote.Text) || string.IsNullOrWhiteSpace(cmbOP.Text) ||
-                cmbJefeTurno.SelectedValue == null || cmbCoordinador.SelectedValue == null)
-            {
-                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Coordinador son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (numKg.Value <= 0)
-            {
-                MessageBox.Show("La cantidad debe ser mayor a cero.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtMotivoCorreccion.Text))
-            {
-                MessageBox.Show("Debes indicar el motivo de la corrección.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Validación de Calidad
-            int cantidad = 0;
-            if (chkVerde.Checked) cantidad++;
-            if (chkRechazo.Checked) cantidad++;
-            if (chkDetector.Checked) cantidad++;
-            if (chkInsp.Checked) cantidad++;
-            if (chkFEspec.Checked) cantidad++;
-
-            if (cantidad == 0)
-            {
-                MessageBox.Show("Debes seleccionar al menos un estatus de calidad.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (chkVerde.Checked && (chkRechazo.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
-            {
-                MessageBox.Show("El estatus VERDE (Aprobado) es excluyente.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (chkRechazo.Checked && (chkVerde.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
-            {
-                MessageBox.Show("El estatus RECHAZO (Rojo) es excluyente.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                // Arreglo de Calidades
-                var calidades = new System.Collections.Generic.List<short>();
-                if (chkVerde.Checked) calidades.Add(1);
-                if (chkDetector.Checked) calidades.Add(2);
-                if (chkInsp.Checked) calidades.Add(3);
-                if (chkFEspec.Checked) calidades.Add(4);
-                if (chkRechazo.Checked) calidades.Add(5);
-                short[] arrayCalidades = calidades.ToArray();
-
-                // 1. Guardar Etiqueta (Versión 2)
-                string query = @"SELECT public.fn_guardar_etiqueta(
-                    @id_etiqueta, @version, @lote, @op, @cajon, @kg, @humedad, @fecha, 
-                    @id_jefe, @nombre_jefe, @id_coord, @nombre_coord, @comentarios, 
-                    @calidades, @motivo, @id_usuario)";
-
-                var p = new NpgsqlParameter[]
-                {
-                    new NpgsqlParameter("@id_etiqueta", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = _idEtiqueta },
-                    new NpgsqlParameter("@version", NpgsqlTypes.NpgsqlDbType.Integer) { Value = _versionActual },
-                    new NpgsqlParameter("@lote", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = txtLote.Text.Trim().ToUpper() },
-                    new NpgsqlParameter("@op", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbOP.Text },
-                    new NpgsqlParameter("@cajon", NpgsqlTypes.NpgsqlDbType.Integer) { Value = (int)numCajon.Value },
-                    new NpgsqlParameter("@kg", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numKg.Value },
-                    new NpgsqlParameter("@humedad", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numHumedad.Value },
-                    new NpgsqlParameter("@fecha", NpgsqlTypes.NpgsqlDbType.Date) { Value = dtpFechaElaboracion.Value.Date },
-                    new NpgsqlParameter("@id_jefe", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbJefeTurno.SelectedValue },
-                    new NpgsqlParameter("@nombre_jefe", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbJefeTurno.Text },
-                    new NpgsqlParameter("@id_coord", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbCoordinador.SelectedValue },
-                    new NpgsqlParameter("@nombre_coord", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbCoordinador.Text },
-                    new NpgsqlParameter("@comentarios", NpgsqlTypes.NpgsqlDbType.Text) { Value = string.IsNullOrWhiteSpace(txtComentarios.Text) ? (object)DBNull.Value : txtComentarios.Text.Trim() },
-                    new NpgsqlParameter("@calidades", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Smallint) { Value = arrayCalidades },
-                    new NpgsqlParameter("@motivo", NpgsqlTypes.NpgsqlDbType.Text) { Value = txtMotivoCorreccion.Text.Trim() },
-                    new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
-                };
-
-                int nuevaVersion = _dbEtiquetaPro.ExecuteScalarInt(query, p);
-
-                // 2. Imprimir Etiqueta Física (GDI+)
-                ImprimirEtiqueta(_folio);
-
-                // 3. Registrar Impresión en BD
-                string qImpresion = @"SELECT public.fn_registrar_impresion(
-                    @id_etiqueta, NULL, 'Reimpresión por corrección', 'Epson CW-C4000', 
-                    'ENVIADO_A_COLA', NULL, @id_usuario)";
-
-                _dbEtiquetaPro.ExecuteScalarInt(qImpresion, new NpgsqlParameter[] {
-                    new NpgsqlParameter("@id_etiqueta", _idEtiqueta),
-                    new NpgsqlParameter("@id_usuario", Sesion.Actual.IdUsuario)
-                });
-
-                // 4. Liberar a Revisión
-                _supervisorService.ReenviarARevision(_idEtiqueta, Sesion.Actual.IdUsuario);
-
-                MessageBox.Show($"Etiqueta {_folio} corregida, reimpresa y liberada a Almacén.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.DialogResult = DialogResult.OK;
-                this.Close();
-            }
-            catch (PostgresException ex)
-            {
-                MessageBox.Show($"Error de base de datos: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error inesperado: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
         // --- LÓGICA DE IMPRESIÓN (Copiada de FormCaptura) ---
         private void ImprimirEtiqueta(string folio)
         {
@@ -511,6 +387,130 @@ namespace EtiquetaPro.Formularios.Supervisor
             PrintPreviewDialog preview = new PrintPreviewDialog();
             preview.Document = pd;
             preview.ShowDialog();
+        }
+
+        private void btn_Guardar_Click(object sender, EventArgs e)
+        {
+            if (!ValidarLoteAntesDeGuardar())
+                return;
+            // Validaciones (idénticas a FormCaptura)
+            if (string.IsNullOrWhiteSpace(txtLote.Text) || string.IsNullOrWhiteSpace(cmbOP.Text) ||
+                cmbJefeTurno.SelectedValue == null || cmbCoordinador.SelectedValue == null)
+            {
+                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Coordinador son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (numKg.Value <= 0)
+            {
+                MessageBox.Show("La cantidad debe ser mayor a cero.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtMotivoCorreccion.Text))
+            {
+                MessageBox.Show("Debes indicar el motivo de la corrección.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Validación de Calidad
+            int cantidad = 0;
+            if (chkVerde.Checked) cantidad++;
+            if (chkRechazo.Checked) cantidad++;
+            if (chkDetector.Checked) cantidad++;
+            if (chkInsp.Checked) cantidad++;
+            if (chkFEspec.Checked) cantidad++;
+
+            if (cantidad == 0)
+            {
+                MessageBox.Show("Debes seleccionar al menos un estatus de calidad.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (chkVerde.Checked && (chkRechazo.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
+            {
+                MessageBox.Show("El estatus VERDE (Aprobado) es excluyente.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (chkRechazo.Checked && (chkVerde.Checked || chkDetector.Checked || chkInsp.Checked || chkFEspec.Checked))
+            {
+                MessageBox.Show("El estatus RECHAZO (Rojo) es excluyente.", "Validación de Calidad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                // Arreglo de Calidades
+                var calidades = new System.Collections.Generic.List<short>();
+                if (chkVerde.Checked) calidades.Add(1);
+                if (chkDetector.Checked) calidades.Add(2);
+                if (chkInsp.Checked) calidades.Add(3);
+                if (chkFEspec.Checked) calidades.Add(4);
+                if (chkRechazo.Checked) calidades.Add(5);
+                short[] arrayCalidades = calidades.ToArray();
+
+                // 1. Guardar Etiqueta (Versión 2)
+                string query = @"SELECT public.fn_guardar_etiqueta(
+                    @id_etiqueta, @version, @lote, @op, @cajon, @kg, @humedad, @fecha, 
+                    @id_jefe, @nombre_jefe, @id_coord, @nombre_coord, @comentarios, 
+                    @calidades, @motivo, @id_usuario)";
+
+                var p = new NpgsqlParameter[]
+                {
+                    new NpgsqlParameter("@id_etiqueta", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = _idEtiqueta },
+                    new NpgsqlParameter("@version", NpgsqlTypes.NpgsqlDbType.Integer) { Value = _versionActual },
+                    new NpgsqlParameter("@lote", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = txtLote.Text.Trim().ToUpper() },
+                    new NpgsqlParameter("@op", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbOP.Text },
+                    new NpgsqlParameter("@cajon", NpgsqlTypes.NpgsqlDbType.Integer) { Value = (int)numCajon.Value },
+                    new NpgsqlParameter("@kg", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numKg.Value },
+                    new NpgsqlParameter("@humedad", NpgsqlTypes.NpgsqlDbType.Numeric) { Value = numHumedad.Value },
+                    new NpgsqlParameter("@fecha", NpgsqlTypes.NpgsqlDbType.Date) { Value = dtpFechaElaboracion.Value.Date },
+                    new NpgsqlParameter("@id_jefe", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbJefeTurno.SelectedValue },
+                    new NpgsqlParameter("@nombre_jefe", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbJefeTurno.Text },
+                    new NpgsqlParameter("@id_coord", NpgsqlTypes.NpgsqlDbType.Integer) { Value = cmbCoordinador.SelectedValue },
+                    new NpgsqlParameter("@nombre_coord", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = cmbCoordinador.Text },
+                    new NpgsqlParameter("@comentarios", NpgsqlTypes.NpgsqlDbType.Text) { Value = string.IsNullOrWhiteSpace(txtComentarios.Text) ? (object)DBNull.Value : txtComentarios.Text.Trim() },
+                    new NpgsqlParameter("@calidades", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Smallint) { Value = arrayCalidades },
+                    new NpgsqlParameter("@motivo", NpgsqlTypes.NpgsqlDbType.Text) { Value = txtMotivoCorreccion.Text.Trim() },
+                    new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
+                };
+
+                int nuevaVersion = _dbEtiquetaPro.ExecuteScalarInt(query, p);
+
+                // 2. Imprimir Etiqueta Física (GDI+)
+                ImprimirEtiqueta(_folio);
+
+                // 3. Registrar Impresión en BD
+                string qImpresion = @"SELECT public.fn_registrar_impresion(
+                    @id_etiqueta, NULL, 'Reimpresión por corrección', 'Epson CW-C4000', 
+                    'ENVIADO_A_COLA', NULL, @id_usuario)";
+
+                _dbEtiquetaPro.ExecuteScalarInt(qImpresion, new NpgsqlParameter[] {
+                    new NpgsqlParameter("@id_etiqueta", _idEtiqueta),
+                    new NpgsqlParameter("@id_usuario", Sesion.Actual.IdUsuario)
+                });
+
+                // 4. Liberar a Revisión
+                _supervisorService.ReenviarARevision(_idEtiqueta, Sesion.Actual.IdUsuario);
+
+                MessageBox.Show($"Etiqueta {_folio} corregida, reimpresa y liberada a Almacén.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (PostgresException ex)
+            {
+                MessageBox.Show($"Error de base de datos: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error inesperado: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btn_Cancelar_Click(object sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
     }
 }

@@ -13,8 +13,6 @@
         private MetroFramework.Controls.MetroLabel lblOrden;
         private System.Windows.Forms.NumericUpDown numOrden;
         private MetroFramework.Controls.MetroCheckBox chkActivo;
-        private MetroFramework.Controls.MetroButton btnGuardar;
-        private MetroFramework.Controls.MetroButton btnCancelar;
 
         protected override void Dispose(bool disposing)
         {
@@ -34,9 +32,9 @@
             this.lblOrden = new MetroFramework.Controls.MetroLabel();
             this.numOrden = new System.Windows.Forms.NumericUpDown();
             this.chkActivo = new MetroFramework.Controls.MetroCheckBox();
-            this.btnGuardar = new MetroFramework.Controls.MetroButton();
-            this.btnCancelar = new MetroFramework.Controls.MetroButton();
             this.radColorBox1 = new Telerik.WinControls.UI.RadColorBox();
+            this.btn_Cancelar = new Sunny.UI.UIButton();
+            this.btn_Guardar = new Sunny.UI.UIButton();
             ((System.ComponentModel.ISupportInitialize)(this.numOrden)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.radColorBox1)).BeginInit();
             this.SuspendLayout();
@@ -184,26 +182,6 @@
             this.chkActivo.Text = "Activo";
             this.chkActivo.UseSelectable = true;
             // 
-            // btnGuardar
-            // 
-            this.btnGuardar.Location = new System.Drawing.Point(150, 300);
-            this.btnGuardar.Name = "btnGuardar";
-            this.btnGuardar.Size = new System.Drawing.Size(90, 35);
-            this.btnGuardar.TabIndex = 11;
-            this.btnGuardar.Text = "Guardar";
-            this.btnGuardar.UseSelectable = true;
-            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
-            // 
-            // btnCancelar
-            // 
-            this.btnCancelar.Location = new System.Drawing.Point(260, 300);
-            this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(90, 35);
-            this.btnCancelar.TabIndex = 12;
-            this.btnCancelar.Text = "Cancelar";
-            this.btnCancelar.UseSelectable = true;
-            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
-            // 
             // radColorBox1
             // 
             this.radColorBox1.Location = new System.Drawing.Point(100, 180);
@@ -211,12 +189,62 @@
             this.radColorBox1.Size = new System.Drawing.Size(123, 20);
             this.radColorBox1.TabIndex = 13;
             // 
+            // btn_Cancelar
+            // 
+            this.btn_Cancelar.BackColor = System.Drawing.Color.White;
+            this.btn_Cancelar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Cancelar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cancelar.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cancelar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Cancelar.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(65)))), ((int)(((byte)(55)))));
+            this.btn_Cancelar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_Cancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Cancelar.Location = new System.Drawing.Point(260, 300);
+            this.btn_Cancelar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Cancelar.Name = "btn_Cancelar";
+            this.btn_Cancelar.Radius = 0;
+            this.btn_Cancelar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_Cancelar.Size = new System.Drawing.Size(90, 35);
+            this.btn_Cancelar.TabIndex = 15;
+            this.btn_Cancelar.Text = "Cancelar";
+            this.btn_Cancelar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Cancelar.Click += new System.EventHandler(this.btn_Cancelar_Click);
+            // 
+            // btn_Guardar
+            // 
+            this.btn_Guardar.BackColor = System.Drawing.Color.White;
+            this.btn_Guardar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Guardar.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Guardar.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Guardar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Guardar.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Guardar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Guardar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Guardar.Location = new System.Drawing.Point(100, 300);
+            this.btn_Guardar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Guardar.Name = "btn_Guardar";
+            this.btn_Guardar.Radius = 0;
+            this.btn_Guardar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.Size = new System.Drawing.Size(90, 35);
+            this.btn_Guardar.TabIndex = 14;
+            this.btn_Guardar.Text = "Guardar";
+            this.btn_Guardar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Guardar.Click += new System.EventHandler(this.btn_Guardar_Click);
+            // 
             // FormCalidadDialog
             // 
             this.ClientSize = new System.Drawing.Size(380, 360);
+            this.Controls.Add(this.btn_Cancelar);
+            this.Controls.Add(this.btn_Guardar);
             this.Controls.Add(this.radColorBox1);
-            this.Controls.Add(this.btnCancelar);
-            this.Controls.Add(this.btnGuardar);
             this.Controls.Add(this.chkActivo);
             this.Controls.Add(this.numOrden);
             this.Controls.Add(this.lblOrden);
@@ -240,5 +268,7 @@
         }
 
         private Telerik.WinControls.UI.RadColorBox radColorBox1;
+        private Sunny.UI.UIButton btn_Cancelar;
+        private Sunny.UI.UIButton btn_Guardar;
     }
 }

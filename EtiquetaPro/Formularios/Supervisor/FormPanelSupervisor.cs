@@ -54,12 +54,7 @@ namespace EtiquetaPro.Formularios.Supervisor
             }
         }
 
-        private void btnActualizar_Click(object sender, EventArgs e)
-        {
-            CargarPendientes();
-        }
-
-        private void btnCorregir_Click(object sender, EventArgs e)
+        private void btn_Corregir_Click(object sender, EventArgs e)
         {
             if (gridPendientes.SelectedRows.Count == 0)
             {
@@ -80,6 +75,11 @@ namespace EtiquetaPro.Formularios.Supervisor
                     CargarPendientes(); // Refrescar al cerrar
                 }
             }
+        }
+
+        private void btn_Actualizar_Click(object sender, EventArgs e)
+        {
+            CargarPendientes();
         }
     }
 }

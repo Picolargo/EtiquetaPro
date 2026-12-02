@@ -41,7 +41,7 @@ namespace EtiquetaPro.Formularios.Administracion
             chkEsDefault.Checked = esDefault;
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private void btn_Guardar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtCodigo.Text) || string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -173,7 +173,7 @@ namespace EtiquetaPro.Formularios.Administracion
             }
         }
 
-        private void btnCancelar_Click(object sender, EventArgs e)
+        private void btn_Cancelar_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
             this.Close();

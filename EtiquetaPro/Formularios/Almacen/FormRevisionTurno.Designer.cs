@@ -6,10 +6,6 @@
         private MetroFramework.Controls.MetroLabel lblEncabezado;
         private MetroFramework.Controls.MetroLabel lblContadores;
         private MetroFramework.Controls.MetroGrid gridPendientes;
-        private MetroFramework.Controls.MetroButton btnRechazar;
-        private MetroFramework.Controls.MetroButton btnConfirmarEntrega;
-        private MetroFramework.Controls.MetroButton btnActualizar;
-        private System.Windows.Forms.Button btnSeleccionarTodos;
 
 
         protected override void Dispose(bool disposing)
@@ -20,9 +16,9 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblEncabezado = new MetroFramework.Controls.MetroLabel();
             this.lblContadores = new MetroFramework.Controls.MetroLabel();
             this.gridPendientes = new MetroFramework.Controls.MetroGrid();
@@ -38,10 +34,10 @@
             this.coordinador = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.fecha = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.motivo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnRechazar = new MetroFramework.Controls.MetroButton();
-            this.btnConfirmarEntrega = new MetroFramework.Controls.MetroButton();
-            this.btnActualizar = new MetroFramework.Controls.MetroButton();
-            this.btnSeleccionarTodos = new System.Windows.Forms.Button();
+            this.btn_SeleccionarTodos = new Sunny.UI.UIButton();
+            this.btn_Rechazar = new Sunny.UI.UIButton();
+            this.btn_Actualizar = new Sunny.UI.UIButton();
+            this.btn_ConfirmarEntrega = new Sunny.UI.UIButton();
             ((System.ComponentModel.ISupportInitialize)(this.gridPendientes)).BeginInit();
             this.SuspendLayout();
             // 
@@ -59,7 +55,7 @@
             // lblContadores
             // 
             this.lblContadores.AutoSize = true;
-            this.lblContadores.Location = new System.Drawing.Point(142, 105);
+            this.lblContadores.Location = new System.Drawing.Point(170, 105);
             this.lblContadores.Name = "lblContadores";
             this.lblContadores.Size = new System.Drawing.Size(191, 19);
             this.lblContadores.TabIndex = 1;
@@ -75,14 +71,14 @@
             this.gridPendientes.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.gridPendientes.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.gridPendientes.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.gridPendientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.gridPendientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.gridPendientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridPendientes.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.chkSeleccionada,
@@ -97,14 +93,14 @@
             this.coordinador,
             this.fecha,
             this.motivo});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.gridPendientes.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.gridPendientes.DefaultCellStyle = dataGridViewCellStyle11;
             this.gridPendientes.EnableHeadersVisualStyles = false;
             this.gridPendientes.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridPendientes.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
@@ -112,14 +108,14 @@
             this.gridPendientes.MultiSelect = false;
             this.gridPendientes.Name = "gridPendientes";
             this.gridPendientes.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.gridPendientes.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.gridPendientes.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
             this.gridPendientes.RowHeadersVisible = false;
             this.gridPendientes.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.gridPendientes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -188,55 +184,113 @@
             this.motivo.HeaderText = "Motivo rechazo";
             this.motivo.Name = "motivo";
             // 
-            // btnRechazar
+            // btn_SeleccionarTodos
             // 
-            this.btnRechazar.Location = new System.Drawing.Point(20, 625);
-            this.btnRechazar.Name = "btnRechazar";
-            this.btnRechazar.Size = new System.Drawing.Size(140, 40);
-            this.btnRechazar.TabIndex = 3;
-            this.btnRechazar.Text = "Rechazar etiqueta";
-            this.btnRechazar.UseSelectable = true;
-            this.btnRechazar.Click += new System.EventHandler(this.btnRechazar_Click);
+            this.btn_SeleccionarTodos.BackColor = System.Drawing.Color.White;
+            this.btn_SeleccionarTodos.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_SeleccionarTodos.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_SeleccionarTodos.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_SeleccionarTodos.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_SeleccionarTodos.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_SeleccionarTodos.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_SeleccionarTodos.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_SeleccionarTodos.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_SeleccionarTodos.Location = new System.Drawing.Point(20, 89);
+            this.btn_SeleccionarTodos.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_SeleccionarTodos.Name = "btn_SeleccionarTodos";
+            this.btn_SeleccionarTodos.Radius = 0;
+            this.btn_SeleccionarTodos.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_SeleccionarTodos.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_SeleccionarTodos.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_SeleccionarTodos.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_SeleccionarTodos.Size = new System.Drawing.Size(137, 35);
+            this.btn_SeleccionarTodos.TabIndex = 1000;
+            this.btn_SeleccionarTodos.Text = "Seleccionar todos";
+            this.btn_SeleccionarTodos.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_SeleccionarTodos.Click += new System.EventHandler(this.btn_SeleccionarTodos_Click);
             // 
-            // btnConfirmarEntrega
+            // btn_Rechazar
             // 
-            this.btnConfirmarEntrega.Enabled = false;
-            this.btnConfirmarEntrega.FontSize = MetroFramework.MetroButtonSize.Medium;
-            this.btnConfirmarEntrega.Location = new System.Drawing.Point(760, 625);
-            this.btnConfirmarEntrega.Name = "btnConfirmarEntrega";
-            this.btnConfirmarEntrega.Size = new System.Drawing.Size(260, 40);
-            this.btnConfirmarEntrega.TabIndex = 4;
-            this.btnConfirmarEntrega.Text = "Confirmar entrega e imprimir hoja";
-            this.btnConfirmarEntrega.UseSelectable = true;
-            this.btnConfirmarEntrega.Click += new System.EventHandler(this.btnConfirmarEntrega_Click);
+            this.btn_Rechazar.BackColor = System.Drawing.Color.White;
+            this.btn_Rechazar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Rechazar.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Rechazar.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Rechazar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Rechazar.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Rechazar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Rechazar.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Rechazar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Rechazar.Location = new System.Drawing.Point(20, 625);
+            this.btn_Rechazar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Rechazar.Name = "btn_Rechazar";
+            this.btn_Rechazar.Radius = 0;
+            this.btn_Rechazar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Rechazar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Rechazar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Rechazar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Rechazar.Size = new System.Drawing.Size(147, 35);
+            this.btn_Rechazar.TabIndex = 1001;
+            this.btn_Rechazar.Text = "Rechazar etiqueta";
+            this.btn_Rechazar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Rechazar.Click += new System.EventHandler(this.btn_Rechazar_Click);
             // 
-            // btnActualizar
+            // btn_Actualizar
             // 
-            this.btnActualizar.Location = new System.Drawing.Point(170, 625);
-            this.btnActualizar.Name = "btnActualizar";
-            this.btnActualizar.Size = new System.Drawing.Size(120, 40);
-            this.btnActualizar.TabIndex = 5;
-            this.btnActualizar.Text = "Actualizar";
-            this.btnActualizar.UseSelectable = true;
-            this.btnActualizar.Click += new System.EventHandler(this.btnActualizar_Click);
+            this.btn_Actualizar.BackColor = System.Drawing.Color.White;
+            this.btn_Actualizar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Actualizar.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Actualizar.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Actualizar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Actualizar.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Actualizar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Actualizar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Actualizar.Location = new System.Drawing.Point(173, 625);
+            this.btn_Actualizar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Actualizar.Name = "btn_Actualizar";
+            this.btn_Actualizar.Radius = 0;
+            this.btn_Actualizar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Actualizar.Size = new System.Drawing.Size(147, 35);
+            this.btn_Actualizar.TabIndex = 1002;
+            this.btn_Actualizar.Text = "Actualizar";
+            this.btn_Actualizar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Actualizar.Click += new System.EventHandler(this.btn_Actualizar_Click);
             // 
-            // btnSeleccionarTodos
+            // btn_ConfirmarEntrega
             // 
-            this.btnSeleccionarTodos.Location = new System.Drawing.Point(20, 94);
-            this.btnSeleccionarTodos.Name = "btnSeleccionarTodos";
-            this.btnSeleccionarTodos.Size = new System.Drawing.Size(116, 30);
-            this.btnSeleccionarTodos.TabIndex = 999;
-            this.btnSeleccionarTodos.Text = "Seleccionar todos";
-            this.btnSeleccionarTodos.UseVisualStyleBackColor = true;
-            this.btnSeleccionarTodos.Click += new System.EventHandler(this.btnSeleccionarTodos_Click);
+            this.btn_ConfirmarEntrega.BackColor = System.Drawing.Color.White;
+            this.btn_ConfirmarEntrega.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_ConfirmarEntrega.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_ConfirmarEntrega.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_ConfirmarEntrega.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_ConfirmarEntrega.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_ConfirmarEntrega.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_ConfirmarEntrega.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_ConfirmarEntrega.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_ConfirmarEntrega.Location = new System.Drawing.Point(848, 625);
+            this.btn_ConfirmarEntrega.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_ConfirmarEntrega.Name = "btn_ConfirmarEntrega";
+            this.btn_ConfirmarEntrega.Radius = 0;
+            this.btn_ConfirmarEntrega.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_ConfirmarEntrega.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_ConfirmarEntrega.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_ConfirmarEntrega.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_ConfirmarEntrega.Size = new System.Drawing.Size(172, 35);
+            this.btn_ConfirmarEntrega.TabIndex = 1003;
+            this.btn_ConfirmarEntrega.Text = "Confirmar entrega";
+            this.btn_ConfirmarEntrega.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_ConfirmarEntrega.Click += new System.EventHandler(this.btn_ConfirmarEntrega_Click);
             // 
             // FormRevisionTurno
             // 
             this.ClientSize = new System.Drawing.Size(1040, 680);
-            this.Controls.Add(this.btnSeleccionarTodos);
-            this.Controls.Add(this.btnActualizar);
-            this.Controls.Add(this.btnConfirmarEntrega);
-            this.Controls.Add(this.btnRechazar);
+            this.Controls.Add(this.btn_ConfirmarEntrega);
+            this.Controls.Add(this.btn_Actualizar);
+            this.Controls.Add(this.btn_Rechazar);
+            this.Controls.Add(this.btn_SeleccionarTodos);
             this.Controls.Add(this.gridPendientes);
             this.Controls.Add(this.lblContadores);
             this.Controls.Add(this.lblEncabezado);
@@ -262,5 +316,9 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn coordinador;
         private System.Windows.Forms.DataGridViewTextBoxColumn fecha;
         private System.Windows.Forms.DataGridViewTextBoxColumn motivo;
+        private Sunny.UI.UIButton btn_SeleccionarTodos;
+        private Sunny.UI.UIButton btn_Rechazar;
+        private Sunny.UI.UIButton btn_Actualizar;
+        private Sunny.UI.UIButton btn_ConfirmarEntrega;
     }
 }

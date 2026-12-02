@@ -137,9 +137,9 @@ namespace EtiquetaPro.Formularios.Jornada
                                              $"Inicio: {Convert.ToDateTime(row["inicio_real"]).ToLocalTime().ToString("hh:mm tt")}\n" +
                                              $"Fin estimado: {Convert.ToDateTime(row["fin_real"]).ToLocalTime().ToString("hh:mm tt")}";
 
-                    btnAbrirJornada.Enabled = false;
+                    btn_AbrirJornada.Enabled = false;
                     cmbTurno.Enabled = false;
-                    btnEditarHorario.Enabled = true;
+                    btn_EditarHorario.Enabled = true;
                 }
                 else
                 {
@@ -148,9 +148,9 @@ namespace EtiquetaPro.Formularios.Jornada
                     lblEstadoJornada.ForeColor = Color.Red;
                     lblDetalleJornada.Text = "No hay ningún turno en curso. Abre una jornada para empezar a capturar.";
 
-                    btnAbrirJornada.Enabled = true;
+                    btn_AbrirJornada.Enabled = true;
                     cmbTurno.Enabled = true;
-                    btnEditarHorario.Enabled = false;
+                    btn_EditarHorario.Enabled = false;
                 }
             }
             catch (Exception ex)
@@ -159,7 +159,17 @@ namespace EtiquetaPro.Formularios.Jornada
             }
         }
 
-        private void btnAbrirJornada_Click(object sender, EventArgs e)
+        private void btn_ImprimirJornada_Click(object sender, EventArgs e)
+        {
+            ImprimirJornadaCerrada();
+        }
+
+        private void btn_Cerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btn_AbrirJornada_Click(object sender, EventArgs e)
         {
             if (cmbTurno.SelectedValue == null)
             {
@@ -221,8 +231,7 @@ namespace EtiquetaPro.Formularios.Jornada
             }
         }
 
-        // --- EDITAR HORARIO ---
-        private void btnEditarHorario_Click(object sender, EventArgs e)
+        private void btn_EditarHorario_Click(object sender, EventArgs e)
         {
             if (_idJornadaActual == 0) return;
 
@@ -252,16 +261,6 @@ namespace EtiquetaPro.Formularios.Jornada
             {
                 MessageBox.Show("Error al abrir editor de horario: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void btnCerrar_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
-        private void btnImprimirJornada_Click(object sender, EventArgs e)
-        {
-            ImprimirJornadaCerrada();
         }
     }
 }

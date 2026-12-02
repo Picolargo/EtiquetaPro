@@ -32,7 +32,7 @@ namespace EtiquetaPro.Formularios.Calidad
                 return;
             }
 
-            btnExportar.Visible = Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.REPORTE_EXPORTAR);
+            btn_Exportar.Visible = Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.REPORTE_EXPORTAR);
 
             ConfigurarGrid();
             CargarTurnos();
@@ -229,8 +229,6 @@ namespace EtiquetaPro.Formularios.Calidad
 
         // ---------------- Eventos ----------------
 
-        private void btnBuscar_Click(object sender, EventArgs e) { Buscar(); }
-
         private void txtBuscar_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Buscar(); }
@@ -241,30 +239,9 @@ namespace EtiquetaPro.Formularios.Calidad
             if (!_cargandoFiltros && IsHandleCreated) Buscar();
         }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
-        {
-            _cargandoFiltros = true;
-            dtpDesde.Value = DateTime.Today.AddDays(-7);
-            dtpHasta.Value = DateTime.Today;
-            cmbTurno.SelectedIndex = 0;
-            txtBuscar.Clear();
-            chkSinTratamiento.Checked = false;
-            chkSoloRechazos.Checked = false;
-            _cargandoFiltros = false;
-            Buscar();
-        }
-
-        private void btnTratamiento_Click(object sender, EventArgs e) { EditarTratamiento(); }
-
         private void grid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0) EditarTratamiento();
-        }
-
-        private void btnExportar_Click(object sender, EventArgs e)
-        {
-            ExcelExportador.ExportarConDialogo(this, grid, "Tratamientos",
-                "Etiquetas - rechazos y tratamientos", "Tratamientos");
         }
 
         private void grid_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -289,6 +266,35 @@ namespace EtiquetaPro.Formularios.Calidad
                 else if (e.Value == null || e.Value == DBNull.Value || string.IsNullOrEmpty(Convert.ToString(e.Value)))
                     e.CellStyle.BackColor = Color.FromArgb(255, 243, 205); // pendiente
             }
+        }
+
+        private void btn_Exportar_Click(object sender, EventArgs e)
+        {
+            ExcelExportador.ExportarConDialogo(this, grid, "Tratamientos",
+                "Etiquetas - rechazos y tratamientos", "Tratamientos");
+        }
+
+        private void btn_Tratamiento_Click(object sender, EventArgs e)
+        {
+            EditarTratamiento();
+        }
+
+        private void btn_Buscar_Click(object sender, EventArgs e)
+        {
+            Buscar();
+        }
+
+        private void btn_Limpiar_Click(object sender, EventArgs e)
+        {
+            _cargandoFiltros = true;
+            dtpDesde.Value = DateTime.Today.AddDays(-7);
+            dtpHasta.Value = DateTime.Today;
+            cmbTurno.SelectedIndex = 0;
+            txtBuscar.Clear();
+            chkSinTratamiento.Checked = false;
+            chkSoloRechazos.Checked = false;
+            _cargandoFiltros = false;
+            Buscar();
         }
     }
 }

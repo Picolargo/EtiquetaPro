@@ -9,10 +9,7 @@
         private MetroFramework.Controls.MetroTextBox txtFiltroLote;
         private MetroFramework.Controls.MetroLabel lblOp;
         private MetroFramework.Controls.MetroTextBox txtFiltroOP;
-        private MetroFramework.Controls.MetroButton btnBuscar;
-        private MetroFramework.Controls.MetroButton btnLimpiar;
         private MetroFramework.Controls.MetroGrid gridEtiquetas;
-        private MetroFramework.Controls.MetroButton btnReimprimir;
         private MetroFramework.Controls.MetroLabel lblTitulo;
 
         protected override void Dispose(bool disposing)
@@ -23,20 +20,20 @@
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             this.txtFiltroFolio = new MetroFramework.Controls.MetroTextBox();
             this.lblFolio = new MetroFramework.Controls.MetroLabel();
             this.lblLote = new MetroFramework.Controls.MetroLabel();
             this.txtFiltroLote = new MetroFramework.Controls.MetroTextBox();
             this.lblOp = new MetroFramework.Controls.MetroLabel();
             this.txtFiltroOP = new MetroFramework.Controls.MetroTextBox();
-            this.btnBuscar = new MetroFramework.Controls.MetroButton();
-            this.btnLimpiar = new MetroFramework.Controls.MetroButton();
             this.gridEtiquetas = new MetroFramework.Controls.MetroGrid();
-            this.btnReimprimir = new MetroFramework.Controls.MetroButton();
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
+            this.btn_Reimprimir = new Sunny.UI.UIButton();
+            this.btn_Limpiar = new Sunny.UI.UIButton();
+            this.btn_Buscar = new Sunny.UI.UIButton();
             ((System.ComponentModel.ISupportInitialize)(this.gridEtiquetas)).BeginInit();
             this.SuspendLayout();
             // 
@@ -157,26 +154,6 @@
             this.txtFiltroOP.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
             this.txtFiltroOP.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             // 
-            // btnBuscar
-            // 
-            this.btnBuscar.Location = new System.Drawing.Point(680, 105);
-            this.btnBuscar.Name = "btnBuscar";
-            this.btnBuscar.Size = new System.Drawing.Size(100, 30);
-            this.btnBuscar.TabIndex = 7;
-            this.btnBuscar.Text = "Buscar";
-            this.btnBuscar.UseSelectable = true;
-            this.btnBuscar.Click += new System.EventHandler(this.btnBuscar_Click);
-            // 
-            // btnLimpiar
-            // 
-            this.btnLimpiar.Location = new System.Drawing.Point(790, 105);
-            this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(80, 30);
-            this.btnLimpiar.TabIndex = 8;
-            this.btnLimpiar.Text = "Limpiar";
-            this.btnLimpiar.UseSelectable = true;
-            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
-            // 
             // gridEtiquetas
             // 
             this.gridEtiquetas.AllowUserToAddRows = false;
@@ -187,23 +164,23 @@
             this.gridEtiquetas.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.gridEtiquetas.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.gridEtiquetas.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.gridEtiquetas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.gridEtiquetas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.gridEtiquetas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.gridEtiquetas.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(136)))), ((int)(((byte)(136)))), ((int)(((byte)(136)))));
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.gridEtiquetas.DefaultCellStyle = dataGridViewCellStyle8;
             this.gridEtiquetas.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.gridEtiquetas.EnableHeadersVisualStyles = false;
             this.gridEtiquetas.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
@@ -212,30 +189,19 @@
             this.gridEtiquetas.Name = "gridEtiquetas";
             this.gridEtiquetas.ReadOnly = true;
             this.gridEtiquetas.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.gridEtiquetas.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(174)))), ((int)(((byte)(219)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(198)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.gridEtiquetas.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.gridEtiquetas.RowHeadersVisible = false;
             this.gridEtiquetas.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.gridEtiquetas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridEtiquetas.Size = new System.Drawing.Size(860, 430);
             this.gridEtiquetas.TabIndex = 9;
-            // 
-            // btnReimprimir
-            // 
-            this.btnReimprimir.FontSize = MetroFramework.MetroButtonSize.Medium;
-            this.btnReimprimir.Location = new System.Drawing.Point(750, 50);
-            this.btnReimprimir.Name = "btnReimprimir";
-            this.btnReimprimir.Size = new System.Drawing.Size(120, 40);
-            this.btnReimprimir.TabIndex = 10;
-            this.btnReimprimir.Text = "Reimprimir";
-            this.btnReimprimir.UseSelectable = true;
-            this.btnReimprimir.Click += new System.EventHandler(this.btnReimprimir_Click);
             // 
             // lblTitulo
             // 
@@ -248,13 +214,88 @@
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Text = "Consulta de Etiquetas";
             // 
+            // btn_Reimprimir
+            // 
+            this.btn_Reimprimir.BackColor = System.Drawing.Color.White;
+            this.btn_Reimprimir.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Reimprimir.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Reimprimir.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Reimprimir.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Reimprimir.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Reimprimir.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Reimprimir.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Reimprimir.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Reimprimir.Location = new System.Drawing.Point(750, 45);
+            this.btn_Reimprimir.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Reimprimir.Name = "btn_Reimprimir";
+            this.btn_Reimprimir.Radius = 0;
+            this.btn_Reimprimir.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Reimprimir.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Reimprimir.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Reimprimir.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Reimprimir.Size = new System.Drawing.Size(120, 40);
+            this.btn_Reimprimir.TabIndex = 26;
+            this.btn_Reimprimir.Text = "Reimprimir";
+            this.btn_Reimprimir.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Reimprimir.Click += new System.EventHandler(this.btn_Reimprimir_Click);
+            // 
+            // btn_Limpiar
+            // 
+            this.btn_Limpiar.BackColor = System.Drawing.Color.White;
+            this.btn_Limpiar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Limpiar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(105)))), ((int)(((byte)(120)))));
+            this.btn_Limpiar.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(105)))), ((int)(((byte)(120)))));
+            this.btn_Limpiar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Limpiar.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(125)))), ((int)(((byte)(140)))));
+            this.btn_Limpiar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(105)))), ((int)(((byte)(120)))));
+            this.btn_Limpiar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Limpiar.Location = new System.Drawing.Point(790, 105);
+            this.btn_Limpiar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Limpiar.Name = "btn_Limpiar";
+            this.btn_Limpiar.Radius = 0;
+            this.btn_Limpiar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.Size = new System.Drawing.Size(80, 30);
+            this.btn_Limpiar.TabIndex = 27;
+            this.btn_Limpiar.Text = "Limpiar";
+            this.btn_Limpiar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Limpiar.Click += new System.EventHandler(this.btn_Limpiar_Click);
+            // 
+            // btn_Buscar
+            // 
+            this.btn_Buscar.BackColor = System.Drawing.Color.White;
+            this.btn_Buscar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Buscar.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Buscar.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Buscar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Buscar.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Buscar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Buscar.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Buscar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Buscar.Location = new System.Drawing.Point(684, 105);
+            this.btn_Buscar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Buscar.Name = "btn_Buscar";
+            this.btn_Buscar.Radius = 0;
+            this.btn_Buscar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Buscar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Buscar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Buscar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Buscar.Size = new System.Drawing.Size(100, 30);
+            this.btn_Buscar.TabIndex = 28;
+            this.btn_Buscar.Text = "Buscar";
+            this.btn_Buscar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Buscar.Click += new System.EventHandler(this.btn_Buscar_Click);
+            // 
             // FormConsultaEtiquetas
             // 
             this.ClientSize = new System.Drawing.Size(900, 600);
-            this.Controls.Add(this.btnReimprimir);
+            this.Controls.Add(this.btn_Buscar);
+            this.Controls.Add(this.btn_Limpiar);
+            this.Controls.Add(this.btn_Reimprimir);
             this.Controls.Add(this.gridEtiquetas);
-            this.Controls.Add(this.btnLimpiar);
-            this.Controls.Add(this.btnBuscar);
             this.Controls.Add(this.txtFiltroOP);
             this.Controls.Add(this.lblOp);
             this.Controls.Add(this.txtFiltroLote);
@@ -271,5 +312,9 @@
             this.PerformLayout();
 
         }
+
+        private Sunny.UI.UIButton btn_Reimprimir;
+        private Sunny.UI.UIButton btn_Limpiar;
+        private Sunny.UI.UIButton btn_Buscar;
     }
 }

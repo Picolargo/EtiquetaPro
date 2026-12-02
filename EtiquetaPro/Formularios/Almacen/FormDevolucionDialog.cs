@@ -55,7 +55,7 @@ namespace EtiquetaPro.Formularios.Almacen
             lblDetalleRequerido.Visible = requiere;
         }
 
-        private void btnAceptar_Click(object sender, EventArgs e)
+        private void btn_Aceptar_Click(object sender, EventArgs e)
         {
             if (cboMotivo.SelectedValue == null)
             {
@@ -81,11 +81,10 @@ namespace EtiquetaPro.Formularios.Almacen
             this.Close();
         }
 
-        private void btnCancelar_Click(object sender, EventArgs e)
+        private void btn_Cancelar_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
             this.Close();
         }
-
     }
 }

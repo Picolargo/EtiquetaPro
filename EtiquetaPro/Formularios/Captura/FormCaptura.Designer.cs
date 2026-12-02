@@ -32,9 +32,6 @@
         private MetroFramework.Controls.MetroCheckBox chkFEspec;
         private MetroFramework.Controls.MetroCheckBox chkRechazo;
 
-        private MetroFramework.Controls.MetroButton btnGuardar;
-        private MetroFramework.Controls.MetroButton btnLimpiar;
-
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null)) components.Dispose();
@@ -67,10 +64,10 @@
             this.chkInsp = new MetroFramework.Controls.MetroCheckBox();
             this.chkDetector = new MetroFramework.Controls.MetroCheckBox();
             this.chkVerde = new MetroFramework.Controls.MetroCheckBox();
-            this.btnGuardar = new MetroFramework.Controls.MetroButton();
-            this.btnLimpiar = new MetroFramework.Controls.MetroButton();
             this.cmbOP = new MetroFramework.Controls.MetroComboBox();
             this.lbl_receta = new MetroFramework.Controls.MetroLabel();
+            this.btn_Limpiar = new Sunny.UI.UIButton();
+            this.btn_Guardar = new Sunny.UI.UIButton();
             ((System.ComponentModel.ISupportInitialize)(this.numCajon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numKg)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numHumedad)).BeginInit();
@@ -371,27 +368,6 @@
             this.chkVerde.Text = "APROBADO";
             this.chkVerde.UseSelectable = true;
             // 
-            // btnGuardar
-            // 
-            this.btnGuardar.FontSize = MetroFramework.MetroButtonSize.Tall;
-            this.btnGuardar.Location = new System.Drawing.Point(700, 380);
-            this.btnGuardar.Name = "btnGuardar";
-            this.btnGuardar.Size = new System.Drawing.Size(172, 40);
-            this.btnGuardar.TabIndex = 20;
-            this.btnGuardar.Text = "GUARDAR ETIQUETA";
-            this.btnGuardar.UseSelectable = true;
-            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
-            // 
-            // btnLimpiar
-            // 
-            this.btnLimpiar.Location = new System.Drawing.Point(700, 430);
-            this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(172, 30);
-            this.btnLimpiar.TabIndex = 21;
-            this.btnLimpiar.Text = "Limpiar Campos";
-            this.btnLimpiar.UseSelectable = true;
-            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
-            // 
             // cmbOP
             // 
             this.cmbOP.FormattingEnabled = true;
@@ -411,13 +387,63 @@
             this.lbl_receta.Size = new System.Drawing.Size(0, 0);
             this.lbl_receta.TabIndex = 23;
             // 
+            // btn_Limpiar
+            // 
+            this.btn_Limpiar.BackColor = System.Drawing.Color.White;
+            this.btn_Limpiar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Limpiar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(105)))), ((int)(((byte)(120)))));
+            this.btn_Limpiar.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(105)))), ((int)(((byte)(120)))));
+            this.btn_Limpiar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Limpiar.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(125)))), ((int)(((byte)(140)))));
+            this.btn_Limpiar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(105)))), ((int)(((byte)(120)))));
+            this.btn_Limpiar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Limpiar.Location = new System.Drawing.Point(687, 420);
+            this.btn_Limpiar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Limpiar.Name = "btn_Limpiar";
+            this.btn_Limpiar.Radius = 0;
+            this.btn_Limpiar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(85)))), ((int)(((byte)(100)))));
+            this.btn_Limpiar.Size = new System.Drawing.Size(185, 30);
+            this.btn_Limpiar.TabIndex = 24;
+            this.btn_Limpiar.Text = "Limpiar";
+            this.btn_Limpiar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Limpiar.Click += new System.EventHandler(this.btn_Limpiar_Click);
+            // 
+            // btn_Guardar
+            // 
+            this.btn_Guardar.BackColor = System.Drawing.Color.White;
+            this.btn_Guardar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_Guardar.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_Guardar.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_Guardar.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_Guardar.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_Guardar.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_Guardar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Guardar.Location = new System.Drawing.Point(687, 379);
+            this.btn_Guardar.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_Guardar.Name = "btn_Guardar";
+            this.btn_Guardar.Radius = 0;
+            this.btn_Guardar.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_Guardar.Size = new System.Drawing.Size(185, 35);
+            this.btn_Guardar.TabIndex = 25;
+            this.btn_Guardar.Text = "GUARDAR ETIQUETA";
+            this.btn_Guardar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_Guardar.Click += new System.EventHandler(this.btn_Guardar_Click);
+            // 
             // FormCaptura
             // 
             this.ClientSize = new System.Drawing.Size(900, 500);
+            this.Controls.Add(this.btn_Guardar);
+            this.Controls.Add(this.btn_Limpiar);
             this.Controls.Add(this.lbl_receta);
             this.Controls.Add(this.cmbOP);
-            this.Controls.Add(this.btnLimpiar);
-            this.Controls.Add(this.btnGuardar);
             this.Controls.Add(this.grpCalidad);
             this.Controls.Add(this.txtComentarios);
             this.Controls.Add(this.lblComentarios);
@@ -455,5 +481,7 @@
 
         private MetroFramework.Controls.MetroComboBox cmbOP;
         private MetroFramework.Controls.MetroLabel lbl_receta;
+        private Sunny.UI.UIButton btn_Limpiar;
+        private Sunny.UI.UIButton btn_Guardar;
     }
 }
