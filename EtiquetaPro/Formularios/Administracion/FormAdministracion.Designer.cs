@@ -55,10 +55,11 @@
             this.gridMotivosDevolucion = new MetroFramework.Controls.MetroGrid();
             this.lblTituloDevolucion = new MetroFramework.Controls.MetroLabel();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.btn_delete_clave = new MetroFramework.Controls.MetroButton();
             this.btn_agregar_clave = new MetroFramework.Controls.MetroButton();
             this.grid_claves_desh = new MetroFramework.Controls.MetroGrid();
             this.lbl_titulo_claves = new MetroFramework.Controls.MetroLabel();
-            this.btn_delete_clave = new MetroFramework.Controls.MetroButton();
+            this.Tabusuarios = new MetroFramework.Controls.MetroTabPage();
             this.tabControl.SuspendLayout();
             this.tabCalidades.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridCalidades)).BeginInit();
@@ -74,10 +75,11 @@
             this.tabControl.Controls.Add(this.tabCalidades);
             this.tabControl.Controls.Add(this.tabMotivos);
             this.tabControl.Controls.Add(this.tabPage1);
+            this.tabControl.Controls.Add(this.Tabusuarios);
             this.tabControl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControl.Location = new System.Drawing.Point(20, 60);
             this.tabControl.Name = "tabControl";
-            this.tabControl.SelectedIndex = 2;
+            this.tabControl.SelectedIndex = 3;
             this.tabControl.Size = new System.Drawing.Size(860, 520);
             this.tabControl.TabIndex = 0;
             this.tabControl.UseSelectable = true;
@@ -337,6 +339,16 @@
             this.tabPage1.TabIndex = 2;
             this.tabPage1.Text = "CLAVES";
             // 
+            // btn_delete_clave
+            // 
+            this.btn_delete_clave.Location = new System.Drawing.Point(632, 21);
+            this.btn_delete_clave.Name = "btn_delete_clave";
+            this.btn_delete_clave.Size = new System.Drawing.Size(109, 25);
+            this.btn_delete_clave.TabIndex = 7;
+            this.btn_delete_clave.Text = "- Borrar Clave";
+            this.btn_delete_clave.UseSelectable = true;
+            this.btn_delete_clave.Click += new System.EventHandler(this.btn_delete_clave_Click);
+            // 
             // btn_agregar_clave
             // 
             this.btn_agregar_clave.Location = new System.Drawing.Point(506, 21);
@@ -405,15 +417,19 @@
             this.lbl_titulo_claves.TabIndex = 5;
             this.lbl_titulo_claves.Text = "CLAVES DE PRODUCTOS MANZANA DESHIDRATADA";
             // 
-            // btn_delete_clave
+            // Tabusuarios
             // 
-            this.btn_delete_clave.Location = new System.Drawing.Point(632, 21);
-            this.btn_delete_clave.Name = "btn_delete_clave";
-            this.btn_delete_clave.Size = new System.Drawing.Size(109, 25);
-            this.btn_delete_clave.TabIndex = 7;
-            this.btn_delete_clave.Text = "- Borrar Clave";
-            this.btn_delete_clave.UseSelectable = true;
-            this.btn_delete_clave.Click += new System.EventHandler(this.btn_delete_clave_Click);
+            this.Tabusuarios.HorizontalScrollbarBarColor = true;
+            this.Tabusuarios.HorizontalScrollbarHighlightOnWheel = false;
+            this.Tabusuarios.HorizontalScrollbarSize = 10;
+            this.Tabusuarios.Location = new System.Drawing.Point(4, 38);
+            this.Tabusuarios.Name = "Tabusuarios";
+            this.Tabusuarios.Size = new System.Drawing.Size(852, 478);
+            this.Tabusuarios.TabIndex = 3;
+            this.Tabusuarios.Text = "Usuarios";
+            this.Tabusuarios.VerticalScrollbarBarColor = true;
+            this.Tabusuarios.VerticalScrollbarHighlightOnWheel = false;
+            this.Tabusuarios.VerticalScrollbarSize = 10;
             // 
             // FormAdministracion
             // 
@@ -444,5 +460,6 @@
         private MetroFramework.Controls.MetroGrid grid_claves_desh;
         private MetroFramework.Controls.MetroLabel lbl_titulo_claves;
         private MetroFramework.Controls.MetroButton btn_delete_clave;
+        private MetroFramework.Controls.MetroTabPage Tabusuarios;
     }
 }
