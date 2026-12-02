@@ -290,5 +290,18 @@ namespace EtiquetaPro.Formularios.Administracion
                 btnGuardar.Enabled = true;
             }
         }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // FormClaveProductoDialog
+            // 
+            this.ClientSize = new System.Drawing.Size(300, 300);
+            this.Name = "FormClaveProductoDialog";
+            this.Style = MetroFramework.MetroColorStyle.Orange;
+            this.ResumeLayout(false);
+
+        }
     }
 }

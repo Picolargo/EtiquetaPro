@@ -35,7 +35,7 @@
             this.lblTitulo.FontWeight = MetroFramework.MetroLabelWeight.Bold;
             this.lblTitulo.Location = new System.Drawing.Point(20, 60);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(200, 25);
+            this.lblTitulo.Size = new System.Drawing.Size(222, 25);
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Text = "Modificar Hora de Cierre";
             // 
@@ -44,7 +44,7 @@
             this.lblInfoJornada.AutoSize = true;
             this.lblInfoJornada.Location = new System.Drawing.Point(20, 100);
             this.lblInfoJornada.Name = "lblInfoJornada";
-            this.lblInfoJornada.Size = new System.Drawing.Size(250, 19);
+            this.lblInfoJornada.Size = new System.Drawing.Size(103, 19);
             this.lblInfoJornada.TabIndex = 1;
             this.lblInfoJornada.Text = "Cargando info...";
             // 
@@ -54,7 +54,7 @@
             this.lblHoraFin.FontWeight = MetroFramework.MetroLabelWeight.Bold;
             this.lblHoraFin.Location = new System.Drawing.Point(20, 150);
             this.lblHoraFin.Name = "lblHoraFin";
-            this.lblHoraFin.Size = new System.Drawing.Size(150, 19);
+            this.lblHoraFin.Size = new System.Drawing.Size(171, 19);
             this.lblHoraFin.TabIndex = 2;
             this.lblHoraFin.Text = "Nueva hora de fin (24h):";
             // 
@@ -73,7 +73,7 @@
             this.lblEjemplo.AutoSize = true;
             this.lblEjemplo.Location = new System.Drawing.Point(130, 186);
             this.lblEjemplo.Name = "lblEjemplo";
-            this.lblEjemplo.Size = new System.Drawing.Size(250, 19);
+            this.lblEjemplo.Size = new System.Drawing.Size(263, 19);
             this.lblEjemplo.TabIndex = 4;
             this.lblEjemplo.Text = "Ejemplo: 18:30 (6:30 PM) o 23:45 (11:45 PM)";
             // 
@@ -111,10 +111,12 @@
             this.MinimizeBox = false;
             this.Name = "FormEditarHorario";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro - Editar Horario";
             this.Load += new System.EventHandler(this.FormEditarHorario_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
     }
 }

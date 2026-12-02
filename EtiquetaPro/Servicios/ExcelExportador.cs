@@ -108,17 +108,29 @@ namespace EtiquetaPro.Servicios
             {
                 var ws = pkg.Workbook.Worksheets.Add(hoja);
 
-                int fila = 1;
-                ws.Cells[fila, 1].Value = titulo;
-                ws.Cells[fila, 1].Style.Font.Bold = true;
-                ws.Cells[fila, 1].Style.Font.Size = 14;
-                fila++;
-                ws.Cells[fila, 1].Value = "Generado: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm");
-                fila += 2;
-
                 var columnas = new System.Collections.Generic.List<DataGridViewColumn>();
                 foreach (DataGridViewColumn c in grid.Columns)
                     if (c.Visible) columnas.Add(c);
+                int anchoTabla = Math.Max(columnas.Count, 1);
+
+                int fila = 1;
+                // Título y fecha: ocupan todo el ancho de la tabla (celdas combinadas)
+                ws.Cells[fila, 1].Value = titulo;
+                ws.Cells[fila, 1, fila, anchoTabla].Merge = true;
+                var rTitulo = ws.Cells[fila, 1, fila, anchoTabla];
+                rTitulo.Style.Font.Bold = true;
+                rTitulo.Style.Font.Size = 14;
+                rTitulo.Style.WrapText = false;
+                rTitulo.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                rTitulo.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                fila++;
+
+                ws.Cells[fila, 1].Value = "Generado: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+                ws.Cells[fila, 1, fila, anchoTabla].Merge = true;
+                var rFecha = ws.Cells[fila, 1, fila, anchoTabla];
+                rFecha.Style.WrapText = false;
+                rFecha.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                fila += 2;
 
                 int encabezado = fila;
                 for (int i = 0; i < columnas.Count; i++)
@@ -167,7 +179,8 @@ namespace EtiquetaPro.Servicios
                     ws.Cells[encabezado, 1, ultima, columnas.Count].AutoFilter = true;
                 }
 
-                ws.Cells[ws.Dimension.Address].AutoFitColumns(8, 50);
+                if (ultima >= encabezado)
+                    ws.Cells[encabezado, 1, ultima, anchoTabla].AutoFitColumns(8, 50);
                 for (int i = 1; i <= columnas.Count; i++)
                     ws.Column(i).Style.WrapText = true;
                 ws.View.FreezePanes(encabezado + 1, 1);

@@ -27,8 +27,6 @@
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
             this.lblInfo = new MetroFramework.Controls.MetroLabel();
             this.gridPendientes = new MetroFramework.Controls.MetroGrid();
-            this.btnCorregir = new MetroFramework.Controls.MetroButton();
-            this.btnActualizar = new MetroFramework.Controls.MetroButton();
             this.id_etiqueta = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.version_actual = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFolio = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -39,6 +37,8 @@
             this.colDetalle = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDevueltoPor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFecha = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnCorregir = new MetroFramework.Controls.MetroButton();
+            this.btnActualizar = new MetroFramework.Controls.MetroButton();
             ((System.ComponentModel.ISupportInitialize)(this.gridPendientes)).BeginInit();
             this.SuspendLayout();
             // 
@@ -122,27 +122,6 @@
             this.gridPendientes.Size = new System.Drawing.Size(960, 450);
             this.gridPendientes.TabIndex = 2;
             // 
-            // btnCorregir
-            // 
-            this.btnCorregir.FontSize = MetroFramework.MetroButtonSize.Medium;
-            this.btnCorregir.Location = new System.Drawing.Point(20, 595);
-            this.btnCorregir.Name = "btnCorregir";
-            this.btnCorregir.Size = new System.Drawing.Size(180, 40);
-            this.btnCorregir.TabIndex = 3;
-            this.btnCorregir.Text = "Corregir y Reimprimir";
-            this.btnCorregir.UseSelectable = true;
-            this.btnCorregir.Click += new System.EventHandler(this.btnCorregir_Click);
-            // 
-            // btnActualizar
-            // 
-            this.btnActualizar.Location = new System.Drawing.Point(210, 595);
-            this.btnActualizar.Name = "btnActualizar";
-            this.btnActualizar.Size = new System.Drawing.Size(120, 40);
-            this.btnActualizar.TabIndex = 4;
-            this.btnActualizar.Text = "Actualizar";
-            this.btnActualizar.UseSelectable = true;
-            this.btnActualizar.Click += new System.EventHandler(this.btnActualizar_Click);
-            // 
             // id_etiqueta
             // 
             this.id_etiqueta.DataPropertyName = "id_etiqueta";
@@ -215,6 +194,27 @@
             this.colFecha.Name = "colFecha";
             this.colFecha.ReadOnly = true;
             // 
+            // btnCorregir
+            // 
+            this.btnCorregir.FontSize = MetroFramework.MetroButtonSize.Medium;
+            this.btnCorregir.Location = new System.Drawing.Point(20, 595);
+            this.btnCorregir.Name = "btnCorregir";
+            this.btnCorregir.Size = new System.Drawing.Size(180, 40);
+            this.btnCorregir.TabIndex = 3;
+            this.btnCorregir.Text = "Corregir y Reimprimir";
+            this.btnCorregir.UseSelectable = true;
+            this.btnCorregir.Click += new System.EventHandler(this.btnCorregir_Click);
+            // 
+            // btnActualizar
+            // 
+            this.btnActualizar.Location = new System.Drawing.Point(210, 595);
+            this.btnActualizar.Name = "btnActualizar";
+            this.btnActualizar.Size = new System.Drawing.Size(120, 40);
+            this.btnActualizar.TabIndex = 4;
+            this.btnActualizar.Text = "Actualizar";
+            this.btnActualizar.UseSelectable = true;
+            this.btnActualizar.Click += new System.EventHandler(this.btnActualizar_Click);
+            // 
             // FormPanelSupervisor
             // 
             this.ClientSize = new System.Drawing.Size(1000, 650);
@@ -224,6 +224,7 @@
             this.Controls.Add(this.lblInfo);
             this.Controls.Add(this.lblTitulo);
             this.Name = "FormPanelSupervisor";
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro - Panel del Supervisor";
             this.Load += new System.EventHandler(this.FormPanelSupervisor_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridPendientes)).EndInit();

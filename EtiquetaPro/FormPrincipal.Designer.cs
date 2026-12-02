@@ -52,8 +52,8 @@
             // pnlMenu
             // 
             this.pnlMenu.BackColor = System.Drawing.Color.White;
-            this.pnlMenu.Controls.Add(this.btn_tratamiento);
             this.pnlMenu.Controls.Add(this.btn_MenuAdmin);
+            this.pnlMenu.Controls.Add(this.btn_tratamiento);
             this.pnlMenu.Controls.Add(this.btn_MenuReportes);
             this.pnlMenu.Controls.Add(this.btn_MenuEntregas);
             this.pnlMenu.Controls.Add(this.btn_MenuAlmacen);

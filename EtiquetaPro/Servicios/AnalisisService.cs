@@ -70,8 +70,7 @@ namespace EtiquetaPro.Servicios
         {
             var sql = new StringBuilder(@"
                 SELECT v.fecha_operativa, v.turno_nombre, v.op_codigo, v.lote_codigo,
-                       v.numero_cajon, v.humedad, v.cantidad_kg, v.calidad_grupo,
-                       v.estado_ciclo, v.folio
+                       v.numero_cajon, v.humedad, v.folio
                 FROM public.v_etiqueta_detalle AS v");
             var p = new List<NpgsqlParameter>();
             Filtros(sql, p, desde, hasta, idTurno, texto, false);
@@ -85,7 +84,6 @@ namespace EtiquetaPro.Servicios
             var sql = new StringBuilder(@"
                 SELECT v.fecha_operativa, v.turno_nombre, v.op_codigo,
                        COUNT(*) AS cajones,
-                       SUM(v.cantidad_kg) AS total_kg,
                        ROUND(AVG(v.humedad), 2) AS humedad_prom,
                        MIN(v.humedad) AS humedad_min,
                        MAX(v.humedad) AS humedad_max

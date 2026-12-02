@@ -241,6 +241,7 @@
             this.Controls.Add(this.lblContadores);
             this.Controls.Add(this.lblEncabezado);
             this.Name = "FormRevisionTurno";
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro - Revisión de turno";
             this.Load += new System.EventHandler(this.FormRevisionTurno_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridPendientes)).EndInit();

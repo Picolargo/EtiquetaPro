@@ -68,7 +68,6 @@ namespace EtiquetaPro.Formularios.Reportes
             gridResumen.Columns.Add(Col("turno_nombre", "Turno", 90));
             gridResumen.Columns.Add(Col("op_codigo", "OP", 110));
             gridResumen.Columns.Add(Col("cajones", "Cajones", 80));
-            gridResumen.Columns.Add(Col("total_kg", "Kg totales", 100, "N2"));
             gridResumen.Columns.Add(Col("humedad_prom", "Humedad prom.", 120, "N2"));
             gridResumen.Columns.Add(Col("humedad_min", "Humedad mín.", 120, "N2"));
             gridResumen.Columns.Add(Col("humedad_max", "Humedad máx.", 120, "N2"));
@@ -84,9 +83,6 @@ namespace EtiquetaPro.Formularios.Reportes
             gridDetalle.Columns.Add(Col("op_codigo", "OP", 110));
             gridDetalle.Columns.Add(Col("lote_codigo", "Lote", 110));
             gridDetalle.Columns.Add(Col("humedad", "Humedad", 90, "N2"));
-            gridDetalle.Columns.Add(Col("cantidad_kg", "Kg", 90, "N2"));
-            gridDetalle.Columns.Add(Col("calidad_grupo", "Calidad", 90));
-            gridDetalle.Columns.Add(Col("estado_ciclo", "Estado", 130));
             gridDetalle.Columns.Add(Col("folio", "Folio", 130));
             gridDetalle.ScrollBars = ScrollBars.Both;
         }

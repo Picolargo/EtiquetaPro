@@ -231,6 +231,7 @@
             this.MinimizeBox = false;
             this.Name = "FormCalidadDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             ((System.ComponentModel.ISupportInitialize)(this.numOrden)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.radColorBox1)).EndInit();
             this.ResumeLayout(false);

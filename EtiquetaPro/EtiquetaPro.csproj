@@ -331,11 +331,23 @@
     <EmbeddedResource Include="Formularios\Administracion\FormCalidadDialog.resx">
       <DependentUpon>FormCalidadDialog.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Administracion\FormClaveProductoDialog.resx">
+      <DependentUpon>FormClaveProductoDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Administracion\FormMotivoDialog.resx">
+      <DependentUpon>FormMotivoDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Almacen\FormDevolucionDialog.resx">
+      <DependentUpon>FormDevolucionDialog.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Almacen\FormHistorialEntregas.resx">
       <DependentUpon>FormHistorialEntregas.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Almacen\FormRevisionTurno.resx">
       <DependentUpon>FormRevisionTurno.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Almacen\FormTurnosAlmacen.resx">
+      <DependentUpon>FormTurnosAlmacen.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Captura\FormCaptura.resx">
       <DependentUpon>FormCaptura.cs</DependentUpon>
@@ -343,8 +355,14 @@
     <EmbeddedResource Include="Formularios\Consulta\FormConsultaEtiquetas.resx">
       <DependentUpon>FormConsultaEtiquetas.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Jornada\FormEditarHorario.resx">
+      <DependentUpon>FormEditarHorario.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Jornada\FormJornada.resx">
       <DependentUpon>FormJornada.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Prototipo\FormPrototipo.resx">
+      <DependentUpon>FormPrototipo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Reportes\FormReportes.resx">
       <DependentUpon>FormReportes.cs</DependentUpon>

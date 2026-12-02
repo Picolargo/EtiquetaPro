@@ -39,7 +39,7 @@
             this.lblTitulo.FontWeight = MetroFramework.MetroLabelWeight.Bold;
             this.lblTitulo.Location = new System.Drawing.Point(20, 60);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(220, 25);
+            this.lblTitulo.Size = new System.Drawing.Size(198, 25);
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Text = "Motivo de devolución";
             // 
@@ -48,7 +48,7 @@
             this.lblEtiqueta.AutoSize = true;
             this.lblEtiqueta.Location = new System.Drawing.Point(20, 100);
             this.lblEtiqueta.Name = "lblEtiqueta";
-            this.lblEtiqueta.Size = new System.Drawing.Size(180, 19);
+            this.lblEtiqueta.Size = new System.Drawing.Size(81, 19);
             this.lblEtiqueta.TabIndex = 1;
             this.lblEtiqueta.Text = "Etiqueta: ---";
             // 
@@ -57,7 +57,7 @@
             this.lblMotivo.AutoSize = true;
             this.lblMotivo.Location = new System.Drawing.Point(20, 140);
             this.lblMotivo.Name = "lblMotivo";
-            this.lblMotivo.Size = new System.Drawing.Size(140, 19);
+            this.lblMotivo.Size = new System.Drawing.Size(53, 19);
             this.lblMotivo.TabIndex = 2;
             this.lblMotivo.Text = "Motivo:";
             // 
@@ -77,7 +77,7 @@
             this.lblDetalle.AutoSize = true;
             this.lblDetalle.Location = new System.Drawing.Point(20, 210);
             this.lblDetalle.Name = "lblDetalle";
-            this.lblDetalle.Size = new System.Drawing.Size(90, 19);
+            this.lblDetalle.Size = new System.Drawing.Size(52, 19);
             this.lblDetalle.TabIndex = 4;
             this.lblDetalle.Text = "Detalle:";
             // 
@@ -87,20 +87,42 @@
             this.lblDetalleRequerido.ForeColor = System.Drawing.Color.Red;
             this.lblDetalleRequerido.Location = new System.Drawing.Point(110, 210);
             this.lblDetalleRequerido.Name = "lblDetalleRequerido";
-            this.lblDetalleRequerido.Size = new System.Drawing.Size(120, 19);
+            this.lblDetalleRequerido.Size = new System.Drawing.Size(75, 19);
             this.lblDetalleRequerido.TabIndex = 5;
             this.lblDetalleRequerido.Text = "(requerido)";
             this.lblDetalleRequerido.Visible = false;
             // 
             // txtDetalle
             // 
+            // 
+            // 
+            // 
+            this.txtDetalle.CustomButton.Image = null;
+            this.txtDetalle.CustomButton.Location = new System.Drawing.Point(342, 2);
+            this.txtDetalle.CustomButton.Name = "";
+            this.txtDetalle.CustomButton.Size = new System.Drawing.Size(95, 95);
+            this.txtDetalle.CustomButton.Style = MetroFramework.MetroColorStyle.Blue;
+            this.txtDetalle.CustomButton.TabIndex = 1;
+            this.txtDetalle.CustomButton.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.txtDetalle.CustomButton.UseSelectable = true;
+            this.txtDetalle.CustomButton.Visible = false;
             this.txtDetalle.Enabled = false;
+            this.txtDetalle.Lines = new string[0];
             this.txtDetalle.Location = new System.Drawing.Point(20, 235);
+            this.txtDetalle.MaxLength = 32767;
             this.txtDetalle.Multiline = true;
             this.txtDetalle.Name = "txtDetalle";
+            this.txtDetalle.PasswordChar = '\0';
             this.txtDetalle.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtDetalle.SelectedText = "";
+            this.txtDetalle.SelectionLength = 0;
+            this.txtDetalle.SelectionStart = 0;
+            this.txtDetalle.ShortcutsEnabled = true;
             this.txtDetalle.Size = new System.Drawing.Size(440, 100);
             this.txtDetalle.TabIndex = 6;
+            this.txtDetalle.UseSelectable = true;
+            this.txtDetalle.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
+            this.txtDetalle.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             // 
             // btnAceptar
             // 
@@ -137,10 +159,12 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormDevolucionDialog";
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "Devolución";
             this.Load += new System.EventHandler(this.FormDevolucionDialog_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
     }
 }

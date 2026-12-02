@@ -30,7 +30,6 @@
             this.chkActivo = new MetroFramework.Controls.MetroCheckBox();
             this.btnGuardar = new MetroFramework.Controls.MetroButton();
             this.btnCancelar = new MetroFramework.Controls.MetroButton();
-
             this.SuspendLayout();
             // 
             // lblCodigo
@@ -38,39 +37,85 @@
             this.lblCodigo.AutoSize = true;
             this.lblCodigo.Location = new System.Drawing.Point(20, 60);
             this.lblCodigo.Name = "lblCodigo";
-            this.lblCodigo.Size = new System.Drawing.Size(50, 19);
+            this.lblCodigo.Size = new System.Drawing.Size(56, 19);
             this.lblCodigo.TabIndex = 0;
             this.lblCodigo.Text = "Código:";
             // 
             // txtCodigo
             // 
+            // 
+            // 
+            // 
+            this.txtCodigo.CustomButton.Image = null;
+            this.txtCodigo.CustomButton.Location = new System.Drawing.Point(228, 1);
+            this.txtCodigo.CustomButton.Name = "";
+            this.txtCodigo.CustomButton.Size = new System.Drawing.Size(21, 21);
+            this.txtCodigo.CustomButton.Style = MetroFramework.MetroColorStyle.Blue;
+            this.txtCodigo.CustomButton.TabIndex = 1;
+            this.txtCodigo.CustomButton.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.txtCodigo.CustomButton.UseSelectable = true;
+            this.txtCodigo.CustomButton.Visible = false;
+            this.txtCodigo.Lines = new string[0];
             this.txtCodigo.Location = new System.Drawing.Point(100, 60);
+            this.txtCodigo.MaxLength = 32767;
             this.txtCodigo.Name = "txtCodigo";
+            this.txtCodigo.PasswordChar = '\0';
+            this.txtCodigo.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.txtCodigo.SelectedText = "";
+            this.txtCodigo.SelectionLength = 0;
+            this.txtCodigo.SelectionStart = 0;
+            this.txtCodigo.ShortcutsEnabled = true;
             this.txtCodigo.Size = new System.Drawing.Size(250, 23);
             this.txtCodigo.TabIndex = 1;
+            this.txtCodigo.UseSelectable = true;
+            this.txtCodigo.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
+            this.txtCodigo.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             // 
             // lblNombre
             // 
             this.lblNombre.AutoSize = true;
             this.lblNombre.Location = new System.Drawing.Point(20, 100);
             this.lblNombre.Name = "lblNombre";
-            this.lblNombre.Size = new System.Drawing.Size(60, 19);
+            this.lblNombre.Size = new System.Drawing.Size(62, 19);
             this.lblNombre.TabIndex = 2;
             this.lblNombre.Text = "Nombre:";
             // 
             // txtNombre
             // 
+            // 
+            // 
+            // 
+            this.txtNombre.CustomButton.Image = null;
+            this.txtNombre.CustomButton.Location = new System.Drawing.Point(228, 1);
+            this.txtNombre.CustomButton.Name = "";
+            this.txtNombre.CustomButton.Size = new System.Drawing.Size(21, 21);
+            this.txtNombre.CustomButton.Style = MetroFramework.MetroColorStyle.Blue;
+            this.txtNombre.CustomButton.TabIndex = 1;
+            this.txtNombre.CustomButton.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.txtNombre.CustomButton.UseSelectable = true;
+            this.txtNombre.CustomButton.Visible = false;
+            this.txtNombre.Lines = new string[0];
             this.txtNombre.Location = new System.Drawing.Point(100, 100);
+            this.txtNombre.MaxLength = 32767;
             this.txtNombre.Name = "txtNombre";
+            this.txtNombre.PasswordChar = '\0';
+            this.txtNombre.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.txtNombre.SelectedText = "";
+            this.txtNombre.SelectionLength = 0;
+            this.txtNombre.SelectionStart = 0;
+            this.txtNombre.ShortcutsEnabled = true;
             this.txtNombre.Size = new System.Drawing.Size(250, 23);
             this.txtNombre.TabIndex = 3;
+            this.txtNombre.UseSelectable = true;
+            this.txtNombre.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
+            this.txtNombre.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             // 
             // chkRequiereDetalle
             // 
             this.chkRequiereDetalle.AutoSize = true;
             this.chkRequiereDetalle.Location = new System.Drawing.Point(100, 140);
             this.chkRequiereDetalle.Name = "chkRequiereDetalle";
-            this.chkRequiereDetalle.Size = new System.Drawing.Size(115, 15);
+            this.chkRequiereDetalle.Size = new System.Drawing.Size(108, 15);
             this.chkRequiereDetalle.TabIndex = 4;
             this.chkRequiereDetalle.Text = "Requiere Detalle";
             this.chkRequiereDetalle.UseSelectable = true;
@@ -80,7 +125,7 @@
             this.chkEsDefault.AutoSize = true;
             this.chkEsDefault.Location = new System.Drawing.Point(100, 170);
             this.chkEsDefault.Name = "chkEsDefault";
-            this.chkEsDefault.Size = new System.Drawing.Size(150, 15);
+            this.chkEsDefault.Size = new System.Drawing.Size(140, 15);
             this.chkEsDefault.TabIndex = 5;
             this.chkEsDefault.Text = "Es Motivo por Defecto";
             this.chkEsDefault.UseSelectable = true;
@@ -92,7 +137,7 @@
             this.chkActivo.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkActivo.Location = new System.Drawing.Point(100, 200);
             this.chkActivo.Name = "chkActivo";
-            this.chkActivo.Size = new System.Drawing.Size(60, 15);
+            this.chkActivo.Size = new System.Drawing.Size(57, 15);
             this.chkActivo.TabIndex = 6;
             this.chkActivo.Text = "Activo";
             this.chkActivo.UseSelectable = true;
@@ -133,8 +178,10 @@
             this.MinimizeBox = false;
             this.Name = "FormMotivoDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
     }
 }
