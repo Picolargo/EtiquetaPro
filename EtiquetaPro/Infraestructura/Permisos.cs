@@ -31,6 +31,7 @@ namespace EtiquetaPro.Infraestructura
         public const string TRATAMIENTO_GESTIONAR = "TRATAMIENTO_GESTIONAR";
         public const string REPORTE_SEGUIMIENTO_TRATAMIENTO = "REPORTE_SEGUIMIENTO_TRATAMIENTO";
         public const string REPORTE_HUMEDAD = "REPORTE_HUMEDAD";
+        public const string USUARIOS_GESTIONAR = "USUARIOS_GESTIONAR";
     }
 
     /// <summary>
@@ -118,7 +119,8 @@ namespace EtiquetaPro.Infraestructura
                 PermisoCodigos.CATALOGO_ADMIN,
                     //calidad
                 PermisoCodigos.TRATAMIENTO_GESTIONAR,
-                PermisoCodigos.REPORTE_HUMEDAD
+                PermisoCodigos.REPORTE_HUMEDAD,
+                PermisoCodigos.USUARIOS_GESTIONAR
             }
             };
 

@@ -1,0 +1,206 @@
+﻿namespace EtiquetaPro.Formularios.Administracion
+{
+    partial class FormUsuarioDialog
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            this.lblUsuario = new MetroFramework.Controls.MetroLabel();
+            this.txtUsuario = new MetroFramework.Controls.MetroTextBox();
+            this.lblNoEmpleado = new MetroFramework.Controls.MetroLabel();
+            this.txtNoEmpleado = new MetroFramework.Controls.MetroTextBox();
+            this.lblNivel = new MetroFramework.Controls.MetroLabel();
+            this.cmbNivel = new MetroFramework.Controls.MetroComboBox();
+            this.lblPassword = new MetroFramework.Controls.MetroLabel();
+            this.txtPassword = new MetroFramework.Controls.MetroTextBox();
+            this.chkMostrar = new MetroFramework.Controls.MetroCheckBox();
+            this.chkActivo = new MetroFramework.Controls.MetroCheckBox();
+            this.lblAyuda = new MetroFramework.Controls.MetroLabel();
+            this.btnGuardar = new MetroFramework.Controls.MetroButton();
+            this.btnCancelar = new MetroFramework.Controls.MetroButton();
+            this.SuspendLayout();
+            // 
+            // lblUsuario
+            // 
+            this.lblUsuario.AutoSize = true;
+            this.lblUsuario.Location = new System.Drawing.Point(25, 75);
+            this.lblUsuario.Name = "lblUsuario";
+            this.lblUsuario.Size = new System.Drawing.Size(52, 19);
+            this.lblUsuario.TabIndex = 8;
+            this.lblUsuario.Text = "Usuario";
+            // 
+            // txtUsuario
+            // 
+            this.txtUsuario.Location = new System.Drawing.Point(25, 98);
+            this.txtUsuario.MaxLength = 50;
+            this.txtUsuario.Name = "txtUsuario";
+            this.txtUsuario.Size = new System.Drawing.Size(410, 28);
+            this.txtUsuario.TabIndex = 0;
+            this.txtUsuario.UseSelectable = true;
+            // 
+            // lblNoEmpleado
+            // 
+            this.lblNoEmpleado.AutoSize = true;
+            this.lblNoEmpleado.Location = new System.Drawing.Point(25, 135);
+            this.lblNoEmpleado.Name = "lblNoEmpleado";
+            this.lblNoEmpleado.Size = new System.Drawing.Size(103, 19);
+            this.lblNoEmpleado.TabIndex = 9;
+            this.lblNoEmpleado.Text = "No. de empleado";
+            // 
+            // txtNoEmpleado
+            // 
+            this.txtNoEmpleado.Location = new System.Drawing.Point(25, 158);
+            this.txtNoEmpleado.MaxLength = 30;
+            this.txtNoEmpleado.Name = "txtNoEmpleado";
+            this.txtNoEmpleado.Size = new System.Drawing.Size(410, 28);
+            this.txtNoEmpleado.TabIndex = 1;
+            this.txtNoEmpleado.UseSelectable = true;
+            // 
+            // lblNivel
+            // 
+            this.lblNivel.AutoSize = true;
+            this.lblNivel.Location = new System.Drawing.Point(25, 195);
+            this.lblNivel.Name = "lblNivel";
+            this.lblNivel.Size = new System.Drawing.Size(38, 19);
+            this.lblNivel.TabIndex = 10;
+            this.lblNivel.Text = "Nivel";
+            // 
+            // cmbNivel
+            // 
+            this.cmbNivel.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbNivel.FormattingEnabled = true;
+            this.cmbNivel.ItemHeight = 23;
+            this.cmbNivel.Location = new System.Drawing.Point(25, 218);
+            this.cmbNivel.Name = "cmbNivel";
+            this.cmbNivel.Size = new System.Drawing.Size(410, 29);
+            this.cmbNivel.TabIndex = 2;
+            this.cmbNivel.UseSelectable = true;
+            // 
+            // lblPassword
+            // 
+            this.lblPassword.AutoSize = true;
+            this.lblPassword.Location = new System.Drawing.Point(25, 258);
+            this.lblPassword.Name = "lblPassword";
+            this.lblPassword.Size = new System.Drawing.Size(71, 19);
+            this.lblPassword.TabIndex = 11;
+            this.lblPassword.Text = "Contraseña";
+            // 
+            // txtPassword
+            // 
+            this.txtPassword.Location = new System.Drawing.Point(25, 281);
+            this.txtPassword.MaxLength = 100;
+            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.PasswordChar = '*';
+            this.txtPassword.Size = new System.Drawing.Size(410, 28);
+            this.txtPassword.TabIndex = 3;
+            this.txtPassword.UseSelectable = true;
+            // 
+            // chkMostrar
+            // 
+            this.chkMostrar.AutoSize = true;
+            this.chkMostrar.Location = new System.Drawing.Point(25, 320);
+            this.chkMostrar.Name = "chkMostrar";
+            this.chkMostrar.Size = new System.Drawing.Size(134, 15);
+            this.chkMostrar.TabIndex = 4;
+            this.chkMostrar.Text = "Mostrar contraseña";
+            this.chkMostrar.UseSelectable = true;
+            this.chkMostrar.CheckedChanged += new System.EventHandler(this.chkMostrar_CheckedChanged);
+            // 
+            // chkActivo
+            // 
+            this.chkActivo.AutoSize = true;
+            this.chkActivo.Location = new System.Drawing.Point(25, 350);
+            this.chkActivo.Name = "chkActivo";
+            this.chkActivo.Size = new System.Drawing.Size(56, 15);
+            this.chkActivo.TabIndex = 5;
+            this.chkActivo.Text = "Activo";
+            this.chkActivo.UseSelectable = true;
+            // 
+            // lblAyuda
+            // 
+            this.lblAyuda.FontSize = MetroFramework.MetroLabelSize.Small;
+            this.lblAyuda.Location = new System.Drawing.Point(25, 378);
+            this.lblAyuda.Name = "lblAyuda";
+            this.lblAyuda.Size = new System.Drawing.Size(410, 40);
+            this.lblAyuda.TabIndex = 12;
+            // 
+            // btnGuardar
+            // 
+            this.btnGuardar.Location = new System.Drawing.Point(215, 425);
+            this.btnGuardar.Name = "btnGuardar";
+            this.btnGuardar.Size = new System.Drawing.Size(105, 30);
+            this.btnGuardar.TabIndex = 6;
+            this.btnGuardar.Text = "Guardar";
+            this.btnGuardar.UseSelectable = true;
+            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
+            // 
+            // btnCancelar
+            // 
+            this.btnCancelar.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancelar.Location = new System.Drawing.Point(330, 425);
+            this.btnCancelar.Name = "btnCancelar";
+            this.btnCancelar.Size = new System.Drawing.Size(105, 30);
+            this.btnCancelar.TabIndex = 7;
+            this.btnCancelar.Text = "Cancelar";
+            this.btnCancelar.UseSelectable = true;
+            // 
+            // FormUsuarioDialog
+            // 
+            this.AcceptButton = this.btnGuardar;
+            this.CancelButton = this.btnCancelar;
+            this.ClientSize = new System.Drawing.Size(460, 475);
+            this.Controls.Add(this.lblUsuario);
+            this.Controls.Add(this.txtUsuario);
+            this.Controls.Add(this.lblNoEmpleado);
+            this.Controls.Add(this.txtNoEmpleado);
+            this.Controls.Add(this.lblNivel);
+            this.Controls.Add(this.cmbNivel);
+            this.Controls.Add(this.lblPassword);
+            this.Controls.Add(this.txtPassword);
+            this.Controls.Add(this.chkMostrar);
+            this.Controls.Add(this.chkActivo);
+            this.Controls.Add(this.lblAyuda);
+            this.Controls.Add(this.btnGuardar);
+            this.Controls.Add(this.btnCancelar);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "FormUsuarioDialog";
+            this.Resizable = false;
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Style = MetroFramework.MetroColorStyle.Orange;
+            this.Text = "Usuario";
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private MetroFramework.Controls.MetroLabel lblUsuario;
+        private MetroFramework.Controls.MetroTextBox txtUsuario;
+        private MetroFramework.Controls.MetroLabel lblNoEmpleado;
+        private MetroFramework.Controls.MetroTextBox txtNoEmpleado;
+        private MetroFramework.Controls.MetroLabel lblNivel;
+        private MetroFramework.Controls.MetroComboBox cmbNivel;
+        private MetroFramework.Controls.MetroLabel lblPassword;
+        private MetroFramework.Controls.MetroTextBox txtPassword;
+        private MetroFramework.Controls.MetroCheckBox chkMostrar;
+        private MetroFramework.Controls.MetroCheckBox chkActivo;
+        private MetroFramework.Controls.MetroLabel lblAyuda;
+        private MetroFramework.Controls.MetroButton btnGuardar;
+        private MetroFramework.Controls.MetroButton btnCancelar;
+    }
+}

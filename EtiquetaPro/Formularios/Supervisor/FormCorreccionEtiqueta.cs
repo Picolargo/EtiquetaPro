@@ -36,47 +36,47 @@ namespace EtiquetaPro.Formularios.Supervisor
             _dbReporteo = new DatabaseHelper(ConnectionProvider.CadenaReporteo());
         }
         private bool ValidarLoteAntesDeGuardar()
-{
-    try
-    {
-        string loteNormalizado;
-        string mensaje;
-
-        if (!ValidadorLote.Validar(
-            txtLote.Text,
-            out loteNormalizado,
-            out mensaje))
         {
-            MessageBox.Show(
-                this,
-                mensaje,
-                "Lote incorrecto",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning);
+            try
+            {
+                string loteNormalizado;
+                string mensaje;
 
-            txtLote.Focus();
-            txtLote.SelectAll();
-            return false;
+                if (!ValidadorLote.Validar(
+                    txtLote.Text,
+                    out loteNormalizado,
+                    out mensaje))
+                {
+                    MessageBox.Show(
+                        this,
+                        mensaje,
+                        "Lote incorrecto",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    txtLote.Focus();
+                    txtLote.SelectAll();
+                    return false;
+                }
+
+                txtLote.Text = loteNormalizado;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "No se pudo consultar el catálogo de claves de producto.\n" +
+                    "No se guardó la etiqueta. Verifica la conexión y que " +
+                    "el catálogo exista en EtiquetaPro.\n\n" +
+                    "Detalle: " + ex.Message,
+                    "Validación de lote",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return false;
+            }
         }
-
-        txtLote.Text = loteNormalizado;
-        return true;
-    }
-    catch (Exception ex)
-    {
-        MessageBox.Show(
-            this,
-            "No se pudo consultar el catálogo de claves de producto.\n" +
-            "No se guardó la etiqueta. Verifica la conexión y que " +
-            "el catálogo exista en EtiquetaPro.\n\n" +
-            "Detalle: " + ex.Message,
-            "Validación de lote",
-            MessageBoxButtons.OK,
-            MessageBoxIcon.Error);
-
-        return false;
-    }
-}
 
         private void FormCorreccionEtiqueta_Load(object sender, EventArgs e)
         {
@@ -97,7 +97,7 @@ namespace EtiquetaPro.Formularios.Supervisor
 
                 // 2. Cargar Usuarios desde Reporteo (Filtrados por Nivel)
                 string qUsuarios = "SELECT \"ID_User\", \"Usuario\", \"Nivel\" FROM public.\"Usuarios\" WHERE \"Activo\" = true ORDER BY \"Usuario\"";
-                var dtUsuarios = _dbReporteo.ExecuteSelectQuery(qUsuarios);
+                var dtUsuarios = new DatabaseHelper(ConnectionProvider.CadenaEmpleados()).ExecuteSelectQuery(qUsuarios);
 
                 DataView dvJefes = new DataView(dtUsuarios);
                 dvJefes.RowFilter = "Nivel = 'Jefe de Turno'";

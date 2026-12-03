@@ -1,20 +1,27 @@
 ﻿using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 using MetroFramework.Forms;
 using Npgsql;
 using EtiquetaPro.Infraestructura;
+using EtiquetaPro.Servicios;
 
 namespace EtiquetaPro.Formularios.Administracion
 {
     public partial class FormAdministracion : MetroForm
     {
         private DatabaseHelper _db;
+        private UsuarioService _usuarios;
+
+        private const string MensajeAdminProtegido =
+            "Usuario administrador protegido: solo se puede cambiar su contraseña.";
 
         public FormAdministracion()
         {
             InitializeComponent();
             _db = new DatabaseHelper();
+            _usuarios = new UsuarioService();
 
             grid_claves_desh.MultiSelect = false;
             grid_claves_desh.ReadOnly = true;
@@ -33,9 +40,16 @@ namespace EtiquetaPro.Formularios.Administracion
                 return;
             }
 
+            // La pestaña de usuarios solo existe para quien tiene permiso
+            bool puedeUsuarios = TieneAccesoUsuarios();
+            if (!puedeUsuarios)
+                tabControl.TabPages.Remove(Tabusuarios);
+
             CargarCalidades();
             CargarMotivos();
             CargarClavesProducto();
+            if (puedeUsuarios)
+                CargarUsuarios();
         }
         // ==========================================
         // PESTAÑA: CLAVES DE PRODUCTO
@@ -76,19 +90,6 @@ namespace EtiquetaPro.Formularios.Administracion
             }
         }
 
-        private void btn_agregar_clave_Click(object sender, EventArgs e)
-        {
-            if (!Permisos.TienePermiso(
-                Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
-                return;
-
-            using (var formulario = new FormClaveProductoDialog())
-            {
-                if (formulario.ShowDialog(this) == DialogResult.OK)
-                    CargarClavesProducto();
-            }
-        }
-
         private void grid_claves_desh_CellDoubleClick(
             object sender,
             DataGridViewCellEventArgs e)
@@ -117,10 +118,355 @@ namespace EtiquetaPro.Formularios.Administracion
             }
         }
 
-        private void btn_delete_clave_Click(object sender, EventArgs e)
+        // ==========================================
+        // PESTAÑA: CALIDADES
+        // ==========================================
+        private void CargarCalidades()
+        {
+            try
+            {
+                string query = "SELECT id_calidad, codigo, nombre, grupo, color_hex, orden, activo FROM public.calidad_estatus ORDER BY orden";
+                var dt = _db.ExecuteSelectQuery(query);
+                gridCalidades.DataSource = dt;
+                if (gridCalidades.Columns.Contains("id_calidad")) gridCalidades.Columns["id_calidad"].Visible = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar calidades: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void gridCalidades_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                var row = gridCalidades.Rows[e.RowIndex];
+                int id = Convert.ToInt32(row.Cells["id_calidad"].Value);
+                string codigo = row.Cells["codigo"].Value.ToString();
+                string nombre = row.Cells["nombre"].Value.ToString();
+                string grupo = row.Cells["grupo"].Value.ToString();
+                string color = row.Cells["color_hex"].Value.ToString();
+                short orden = Convert.ToInt16(row.Cells["orden"].Value);
+                bool activo = Convert.ToBoolean(row.Cells["activo"].Value);
+
+                using (var frm = new FormCalidadDialog(id, codigo, nombre, grupo, color, orden, activo))
+                {
+                    if (frm.ShowDialog(this) == DialogResult.OK)
+                        CargarCalidades();
+                }
+            }
+        }
+
+        // ==========================================
+        // PESTAÑA: MOTIVOS
+        // ==========================================
+        private void CargarMotivos()
+        {
+            try
+            {
+                string qDev = "SELECT id_motivo, codigo, nombre, requiere_detalle, activo FROM public.motivo_devolucion ORDER BY orden";
+                gridMotivosDevolucion.DataSource = _db.ExecuteSelectQuery(qDev);
+                if (gridMotivosDevolucion.Columns.Contains("id_motivo")) gridMotivosDevolucion.Columns["id_motivo"].Visible = false;
+
+                string qReimp = "SELECT id_motivo, codigo, nombre, requiere_detalle, es_default, activo FROM public.motivo_reimpresion ORDER BY orden";
+                gridMotivosReimpresion.DataSource = _db.ExecuteSelectQuery(qReimp);
+                if (gridMotivosReimpresion.Columns.Contains("id_motivo")) gridMotivosReimpresion.Columns["id_motivo"].Visible = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar motivos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        // ==========================================
+        // PESTAÑA: MOTIVOS (Eventos)
+        // ==========================================
+
+        private void gridMotivosDevolucion_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                var row = gridMotivosDevolucion.Rows[e.RowIndex];
+                int id = Convert.ToInt32(row.Cells["id_motivo"].Value);
+                string codigo = row.Cells["codigo"].Value.ToString();
+                string nombre = row.Cells["nombre"].Value.ToString();
+                bool reqDetalle = Convert.ToBoolean(row.Cells["requiere_detalle"].Value);
+                bool activo = Convert.ToBoolean(row.Cells["activo"].Value);
+
+                using (var frm = new FormMotivoDialog(false, id, codigo, nombre, reqDetalle, activo))
+                {
+                    if (frm.ShowDialog(this) == DialogResult.OK)
+                        CargarMotivos();
+                }
+            }
+        }
+
+        private void gridMotivosReimpresion_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                var row = gridMotivosReimpresion.Rows[e.RowIndex];
+                int id = Convert.ToInt32(row.Cells["id_motivo"].Value);
+                string codigo = row.Cells["codigo"].Value.ToString();
+                string nombre = row.Cells["nombre"].Value.ToString();
+                bool reqDetalle = Convert.ToBoolean(row.Cells["requiere_detalle"].Value);
+                bool activo = Convert.ToBoolean(row.Cells["activo"].Value);
+                bool esDefault = Convert.ToBoolean(row.Cells["es_default"].Value);
+
+                using (var frm = new FormMotivoDialog(true, id, codigo, nombre, reqDetalle, activo, esDefault))
+                {
+                    if (frm.ShowDialog(this) == DialogResult.OK)
+                        CargarMotivos();
+                }
+            }
+        }
+
+        // ==========================================
+        // PESTAÑA: USUARIOS (CRUD sobre Empleados."Usuarios")
+        // ==========================================
+        private bool TieneAccesoUsuarios()
+        {
+            return Permisos.TienePermiso(Sesion.Actual, PermisoCodigos.USUARIOS_GESTIONAR);
+        }
+
+        private bool FilaUsuario(out int id, out string usuario, out string noEmp, out string nivel, out bool activo)
+        {
+            id = 0; usuario = noEmp = nivel = string.Empty; activo = true;
+            if (gridUsuarios.CurrentRow == null || !gridUsuarios.Columns.Contains("ID_User")) return false;
+
+            DataGridViewRow r = gridUsuarios.CurrentRow;
+            if (r.Cells["ID_User"].Value == null || r.Cells["ID_User"].Value == DBNull.Value) return false;
+
+            id = Convert.ToInt32(r.Cells["ID_User"].Value);
+            usuario = Convert.ToString(r.Cells["Usuario"].Value);
+            noEmp = Convert.ToString(r.Cells["No_Empleado"].Value);
+            nivel = Convert.ToString(r.Cells["Nivel"].Value);
+            activo = r.Cells["Activo"].Value != null && r.Cells["Activo"].Value != DBNull.Value
+                && Convert.ToBoolean(r.Cells["Activo"].Value);
+            return true;
+        }
+
+        private void ActualizarBotonesUsuarios()
+        {
+            int id; string u, n, nv; bool a;
+            bool hay = FilaUsuario(out id, out u, out n, out nv, out a);
+            bool protegido = hay && UsuarioService.EsAdminProtegido(id, u);
+
+            btn_EditarUsuario.Enabled = hay;
+            btn_PasswordUsuario.Enabled = hay;
+            btn_EliminarUsuario.Enabled = hay && !protegido;
+            btn_ActivarUsuario.Enabled = hay && !(protegido && a);
+            btn_ActivarUsuario.Text = (hay && !a) ? "Activar" : "Desactivar";
+        }
+
+        private void CargarUsuarios()
+        {
+            try
+            {
+                int? idSel = null;
+                int id; string u, n, nv; bool a;
+                if (FilaUsuario(out id, out u, out n, out nv, out a)) idSel = id;
+
+                gridUsuarios.DataSource = _usuarios.Listar(txtBuscarUsuario.Text, chkSoloActivos.Checked);
+
+                gridUsuarios.Columns["ID_User"].HeaderText = "ID";
+                gridUsuarios.Columns["ID_User"].Width = 60;
+                gridUsuarios.Columns["Usuario"].HeaderText = "Usuario";
+                gridUsuarios.Columns["Usuario"].Width = 200;
+                gridUsuarios.Columns["No_Empleado"].HeaderText = "No. empleado";
+                gridUsuarios.Columns["No_Empleado"].Width = 140;
+                gridUsuarios.Columns["Nivel"].HeaderText = "Nivel";
+                gridUsuarios.Columns["Nivel"].Width = 180;
+                gridUsuarios.Columns["Activo"].HeaderText = "Activo";
+                gridUsuarios.Columns["Activo"].Width = 80;
+
+                if (idSel.HasValue)
+                {
+                    foreach (DataGridViewRow row in gridUsuarios.Rows)
+                    {
+                        if (Convert.ToInt32(row.Cells["ID_User"].Value) == idSel.Value)
+                        {
+                            row.Selected = true;
+                            gridUsuarios.CurrentCell = row.Cells["Usuario"];
+                            break;
+                        }
+                    }
+                }
+                ActualizarBotonesUsuarios();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Error al cargar los usuarios:\n\n" + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void AvisarSincronizacion()
+        {
+            if (string.IsNullOrEmpty(_usuarios.AdvertenciaSync)) return;
+            MessageBox.Show(this,
+                "El cambio se guardó, pero no se pudo actualizar la copia del usuario en la base de etiquetas:\n\n"
+                + _usuarios.AdvertenciaSync + "\n\nSe corregirá solo la próxima vez que ese usuario inicie sesión.",
+                "Advertencia de sincronización", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void gridUsuarios_SelectionChanged(object sender, EventArgs e)
+        {
+            ActualizarBotonesUsuarios();
+        }
+
+        private void chkSoloActivos_CheckedChanged(object sender, EventArgs e)
+        {
+            CargarUsuarios();
+        }
+        private void gridUsuarios_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0) EditarUsuarioSeleccionado();
+        }
+
+        private void EditarUsuarioSeleccionado()
+        {
+            if (!TieneAccesoUsuarios()) return;
+
+            int id; string usuario, noEmp, nivel; bool activo;
+            if (!FilaUsuario(out id, out usuario, out noEmp, out nivel, out activo)) return;
+
+            bool protegido = UsuarioService.EsAdminProtegido(id, usuario);
+            ModoUsuarioDialog modo = protegido ? ModoUsuarioDialog.SoloPassword : ModoUsuarioDialog.Editar;
+
+            using (var dlg = new FormUsuarioDialog(modo, _usuarios.ObtenerNiveles(), usuario, noEmp, nivel, activo,
+                protegido ? MensajeAdminProtegido : null))
+            {
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+
+                try
+                {
+                    if (!protegido)
+                    {
+                        if (_usuarios.Duplicado(dlg.Usuario, dlg.NoEmpleado, id))
+                        {
+                            MessageBox.Show(this, "Ya existe otro usuario con ese nombre o número de empleado.",
+                                "Duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+                        if (id == Sesion.Actual.IdUsuario && !dlg.Activo)
+                        {
+                            MessageBox.Show(this, "No puedes desactivar tu propio usuario.",
+                                "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+                    }
+
+                    _usuarios.Actualizar(id, dlg.Usuario, dlg.NoEmpleado, dlg.Nivel, dlg.Activo, dlg.Password);
+                    AvisarSincronizacion();
+                    CargarUsuarios();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, "No se pudo guardar el usuario:\n\n" + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void gridUsuarios_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || !gridUsuarios.Columns.Contains("Activo")) return;
+            object v = gridUsuarios.Rows[e.RowIndex].Cells["Activo"].Value;
+            if (v != null && v != DBNull.Value && !Convert.ToBoolean(v))
+                e.CellStyle.ForeColor = Color.Gray;
+        }
+        private System.Windows.Forms.Timer _timerBuscarUsuario;
+        private void txtBuscarUsuario_TextChanged(object sender, EventArgs e)
+        {
+            // Espera 300 ms después de la última tecla antes de consultar.
+            // Si el texto queda vacío, CargarUsuarios() trae todos (limpia el filtro).
+            if (_timerBuscarUsuario == null)
+            {
+                _timerBuscarUsuario = new System.Windows.Forms.Timer();
+                _timerBuscarUsuario.Interval = 300;
+                _timerBuscarUsuario.Tick += delegate
+                {
+                    _timerBuscarUsuario.Stop();
+                    if (!IsDisposed) CargarUsuarios();
+                };
+            }
+
+            _timerBuscarUsuario.Stop();
+            _timerBuscarUsuario.Start();
+        }
+
+        private void btn_AddCalidad_Click(object sender, EventArgs e)
+        {
+            using (var frm = new FormCalidadDialog())
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                    CargarCalidades();
+            }
+        }
+
+        private void btn_ToggleCalidad_Click(object sender, EventArgs e)
+        {
+            if (gridCalidades.CurrentRow == null) return;
+
+            int idCalidad = Convert.ToInt32(gridCalidades.CurrentRow.Cells["id_calidad"].Value);
+            bool activoActual = Convert.ToBoolean(gridCalidades.CurrentRow.Cells["activo"].Value);
+            string accion = activoActual ? "desactivar" : "activar";
+
+            if (MessageBox.Show($"¿Estás seguro de {accion} esta calidad?", "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                try
+                {
+                    string query = "UPDATE public.calidad_estatus SET activo = @activo WHERE id_calidad = @id";
+                    var p = new NpgsqlParameter[]
+                    {
+                        new NpgsqlParameter("@activo", !activoActual),
+                        new NpgsqlParameter("@id", idCalidad)
+                    };
+                    _db.ExecuteNonQuery(query, p);
+                    CargarCalidades();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al actualizar: " + ex.Message);
+                }
+            }
+        }
+
+        private void btn_AddDevolucion_Click(object sender, EventArgs e)
+        {
+            using (var frm = new FormMotivoDialog(false)) // false = Devolución
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                    CargarMotivos();
+            }
+        }
+
+        private void btn_AddReimpresion_Click(object sender, EventArgs e)
+        {
+            using (var frm = new FormMotivoDialog(true)) // true = Reimpresión
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                    CargarMotivos();
+            }
+        }
+
+        private void btnagregar_clave_Click(object sender, EventArgs e)
         {
             if (!Permisos.TienePermiso(
                 Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
+
+            using (var formulario = new FormClaveProductoDialog())
+            {
+                if (formulario.ShowDialog(this) == DialogResult.OK)
+                    CargarClavesProducto();
+            }
+        }
+
+        private void btndelete_clave_Click(object sender, EventArgs e)
+        {
+            if (!Permisos.TienePermiso(
+               Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
                 return;
 
             if (grid_claves_desh.SelectedRows.Count == 0)
@@ -204,160 +550,146 @@ namespace EtiquetaPro.Formularios.Administracion
             }
         }
 
-        // ==========================================
-        // PESTAÑA: CALIDADES
-        // ==========================================
-        private void CargarCalidades()
+        private void btn_NuevoUsuario_Click(object sender, EventArgs e)
         {
-            try
-            {
-                string query = "SELECT id_calidad, codigo, nombre, grupo, color_hex, orden, activo FROM public.calidad_estatus ORDER BY orden";
-                var dt = _db.ExecuteSelectQuery(query);
-                gridCalidades.DataSource = dt;
-                if (gridCalidades.Columns.Contains("id_calidad")) gridCalidades.Columns["id_calidad"].Visible = false;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al cargar calidades: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+            if (!TieneAccesoUsuarios()) return;
 
-        private void btnAddCalidad_Click(object sender, EventArgs e)
-        {
-            using (var frm = new FormCalidadDialog())
+            using (var dlg = new FormUsuarioDialog(ModoUsuarioDialog.Nuevo, _usuarios.ObtenerNiveles()))
             {
-                if (frm.ShowDialog(this) == DialogResult.OK)
-                    CargarCalidades();
-            }
-        }
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
 
-        private void btnToggleCalidad_Click(object sender, EventArgs e)
-        {
-            if (gridCalidades.CurrentRow == null) return;
-
-            int idCalidad = Convert.ToInt32(gridCalidades.CurrentRow.Cells["id_calidad"].Value);
-            bool activoActual = Convert.ToBoolean(gridCalidades.CurrentRow.Cells["activo"].Value);
-            string accion = activoActual ? "desactivar" : "activar";
-
-            if (MessageBox.Show($"¿Estás seguro de {accion} esta calidad?", "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {
                 try
                 {
-                    string query = "UPDATE public.calidad_estatus SET activo = @activo WHERE id_calidad = @id";
-                    var p = new NpgsqlParameter[]
+                    if (_usuarios.Duplicado(dlg.Usuario, dlg.NoEmpleado, 0))
                     {
-                        new NpgsqlParameter("@activo", !activoActual),
-                        new NpgsqlParameter("@id", idCalidad)
-                    };
-                    _db.ExecuteNonQuery(query, p);
-                    CargarCalidades();
+                        MessageBox.Show(this, "Ya existe un usuario con ese nombre o número de empleado.",
+                            "Duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    _usuarios.Crear(dlg.Usuario, dlg.NoEmpleado, dlg.Nivel, dlg.Password, dlg.Activo);
+                    AvisarSincronizacion();
+                    CargarUsuarios();
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error al actualizar: " + ex.Message);
+                    MessageBox.Show(this, "No se pudo crear el usuario:\n\n" + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
 
-        private void gridCalidades_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        private void btn_EditarUsuario_Click(object sender, EventArgs e)
         {
-            if (e.RowIndex >= 0)
+            EditarUsuarioSeleccionado();
+        }
+
+        private void btn_PasswordUsuario_Click(object sender, EventArgs e)
+        {
+            if (!TieneAccesoUsuarios()) return;
+
+            int id; string usuario, noEmp, nivel; bool activo;
+            if (!FilaUsuario(out id, out usuario, out noEmp, out nivel, out activo)) return;
+
+            using (var dlg = new FormUsuarioDialog(ModoUsuarioDialog.SoloPassword, _usuarios.ObtenerNiveles(),
+                usuario, noEmp, nivel, activo))
             {
-                var row = gridCalidades.Rows[e.RowIndex];
-                int id = Convert.ToInt32(row.Cells["id_calidad"].Value);
-                string codigo = row.Cells["codigo"].Value.ToString();
-                string nombre = row.Cells["nombre"].Value.ToString();
-                string grupo = row.Cells["grupo"].Value.ToString();
-                string color = row.Cells["color_hex"].Value.ToString();
-                short orden = Convert.ToInt16(row.Cells["orden"].Value);
-                bool activo = Convert.ToBoolean(row.Cells["activo"].Value);
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
 
-                using (var frm = new FormCalidadDialog(id, codigo, nombre, grupo, color, orden, activo))
+                try
                 {
-                    if (frm.ShowDialog(this) == DialogResult.OK)
-                        CargarCalidades();
+                    _usuarios.CambiarPassword(id, dlg.Password);
+                    MessageBox.Show(this, "Contraseña actualizada para " + usuario + ".", "Contraseña",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, "No se pudo cambiar la contraseña:\n\n" + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
 
-        // ==========================================
-        // PESTAÑA: MOTIVOS
-        // ==========================================
-        private void CargarMotivos()
+        private void btn_ActivarUsuario_Click(object sender, EventArgs e)
         {
+            if (!TieneAccesoUsuarios()) return;
+
+            int id; string usuario, noEmp, nivel; bool activo;
+            if (!FilaUsuario(out id, out usuario, out noEmp, out nivel, out activo)) return;
+
+            bool nuevoEstado = !activo;
+
+            if (!nuevoEstado)
+            {
+                if (UsuarioService.EsAdminProtegido(id, usuario))
+                {
+                    MessageBox.Show(this, "El usuario administrador no se puede desactivar.",
+                        "Usuario protegido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (id == Sesion.Actual.IdUsuario)
+                {
+                    MessageBox.Show(this, "No puedes desactivar tu propio usuario.",
+                        "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+
+            string accion = nuevoEstado ? "activar" : "desactivar";
+            if (MessageBox.Show(this,
+                "¿Deseas " + accion + " al usuario \"" + usuario + "\"?\n\n" +
+                "El cambio aplica a todos los sistemas que usan este usuario.",
+                "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
             try
             {
-                string qDev = "SELECT id_motivo, codigo, nombre, requiere_detalle, activo FROM public.motivo_devolucion ORDER BY orden";
-                gridMotivosDevolucion.DataSource = _db.ExecuteSelectQuery(qDev);
-                if (gridMotivosDevolucion.Columns.Contains("id_motivo")) gridMotivosDevolucion.Columns["id_motivo"].Visible = false;
-
-                string qReimp = "SELECT id_motivo, codigo, nombre, requiere_detalle, es_default, activo FROM public.motivo_reimpresion ORDER BY orden";
-                gridMotivosReimpresion.DataSource = _db.ExecuteSelectQuery(qReimp);
-                if (gridMotivosReimpresion.Columns.Contains("id_motivo")) gridMotivosReimpresion.Columns["id_motivo"].Visible = false;
+                _usuarios.CambiarActivo(id, nuevoEstado);
+                AvisarSincronizacion();
+                CargarUsuarios();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al cargar motivos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-        // ==========================================
-        // PESTAÑA: MOTIVOS (Eventos)
-        // ==========================================
-
-        private void btnAddDevolucion_Click(object sender, EventArgs e)
-        {
-            using (var frm = new FormMotivoDialog(false)) // false = Devolución
-            {
-                if (frm.ShowDialog(this) == DialogResult.OK)
-                    CargarMotivos();
+                MessageBox.Show(this, ex.Message, "No se pudo cambiar el estado",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void btnAddReimpresion_Click(object sender, EventArgs e)
+        private void btn_EliminarUsuario_Click(object sender, EventArgs e)
         {
-            using (var frm = new FormMotivoDialog(true)) // true = Reimpresión
+            if (!TieneAccesoUsuarios()) return;
+
+            int id; string usuario, noEmp, nivel; bool activo;
+            if (!FilaUsuario(out id, out usuario, out noEmp, out nivel, out activo)) return;
+
+            if (UsuarioService.EsAdminProtegido(id, usuario))
             {
-                if (frm.ShowDialog(this) == DialogResult.OK)
-                    CargarMotivos();
+                MessageBox.Show(this, "El usuario administrador no se puede eliminar; solo se puede cambiar su contraseña.",
+                    "Usuario protegido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
-        }
-
-        private void gridMotivosDevolucion_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
+            if (id == Sesion.Actual.IdUsuario)
             {
-                var row = gridMotivosDevolucion.Rows[e.RowIndex];
-                int id = Convert.ToInt32(row.Cells["id_motivo"].Value);
-                string codigo = row.Cells["codigo"].Value.ToString();
-                string nombre = row.Cells["nombre"].Value.ToString();
-                bool reqDetalle = Convert.ToBoolean(row.Cells["requiere_detalle"].Value);
-                bool activo = Convert.ToBoolean(row.Cells["activo"].Value);
-
-                using (var frm = new FormMotivoDialog(false, id, codigo, nombre, reqDetalle, activo))
-                {
-                    if (frm.ShowDialog(this) == DialogResult.OK)
-                        CargarMotivos();
-                }
+                MessageBox.Show(this, "No puedes eliminar tu propio usuario.",
+                    "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
-        }
 
-        private void gridMotivosReimpresion_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
+            if (MessageBox.Show(this,
+                "¿Eliminar al usuario \"" + usuario + "\"?\n\n" +
+                "Esta acción no se puede deshacer y aplica a todos los sistemas que usan este usuario. " +
+                "Si solo quieres que deje de entrar, mejor desactívalo.",
+                "Eliminar usuario", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
             {
-                var row = gridMotivosReimpresion.Rows[e.RowIndex];
-                int id = Convert.ToInt32(row.Cells["id_motivo"].Value);
-                string codigo = row.Cells["codigo"].Value.ToString();
-                string nombre = row.Cells["nombre"].Value.ToString();
-                bool reqDetalle = Convert.ToBoolean(row.Cells["requiere_detalle"].Value);
-                bool activo = Convert.ToBoolean(row.Cells["activo"].Value);
-                bool esDefault = Convert.ToBoolean(row.Cells["es_default"].Value);
-
-                using (var frm = new FormMotivoDialog(true, id, codigo, nombre, reqDetalle, activo, esDefault))
-                {
-                    if (frm.ShowDialog(this) == DialogResult.OK)
-                        CargarMotivos();
-                }
+                _usuarios.Eliminar(id);
+                CargarUsuarios();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "No se pudo eliminar", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }

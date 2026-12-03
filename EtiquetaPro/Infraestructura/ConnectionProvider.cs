@@ -13,6 +13,8 @@ namespace EtiquetaPro.Infraestructura
         public const int PuertoPorDefecto = 5433;
         public const string BaseEtiquetaPro = "etiquetapro";
         public const string BaseReporteo = "Reporteo";
+        /// <summary>Base central de usuarios compartida por todos los sistemas.</summary>
+        public const string BaseEmpleados = "Empleados";
 
         public static bool TieneConfiguracion()
         {
@@ -34,6 +36,12 @@ namespace EtiquetaPro.Infraestructura
         public static string CadenaReporteo()
         {
             return Construir(BaseReporteo);
+        }
+
+        /// <summary>Cadena hacia la base Empleados (tabla central de usuarios).</summary>
+        public static string CadenaEmpleados()
+        {
+            return Construir(BaseEmpleados);
         }
 
         /// <summary>Cadena hacia una base arbitraria en la misma instancia.</summary>

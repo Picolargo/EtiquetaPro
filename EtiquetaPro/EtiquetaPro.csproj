@@ -181,6 +181,12 @@
     <Compile Include="Formularios\Administracion\FormMotivoDialog.Designer.cs">
       <DependentUpon>FormMotivoDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\Administracion\FormUsuarioDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\Administracion\FormUsuarioDialog.Designer.cs">
+      <DependentUpon>FormUsuarioDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\Almacen\FormDevolucionDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -311,8 +317,10 @@
     <Compile Include="Servicios\AlmacenService.cs" />
     <Compile Include="Servicios\AnalisisService.cs" />
     <Compile Include="Servicios\ExcelExportador.cs" />
+    <Compile Include="Servicios\NotificacionService.cs" />
     <Compile Include="Servicios\SupervisorService.cs" />
     <Compile Include="Servicios\TratamientoService.cs" />
+    <Compile Include="Servicios\UsuarioService.cs" />
     <EmbeddedResource Include="Coneccion_Server.resx">
       <DependentUpon>Coneccion_Server.cs</DependentUpon>
     </EmbeddedResource>

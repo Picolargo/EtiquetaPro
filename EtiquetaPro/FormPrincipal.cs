@@ -1,6 +1,8 @@
 ﻿using EtiquetaPro.Infraestructura;
+using EtiquetaPro.Servicios;
 using MetroFramework.Forms;
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace EtiquetaPro
@@ -10,10 +12,17 @@ namespace EtiquetaPro
         // TIMER PARA CIERRE AUTOMÁTICO DE JORNADAS
         private System.Windows.Forms.Timer _timerJornadas;
         private readonly DatabaseHelper _db = new DatabaseHelper();
+        private readonly NotificacionService _notificaciones = new NotificacionService();
+        private DateTime _ultimaActualizacionNotif = DateTime.MinValue;
+        // null = aún no se sabe; true/false = estado de la última revisión de jornada
+        private bool? _hayJornadaAbierta = null;
+        private string _ultimoTurnoAbierto = string.Empty;
         public FormPrincipal()
         {
             InitializeComponent();
             this.Load += FormPrincipal_Load;
+            // Al volver de cualquier formulario hijo se actualiza el aviso (máx. cada 5 s)
+            this.Activated += FormPrincipal_Activated;
         }
 
 
@@ -34,6 +43,8 @@ namespace EtiquetaPro
             ConfigurarMenuPorPermisos();
             //Refrescar el estado de la jornada al iniciar
             RefrescarJornada();
+            // Aviso de pendientes según el perfil
+            ConfigurarNotificaciones();
             // 🔥 INICIALIZAR TIMER DE CIERRE DE JORNADAS
             _timerJornadas = new System.Windows.Forms.Timer();
             _timerJornadas.Interval = 60000; // 60,000 milisegundos = 1 minuto
@@ -55,6 +66,7 @@ namespace EtiquetaPro
                     {
                         // Esto ya se ejecuta en el hilo de UI de forma segura
                         RefrescarJornada();
+                        RefrescarNotificaciones();
                     });
                 }
                 catch (Exception ex)
@@ -105,6 +117,93 @@ namespace EtiquetaPro
             System.Diagnostics.Debug.WriteLine("[Estado] " + mensaje);
         }
 
+
+        // =========================================================
+        // NOTIFICACIONES (lblNotificaciones según el perfil)
+        // =========================================================
+
+        private void ConfigurarNotificaciones()
+        {
+            lblNotificaciones.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblNotificaciones.Cursor = Cursors.Hand;
+            lblNotificaciones.Click += lblNotificaciones_Click;
+            lblJornada.Cursor = Cursors.Hand;
+            lblJornada.Click += lblJornada_Click;
+            RefrescarNotificaciones();
+        }
+
+        private void FormPrincipal_Activated(object sender, EventArgs e)
+        {
+            if (Sesion.HaySesion && (DateTime.Now - _ultimaActualizacionNotif).TotalSeconds > 5)
+            {
+                RefrescarJornada();
+                RefrescarNotificaciones();
+            }
+        }
+
+        /// <summary>Cuenta los pendientes del perfil en segundo plano y actualiza la etiqueta.</summary>
+        public async void RefrescarNotificaciones()
+        {
+            if (!Sesion.HaySesion) return;
+            _ultimaActualizacionNotif = DateTime.Now;
+            PerfilCodigo perfil = Sesion.Actual.Perfil;
+
+            ResumenNotificacion resumen = null;
+            try
+            {
+                resumen = await System.Threading.Tasks.Task.Run(() => _notificaciones.Obtener(perfil));
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Error al contar notificaciones: " + ex.Message);
+            }
+
+            if (IsDisposed || !IsHandleCreated) return;
+
+            if (resumen == null)
+            {
+                lblNotificaciones.Text = "Notificaciones: --";
+                return;
+            }
+
+            lblNotificaciones.Visible = resumen.Visible;
+            lblNotificaciones.Text = resumen.Texto;
+
+            if (resumen.Cantidad > 0)
+            {
+                // Naranja de la marca cuando hay pendientes
+                lblNotificaciones.UseCustomBackColor = true;
+                lblNotificaciones.BackColor = Color.FromArgb(250, 125, 0);
+                lblNotificaciones.UseCustomForeColor = true;
+                lblNotificaciones.ForeColor = Color.White;
+            }
+            else
+            {
+                lblNotificaciones.UseCustomBackColor = false;
+                lblNotificaciones.UseCustomForeColor = false;
+            }
+
+            // Mantiene la etiqueta pegada al borde derecho aunque cambie el texto
+            lblNotificaciones.Left = pnlStatus.ClientSize.Width - lblNotificaciones.Width - 12;
+        }
+
+        /// <summary>Al hacer clic en el aviso se abre el formulario donde se atiende.</summary>
+        private void lblNotificaciones_Click(object sender, EventArgs e)
+        {
+            switch (Sesion.Actual.Perfil)
+            {
+                case PerfilCodigo.SUPERVISOR:
+                    btn_MenuCorrecciones_Click(sender, e);
+                    break;
+                case PerfilCodigo.ALMACEN:
+                    btn_MenuAlmacen_Click(sender, e);
+                    break;
+                case PerfilCodigo.CALIDAD:
+                    btn_tratamiento_Click(sender, e);
+                    break;
+            }
+        }
+
         public void ActualizarInsigniaNotificaciones(int pendientes)
         {
             lblNotificaciones.Text = "Notificaciones: " + pendientes;
@@ -127,18 +226,54 @@ namespace EtiquetaPro
 
                 if (dt != null && dt.Rows.Count > 0)
                 {
-                    lblJornada.Text = "Jornada: " + dt.Rows[0]["turno"].ToString();
+                    string turno = dt.Rows[0]["turno"].ToString();
+                    lblJornada.Text = "Jornada: " + turno;
+                    lblJornada.UseCustomForeColor = true;
+                    lblJornada.ForeColor = Color.Green;
+
+                    _hayJornadaAbierta = true;
+                    _ultimoTurnoAbierto = turno;
                 }
                 else
                 {
-                    lblJornada.Text = "Jornada: Sin abrir";
+                    lblJornada.Text = "Jornada: Sin abrir - abrir nueva";
+                    lblJornada.UseCustomForeColor = true;
+                    lblJornada.ForeColor = Color.Firebrick;
+
+                    // Si estaba abierta y ahora no, la jornada terminó: se avisa una sola vez
+                    bool seCerro = _hayJornadaAbierta == true;
+                    _hayJornadaAbierta = false;
+                    if (seCerro) AvisarJornadaTerminada();
                 }
             }
             catch (Exception ex)
             {
                 lblJornada.Text = "Jornada: Error";
+                lblJornada.UseCustomForeColor = false;
                 System.Diagnostics.Debug.WriteLine("Error al refrescar jornada: " + ex.Message);
             }
+        }
+
+        /// <summary>Avisa (una vez) que la jornada terminó y hay que abrir una nueva.</summary>
+        private void AvisarJornadaTerminada()
+        {
+            // Si hay un formulario hijo abierto (FormPrincipal deshabilitado), ahí ya se ve el estado
+            if (!this.CanFocus) return;
+
+            // Solo a quien puede abrir jornadas
+            if (!Sesion.HaySesion || !Permisos.TienePermiso(Sesion.Actual.Perfil, PermisoCodigos.JORNADA_ABRIR))
+                return;
+
+            string turno = string.IsNullOrEmpty(_ultimoTurnoAbierto) ? "anterior" : _ultimoTurnoAbierto;
+            MessageBox.Show(this,
+                "La jornada del turno " + turno + " terminó.\n\nAbre una nueva jornada para seguir capturando etiquetas.",
+                "Jornada terminada", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void lblJornada_Click(object sender, EventArgs e)
+        {
+            if (Sesion.HaySesion && Permisos.TienePermiso(Sesion.Actual.Perfil, PermisoCodigos.JORNADA_ABRIR))
+                btn_MenuJornada_Click(sender, e);
         }
 
         private void btn_MenuJornada_Click(object sender, EventArgs e)
@@ -147,6 +282,8 @@ namespace EtiquetaPro
             {
                 frm.ShowDialog(this);
             }
+            // Al volver, la etiqueta refleja si se abrió o editó la jornada
+            RefrescarJornada();
         }
 
         private void btn_MenuCaptura_Click(object sender, EventArgs e)

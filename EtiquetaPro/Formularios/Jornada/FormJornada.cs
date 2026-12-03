@@ -152,11 +152,20 @@ namespace EtiquetaPro.Formularios.Jornada
                     cmbTurno.Enabled = true;
                     btn_EditarHorario.Enabled = false;
                 }
+
+                // Actualiza lblJornada de FormPrincipal en cuanto cambia el estado
+                RefrescarPrincipal();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al consultar jornada: " + ex.Message);
             }
+        }
+
+        private void RefrescarPrincipal()
+        {
+            var principal = this.Owner as FormPrincipal;
+            if (principal != null) principal.RefrescarJornada();
         }
 
         private void btn_ImprimirJornada_Click(object sender, EventArgs e)

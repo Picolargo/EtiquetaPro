@@ -127,7 +127,7 @@ namespace EtiquetaPro.Formularios.Captura
 
                 // 2. Cargar Usuarios desde Reporteo (Filtrados por Nivel)
                 string qUsuarios = "SELECT \"ID_User\", \"Usuario\", \"Nivel\" FROM public.\"Usuarios\" WHERE \"Activo\" = true ORDER BY \"Usuario\"";
-                var dtUsuarios = _dbReporteo.ExecuteSelectQuery(qUsuarios);
+                var dtUsuarios = new DatabaseHelper(ConnectionProvider.CadenaEmpleados()).ExecuteSelectQuery(qUsuarios);
 
                 DataView dvJefes = new DataView(dtUsuarios);
                 dvJefes.RowFilter = "Nivel = 'Jefe de Turno'";

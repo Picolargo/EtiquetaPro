@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             this.pnlMenu = new System.Windows.Forms.Panel();
-            this.btn_tratamiento = new Sunny.UI.UIButton();
             this.btn_MenuAdmin = new Sunny.UI.UIButton();
+            this.btn_tratamiento = new Sunny.UI.UIButton();
             this.btn_MenuReportes = new Sunny.UI.UIButton();
             this.btn_MenuEntregas = new Sunny.UI.UIButton();
             this.btn_MenuAlmacen = new Sunny.UI.UIButton();
@@ -68,32 +68,6 @@
             this.pnlMenu.Size = new System.Drawing.Size(200, 582);
             this.pnlMenu.TabIndex = 0;
             // 
-            // btn_tratamiento
-            // 
-            this.btn_tratamiento.BackColor = System.Drawing.Color.White;
-            this.btn_tratamiento.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn_tratamiento.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btn_tratamiento.FillColor = System.Drawing.Color.DarkOrange;
-            this.btn_tratamiento.FillColor2 = System.Drawing.Color.DarkOrange;
-            this.btn_tratamiento.FillDisableColor = System.Drawing.Color.Gainsboro;
-            this.btn_tratamiento.FillHoverColor = System.Drawing.Color.Orange;
-            this.btn_tratamiento.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
-            this.btn_tratamiento.FillSelectedColor = System.Drawing.Color.DarkOrange;
-            this.btn_tratamiento.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btn_tratamiento.Location = new System.Drawing.Point(0, 315);
-            this.btn_tratamiento.MinimumSize = new System.Drawing.Size(1, 1);
-            this.btn_tratamiento.Name = "btn_tratamiento";
-            this.btn_tratamiento.Radius = 0;
-            this.btn_tratamiento.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_tratamiento.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_tratamiento.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_tratamiento.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_tratamiento.Size = new System.Drawing.Size(200, 35);
-            this.btn_tratamiento.TabIndex = 18;
-            this.btn_tratamiento.Text = "Tratamiento";
-            this.btn_tratamiento.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btn_tratamiento.Click += new System.EventHandler(this.btn_tratamiento_Click);
-            // 
             // btn_MenuAdmin
             // 
             this.btn_MenuAdmin.BackColor = System.Drawing.Color.White;
@@ -106,7 +80,7 @@
             this.btn_MenuAdmin.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
             this.btn_MenuAdmin.FillSelectedColor = System.Drawing.Color.DarkOrange;
             this.btn_MenuAdmin.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btn_MenuAdmin.Location = new System.Drawing.Point(0, 280);
+            this.btn_MenuAdmin.Location = new System.Drawing.Point(0, 315);
             this.btn_MenuAdmin.MinimumSize = new System.Drawing.Size(1, 1);
             this.btn_MenuAdmin.Name = "btn_MenuAdmin";
             this.btn_MenuAdmin.Radius = 0;
@@ -119,6 +93,32 @@
             this.btn_MenuAdmin.Text = "Administración";
             this.btn_MenuAdmin.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btn_MenuAdmin.Click += new System.EventHandler(this.btn_MenuAdmin_Click);
+            // 
+            // btn_tratamiento
+            // 
+            this.btn_tratamiento.BackColor = System.Drawing.Color.White;
+            this.btn_tratamiento.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_tratamiento.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_tratamiento.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_tratamiento.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_tratamiento.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_tratamiento.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_tratamiento.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_tratamiento.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_tratamiento.Location = new System.Drawing.Point(0, 280);
+            this.btn_tratamiento.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_tratamiento.Name = "btn_tratamiento";
+            this.btn_tratamiento.Radius = 0;
+            this.btn_tratamiento.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_tratamiento.Size = new System.Drawing.Size(200, 35);
+            this.btn_tratamiento.TabIndex = 18;
+            this.btn_tratamiento.Text = "Tratamiento";
+            this.btn_tratamiento.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_tratamiento.Click += new System.EventHandler(this.btn_tratamiento_Click);
             // 
             // btn_MenuReportes
             // 
@@ -349,6 +349,7 @@
             this.lblNotificaciones.TabIndex = 3;
             this.lblNotificaciones.Text = "Notificaciones: 0";
             this.lblNotificaciones.UseCustomBackColor = true;
+            this.lblNotificaciones.Click += new System.EventHandler(this.lblNotificaciones_Click);
             // 
             // lblJornada
             // 
