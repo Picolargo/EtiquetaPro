@@ -39,7 +39,7 @@
             this.btn_MenuCorrecciones = new Sunny.UI.UIButton();
             this.btn_MenuCaptura = new Sunny.UI.UIButton();
             this.btn_MenuJornada = new Sunny.UI.UIButton();
-            this.btn_inicio = new Sunny.UI.UIButton();
+            this.btn_cerrar_sesion = new Sunny.UI.UIButton();
             this.pnlStatus = new System.Windows.Forms.Panel();
             this.lblNotificaciones = new MetroFramework.Controls.MetroLabel();
             this.lblJornada = new MetroFramework.Controls.MetroLabel();
@@ -62,7 +62,7 @@
             this.pnlMenu.Controls.Add(this.btn_MenuCorrecciones);
             this.pnlMenu.Controls.Add(this.btn_MenuCaptura);
             this.pnlMenu.Controls.Add(this.btn_MenuJornada);
-            this.pnlMenu.Controls.Add(this.btn_inicio);
+            this.pnlMenu.Controls.Add(this.btn_cerrar_sesion);
             this.pnlMenu.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlMenu.Location = new System.Drawing.Point(20, 60);
             this.pnlMenu.Name = "pnlMenu";
@@ -303,30 +303,30 @@
             this.btn_MenuJornada.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btn_MenuJornada.Click += new System.EventHandler(this.btn_MenuJornada_Click);
             // 
-            // btn_inicio
+            // btn_cerrar_sesion
             // 
-            this.btn_inicio.BackColor = System.Drawing.Color.White;
-            this.btn_inicio.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn_inicio.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btn_inicio.FillColor = System.Drawing.Color.DarkOrange;
-            this.btn_inicio.FillColor2 = System.Drawing.Color.DarkOrange;
-            this.btn_inicio.FillDisableColor = System.Drawing.Color.Gainsboro;
-            this.btn_inicio.FillHoverColor = System.Drawing.Color.Orange;
-            this.btn_inicio.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
-            this.btn_inicio.FillSelectedColor = System.Drawing.Color.DarkOrange;
-            this.btn_inicio.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btn_inicio.Location = new System.Drawing.Point(0, 0);
-            this.btn_inicio.MinimumSize = new System.Drawing.Size(1, 1);
-            this.btn_inicio.Name = "btn_inicio";
-            this.btn_inicio.Radius = 0;
-            this.btn_inicio.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_inicio.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_inicio.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_inicio.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_inicio.Size = new System.Drawing.Size(200, 35);
-            this.btn_inicio.TabIndex = 3;
-            this.btn_inicio.Text = "Inicio";
-            this.btn_inicio.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_cerrar_sesion.BackColor = System.Drawing.Color.White;
+            this.btn_cerrar_sesion.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_cerrar_sesion.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_cerrar_sesion.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_cerrar_sesion.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_cerrar_sesion.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_cerrar_sesion.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_cerrar_sesion.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_cerrar_sesion.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_cerrar_sesion.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_cerrar_sesion.Location = new System.Drawing.Point(0, 0);
+            this.btn_cerrar_sesion.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_cerrar_sesion.Name = "btn_cerrar_sesion";
+            this.btn_cerrar_sesion.Radius = 0;
+            this.btn_cerrar_sesion.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_cerrar_sesion.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_cerrar_sesion.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_cerrar_sesion.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_cerrar_sesion.Size = new System.Drawing.Size(200, 35);
+            this.btn_cerrar_sesion.TabIndex = 3;
+            this.btn_cerrar_sesion.Text = "Cerrar Sesión";
+            this.btn_cerrar_sesion.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             // 
             // pnlStatus
             // 
@@ -417,7 +417,7 @@
             this.ResumeLayout(false);
 
         }
-        private Sunny.UI.UIButton btn_inicio;
+        private Sunny.UI.UIButton btn_cerrar_sesion;
         private Sunny.UI.UIButton btn_MenuJornada;
         private Sunny.UI.UIButton btn_MenuCaptura;
         private Sunny.UI.UIButton btn_MenuCorrecciones;
