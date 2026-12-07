@@ -78,6 +78,8 @@
             this.txtMotivoCorreccion = new MetroFramework.Controls.MetroTextBox();
             this.btn_Guardar = new Sunny.UI.UIButton();
             this.btn_Cancelar = new Sunny.UI.UIButton();
+            this.txtAW = new MetroFramework.Controls.MetroTextBox();
+            this.lblAW = new MetroFramework.Controls.MetroLabel();
             ((System.ComponentModel.ISupportInitialize)(this.numCajon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numKg)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numHumedad)).BeginInit();
@@ -508,9 +510,52 @@
             this.btn_Cancelar.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btn_Cancelar.Click += new System.EventHandler(this.btn_Cancelar_Click);
             // 
+            // txtAW
+            // 
+            // 
+            // 
+            // 
+            this.txtAW.CustomButton.Image = null;
+            this.txtAW.CustomButton.Location = new System.Drawing.Point(178, 1);
+            this.txtAW.CustomButton.Name = "";
+            this.txtAW.CustomButton.Size = new System.Drawing.Size(21, 21);
+            this.txtAW.CustomButton.Style = MetroFramework.MetroColorStyle.Blue;
+            this.txtAW.CustomButton.TabIndex = 1;
+            this.txtAW.CustomButton.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.txtAW.CustomButton.UseSelectable = true;
+            this.txtAW.CustomButton.Visible = false;
+            this.txtAW.Lines = new string[] {
+        "N/A"};
+            this.txtAW.Location = new System.Drawing.Point(522, 250);
+            this.txtAW.MaxLength = 32767;
+            this.txtAW.Name = "txtAW";
+            this.txtAW.PasswordChar = '\0';
+            this.txtAW.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.txtAW.SelectedText = "";
+            this.txtAW.SelectionLength = 0;
+            this.txtAW.SelectionStart = 0;
+            this.txtAW.ShortcutsEnabled = true;
+            this.txtAW.Size = new System.Drawing.Size(200, 23);
+            this.txtAW.TabIndex = 34;
+            this.txtAW.Text = "N/A";
+            this.txtAW.UseSelectable = true;
+            this.txtAW.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
+            this.txtAW.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
+            // 
+            // lblAW
+            // 
+            this.lblAW.AutoSize = true;
+            this.lblAW.Location = new System.Drawing.Point(348, 250);
+            this.lblAW.Name = "lblAW";
+            this.lblAW.Size = new System.Drawing.Size(33, 19);
+            this.lblAW.TabIndex = 33;
+            this.lblAW.Text = "AW:";
+            // 
             // FormCorreccionEtiqueta
             // 
             this.ClientSize = new System.Drawing.Size(900, 580);
+            this.Controls.Add(this.txtAW);
+            this.Controls.Add(this.lblAW);
             this.Controls.Add(this.btn_Cancelar);
             this.Controls.Add(this.btn_Guardar);
             this.Controls.Add(this.txtMotivoCorreccion);
@@ -557,5 +602,7 @@
 
         private Sunny.UI.UIButton btn_Guardar;
         private Sunny.UI.UIButton btn_Cancelar;
+        private MetroFramework.Controls.MetroTextBox txtAW;
+        private MetroFramework.Controls.MetroLabel lblAW;
     }
 }
