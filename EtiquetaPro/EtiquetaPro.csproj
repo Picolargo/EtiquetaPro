@@ -327,9 +327,6 @@
     <Compile Include="Servicios\SupervisorService.cs" />
     <Compile Include="Servicios\TratamientoService.cs" />
     <Compile Include="Servicios\UsuarioService.cs" />
-    <EmbeddedResource Include="Clases\FormJornada.Impresion.resx">
-      <DependentUpon>FormJornada.Impresion.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Coneccion_Server.resx">
       <DependentUpon>Coneccion_Server.cs</DependentUpon>
     </EmbeddedResource>
