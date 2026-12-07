@@ -17,6 +17,9 @@ namespace EtiquetaPro
         // null = aún no se sabe; true/false = estado de la última revisión de jornada
         private bool? _hayJornadaAbierta = null;
         private string _ultimoTurnoAbierto = string.Empty;
+
+        /// <summary>True si la ventana se cerró por "Cerrar Sesión" (Program vuelve al login).</summary>
+        public bool CerrarSesion { get; private set; }
         public FormPrincipal()
         {
             InitializeComponent();
@@ -25,6 +28,8 @@ namespace EtiquetaPro
             pnlStatus.Resize += (s, e) => AjustarBarraEstado();
             // Al volver de cualquier formulario hijo se actualiza el aviso (máx. cada 5 s)
             this.Activated += FormPrincipal_Activated;
+            // Cerrar sesión: pide confirmación y regresa al login (ver Program.cs).
+            btn_cerrar_sesion.Click += btn_cerrar_sesion_Click;
         }
 
 
@@ -389,6 +394,28 @@ namespace EtiquetaPro
             MessageBox.Show(this,
                 "La jornada del turno " + turno + " terminó.\n\nAbre una nueva jornada para seguir capturando etiquetas.",
                 "Jornada terminada", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        /// <summary>Cierra la sesión (con confirmación) y regresa al login; ver Program.cs.</summary>
+        private void btn_cerrar_sesion_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show(this,
+                    "¿Deseas cerrar la sesión?",
+                    "Cerrar sesión",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            CerrarSesion = true;
+
+            // Detener el timer de jornadas antes de cerrar (al volver al login
+            // no debe seguir disparando sobre esta ventana).
+            if (_timerJornadas != null) _timerJornadas.Stop();
+
+            Sesion.Cerrar();
+            this.Close();
         }
 
         private void lblJornada_Click(object sender, EventArgs e)
