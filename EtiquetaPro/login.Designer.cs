@@ -49,7 +49,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::EtiquetaPro.Properties.Resources._5ecf0bf1fd9cb2672c1cbdc8_icon256_fw;
+            this.pictureBox1.Image = global::EtiquetaPro.Properties.Resources.Icono_EtiquetaPro_v2_256;
             this.pictureBox1.Location = new System.Drawing.Point(130, 64);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(107, 114);

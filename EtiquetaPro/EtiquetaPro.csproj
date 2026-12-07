@@ -32,6 +32,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Icono_EtiquetaPro_v2.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="EPPlus, Version=8.7.3.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
       <HintPath>..\packages\EPPlus.8.7.3\lib\net462\EPPlus.dll</HintPath>
@@ -324,6 +327,9 @@
     <Compile Include="Servicios\SupervisorService.cs" />
     <Compile Include="Servicios\TratamientoService.cs" />
     <Compile Include="Servicios\UsuarioService.cs" />
+    <EmbeddedResource Include="Clases\FormJornada.Impresion.resx">
+      <DependentUpon>FormJornada.Impresion.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Coneccion_Server.resx">
       <DependentUpon>Coneccion_Server.cs</DependentUpon>
     </EmbeddedResource>
@@ -341,6 +347,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Administracion\FormMotivoDialog.resx">
       <DependentUpon>FormMotivoDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\Administracion\FormUsuarioDialog.resx">
+      <DependentUpon>FormUsuarioDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\Almacen\FormDevolucionDialog.resx">
       <DependentUpon>FormDevolucionDialog.cs</DependentUpon>
@@ -449,6 +458,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\house.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Icono_EtiquetaPro_v2_256.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Icono_EtiquetaPro_v2.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

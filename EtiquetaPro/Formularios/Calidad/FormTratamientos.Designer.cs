@@ -29,6 +29,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormTratamientos));
             this.pnlFiltros = new System.Windows.Forms.Panel();
             this.btn_Limpiar = new Sunny.UI.UIButton();
             this.btn_Buscar = new Sunny.UI.UIButton();
@@ -342,6 +343,7 @@
             this.Controls.Add(this.grid);
             this.Controls.Add(this.pnlResumen);
             this.Controls.Add(this.pnlFiltros);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimumSize = new System.Drawing.Size(900, 500);
             this.Name = "FormTratamientos";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;

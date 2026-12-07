@@ -16,6 +16,7 @@ namespace EtiquetaPro.Formularios.Reportes
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormReportes));
             this.pnlSelector = new System.Windows.Forms.Panel();
             this.lblReporte = new MetroFramework.Controls.MetroLabel();
             this.cmbReporte = new System.Windows.Forms.ComboBox();
@@ -29,6 +30,7 @@ namespace EtiquetaPro.Formularios.Reportes
             this.pnlSelector.Controls.Add(this.lblReporte);
             this.pnlSelector.Controls.Add(this.cmbReporte);
             this.pnlSelector.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlSelector.Location = new System.Drawing.Point(20, 60);
             this.pnlSelector.Name = "pnlSelector";
             this.pnlSelector.Size = new System.Drawing.Size(1060, 46);
             this.pnlSelector.TabIndex = 0;
@@ -40,6 +42,7 @@ namespace EtiquetaPro.Formularios.Reportes
             this.lblReporte.FontWeight = MetroFramework.MetroLabelWeight.Bold;
             this.lblReporte.Location = new System.Drawing.Point(0, 10);
             this.lblReporte.Name = "lblReporte";
+            this.lblReporte.Size = new System.Drawing.Size(86, 25);
             this.lblReporte.TabIndex = 0;
             this.lblReporte.Text = "Reporte:";
             // 
@@ -56,7 +59,9 @@ namespace EtiquetaPro.Formularios.Reportes
             // 
             this.pnlReporte.BackColor = System.Drawing.Color.Transparent;
             this.pnlReporte.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlReporte.Location = new System.Drawing.Point(20, 106);
             this.pnlReporte.Name = "pnlReporte";
+            this.pnlReporte.Size = new System.Drawing.Size(1060, 524);
             this.pnlReporte.TabIndex = 1;
             // 
             // FormReportes
@@ -64,15 +69,17 @@ namespace EtiquetaPro.Formularios.Reportes
             this.ClientSize = new System.Drawing.Size(1100, 650);
             this.Controls.Add(this.pnlReporte);
             this.Controls.Add(this.pnlSelector);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimumSize = new System.Drawing.Size(900, 520);
             this.Name = "FormReportes";
-            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro - Reportes";
             this.Load += new System.EventHandler(this.FormReportes_Load);
             this.pnlSelector.ResumeLayout(false);
             this.pnlSelector.PerformLayout();
             this.ResumeLayout(false);
+
         }
     }
 }

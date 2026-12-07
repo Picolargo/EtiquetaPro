@@ -853,5 +853,18 @@ string grupoCalidad = null)
                 }
             }
         }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // FormJornada
+            // 
+            this.ClientSize = new System.Drawing.Size(300, 300);
+            this.Name = "FormJornada";
+            this.Style = MetroFramework.MetroColorStyle.Orange;
+            this.ResumeLayout(false);
+
+        }
     }
 }

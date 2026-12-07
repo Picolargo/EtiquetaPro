@@ -19,6 +19,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormDevolucionDialog));
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
             this.lblEtiqueta = new MetroFramework.Controls.MetroLabel();
             this.lblMotivo = new MetroFramework.Controls.MetroLabel();
@@ -184,6 +185,7 @@
             this.Controls.Add(this.lblMotivo);
             this.Controls.Add(this.lblEtiqueta);
             this.Controls.Add(this.lblTitulo);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormDevolucionDialog";

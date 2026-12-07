@@ -28,6 +28,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPrincipal));
             this.pnlMenu = new System.Windows.Forms.Panel();
             this.btn_MenuAdmin = new Sunny.UI.UIButton();
             this.btn_tratamiento = new Sunny.UI.UIButton();
@@ -404,6 +405,7 @@
             this.Controls.Add(this.pnlContenido);
             this.Controls.Add(this.pnlStatus);
             this.Controls.Add(this.pnlMenu);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FormPrincipal";
             this.Style = MetroFramework.MetroColorStyle.Orange;
             this.Text = "EtiquetaPro";

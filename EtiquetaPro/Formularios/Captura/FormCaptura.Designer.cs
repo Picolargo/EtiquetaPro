@@ -40,6 +40,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormCaptura));
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
             this.lblLote = new MetroFramework.Controls.MetroLabel();
             this.txtLote = new MetroFramework.Controls.MetroTextBox();
@@ -508,6 +509,7 @@
             this.Controls.Add(this.txtLote);
             this.Controls.Add(this.lblLote);
             this.Controls.Add(this.lblTitulo);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.Name = "FormCaptura";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;

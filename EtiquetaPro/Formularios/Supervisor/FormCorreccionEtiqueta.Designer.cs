@@ -46,6 +46,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormCorreccionEtiqueta));
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
             this.lblFolio = new MetroFramework.Controls.MetroLabel();
             this.lblMotivoDevuelto = new MetroFramework.Controls.MetroLabel();
@@ -583,6 +584,7 @@
             this.Controls.Add(this.lblMotivoDevuelto);
             this.Controls.Add(this.lblFolio);
             this.Controls.Add(this.lblTitulo);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormCorreccionEtiqueta";

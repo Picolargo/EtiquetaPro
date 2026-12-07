@@ -17,6 +17,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormEditarHorario));
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
             this.lblInfoJornada = new MetroFramework.Controls.MetroLabel();
             this.lblHoraFin = new MetroFramework.Controls.MetroLabel();
@@ -135,6 +136,7 @@
             this.Controls.Add(this.lblHoraFin);
             this.Controls.Add(this.lblInfoJornada);
             this.Controls.Add(this.lblTitulo);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormEditarHorario";

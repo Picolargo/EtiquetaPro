@@ -19,6 +19,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormJornada));
             this.lblTitulo = new MetroFramework.Controls.MetroLabel();
             this.lblSubtitulo = new MetroFramework.Controls.MetroLabel();
             this.lblTurno = new MetroFramework.Controls.MetroLabel();
@@ -216,6 +217,7 @@
             this.Controls.Add(this.lblTurno);
             this.Controls.Add(this.lblSubtitulo);
             this.Controls.Add(this.lblTitulo);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormJornada";
