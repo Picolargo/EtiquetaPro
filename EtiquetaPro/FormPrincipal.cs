@@ -21,6 +21,8 @@ namespace EtiquetaPro
         {
             InitializeComponent();
             this.Load += FormPrincipal_Load;
+            // Al cambiar el tamaño de la ventana se reacomoda la barra de estado.
+            pnlStatus.Resize += (s, e) => AjustarBarraEstado();
             // Al volver de cualquier formulario hijo se actualiza el aviso (máx. cada 5 s)
             this.Activated += FormPrincipal_Activated;
         }
@@ -94,6 +96,120 @@ namespace EtiquetaPro
         }
 
         // =========================================================
+        // BARRA DE ESTADO (fuente Tall): acomodo dinámico sin empalmes
+        // Orden: Usuario | Perfil | Jornada .......... Notificaciones
+        // Las posiciones fijas del diseñador se empalmaban cuando el
+        // texto crecía (p. ej. Perfil Supervisor + Jornada + Notificaciones).
+        // =========================================================
+
+        /// <summary>
+        /// Coloca las etiquetas de la barra en secuencia según su ancho real
+        /// (ya con fuente Tall). Notificaciones va pegada a la derecha, pero
+        /// nunca invadiendo a Jornada: si no cabe, Jornada se abrevia
+        /// ("Sin abrir - abrir nueva" -> "Sin abrir") y, en último caso, se
+        /// trunca con "..." conservando el texto completo para restaurarlo
+        /// en cuanto haya espacio de nuevo.
+        /// </summary>
+        private void AjustarBarraEstado()
+        {
+            if (pnlStatus == null || lblUsuario == null || lblPerfil == null ||
+                lblJornada == null || lblNotificaciones == null || !IsHandleCreated)
+                return;
+
+            const int margen = 10;
+            const int separacion = 16;
+
+            // AutoSize: el Width debe ser el del texto real con fuente Tall.
+            lblUsuario.AutoSize = true;
+            lblPerfil.AutoSize = true;
+            lblJornada.AutoSize = true;
+            lblNotificaciones.AutoSize = true;
+            pnlStatus.PerformLayout();
+
+            // Si Jornada quedó abreviada en un acomodo anterior, se restaura
+            // el texto completo (p. ej. al ensanchar la ventana).
+            string guardado = lblJornada.Tag as string;
+            string actual = lblJornada.Text ?? string.Empty;
+            if (!string.IsNullOrEmpty(guardado) && guardado != actual &&
+                (actual.EndsWith("...") ||
+                 guardado.StartsWith(actual.TrimEnd('.')) ||
+                 actual == guardado.Replace(" - abrir nueva", string.Empty)))
+            {
+                lblJornada.Text = guardado;
+                pnlStatus.PerformLayout();
+            }
+
+            int anchoPanel = pnlStatus.ClientSize.Width;
+            int altoPanel = pnlStatus.ClientSize.Height;
+
+            // Grupo izquierdo en secuencia, sin posiciones fijas.
+            lblUsuario.Left = margen;
+            lblPerfil.Left = lblUsuario.Right + separacion;
+            lblJornada.Left = lblPerfil.Right + separacion;
+
+            // Notificaciones: a la derecha si cabe sin invadir a Jornada;
+            // si no, justo después de Jornada.
+            if (lblNotificaciones.Visible)
+            {
+                int izquierdaDerecha = anchoPanel - margen - lblNotificaciones.Width;
+                int minimoLibre = lblJornada.Right + separacion;
+                lblNotificaciones.Left = Math.Max(izquierdaDerecha, minimoLibre);
+            }
+
+            // Si Jornada aún se sale (o invade Notificaciones), abreviarla.
+            int limite = lblNotificaciones.Visible
+                ? lblNotificaciones.Left - separacion
+                : anchoPanel - margen;
+
+            if (lblJornada.Right > limite)
+            {
+                string completo = lblJornada.Text ?? string.Empty;
+                string abreviado = completo.Replace(" - abrir nueva", string.Empty);
+                if (abreviado != completo)
+                {
+                    lblJornada.Tag = completo;
+                    lblJornada.Text = abreviado;
+                    pnlStatus.PerformLayout();
+                    limite = lblNotificaciones.Visible
+                        ? lblNotificaciones.Left - separacion
+                        : anchoPanel - margen;
+                }
+            }
+
+            if (lblJornada.Right > limite)
+            {
+                lblJornada.Tag = lblJornada.Text;
+                lblJornada.Text = TruncarTexto(
+                    lblJornada, lblJornada.Text, limite - lblJornada.Left);
+                pnlStatus.PerformLayout();
+            }
+
+            // Centrado vertical (las 4 etiquetas usan fuente Tall).
+            foreach (Control c in new Control[] { lblUsuario, lblPerfil, lblJornada, lblNotificaciones })
+            {
+                c.Top = Math.Max(0, (altoPanel - c.Height) / 2);
+            }
+
+            pnlStatus.PerformLayout();
+        }
+
+        /// <summary>Acorta un texto con "..." hasta que quepa en el ancho dado.</summary>
+        private static string TruncarTexto(Control etiqueta, string texto, int anchoMaximo)
+        {
+            if (string.IsNullOrEmpty(texto) || anchoMaximo <= 0) return texto;
+            if (TextRenderer.MeasureText(texto, etiqueta.Font).Width <= anchoMaximo)
+                return texto;
+
+            while (texto.Length > 0 &&
+                   TextRenderer.MeasureText(texto + "...", etiqueta.Font).Width > anchoMaximo)
+            {
+                texto = texto.Substring(0, texto.Length - 1);
+            }
+
+            return texto.TrimEnd() + "...";
+        }
+
+        // =========================================================
         // IMPLEMENTACIÓN DE IPrincipalHost
         // =========================================================
 
@@ -124,11 +240,11 @@ namespace EtiquetaPro
 
         private void ConfigurarNotificaciones()
         {
-            lblNotificaciones.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            // Su posición la calcula AjustarBarraEstado (sin ancla a la derecha,
+            // porque eso la empalmaba con lblJornada al crecer el texto).
+            lblNotificaciones.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             lblNotificaciones.Cursor = Cursors.Hand;
-            lblNotificaciones.Click += lblNotificaciones_Click;
             lblJornada.Cursor = Cursors.Hand;
-            lblJornada.Click += lblJornada_Click;
             RefrescarNotificaciones();
         }
 
@@ -163,6 +279,7 @@ namespace EtiquetaPro
             if (resumen == null)
             {
                 lblNotificaciones.Text = "Notificaciones: --";
+                AjustarBarraEstado();
                 return;
             }
 
@@ -183,8 +300,8 @@ namespace EtiquetaPro
                 lblNotificaciones.UseCustomForeColor = false;
             }
 
-            // Mantiene la etiqueta pegada al borde derecho aunque cambie el texto
-            lblNotificaciones.Left = pnlStatus.ClientSize.Width - lblNotificaciones.Width - 12;
+            // Reacomoda toda la barra (Notificaciones a la derecha, sin empalmar).
+            AjustarBarraEstado();
         }
 
         /// <summary>Al hacer clic en el aviso se abre el formulario donde se atiende.</summary>
@@ -207,6 +324,7 @@ namespace EtiquetaPro
         public void ActualizarInsigniaNotificaciones(int pendientes)
         {
             lblNotificaciones.Text = "Notificaciones: " + pendientes;
+            AjustarBarraEstado();
         }
 
         public void RefrescarJornada()
@@ -245,12 +363,15 @@ namespace EtiquetaPro
                     _hayJornadaAbierta = false;
                     if (seCerro) AvisarJornadaTerminada();
                 }
+
+                AjustarBarraEstado();
             }
             catch (Exception ex)
             {
                 lblJornada.Text = "Jornada: Error";
                 lblJornada.UseCustomForeColor = false;
                 System.Diagnostics.Debug.WriteLine("Error al refrescar jornada: " + ex.Message);
+                AjustarBarraEstado();
             }
         }
 

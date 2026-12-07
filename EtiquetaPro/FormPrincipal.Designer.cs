@@ -362,6 +362,7 @@
             this.lblJornada.TabIndex = 2;
             this.lblJornada.Text = "Jornada: Sin abrir";
             this.lblJornada.UseCustomBackColor = true;
+            this.lblJornada.Click += new System.EventHandler(this.lblJornada_Click);
             // 
             // lblPerfil
             // 
