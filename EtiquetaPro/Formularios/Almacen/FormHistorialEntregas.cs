@@ -331,6 +331,7 @@ namespace EtiquetaPro.Formularios.Almacen
         e.numero_cajon,
         e.cantidad_kg,
         e.humedad,
+        e.aw,
         e.calidad_grupo,
 
         COALESCE(

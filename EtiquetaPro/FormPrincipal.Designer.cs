@@ -335,17 +335,18 @@
             this.pnlStatus.Controls.Add(this.lblPerfil);
             this.pnlStatus.Controls.Add(this.lblUsuario);
             this.pnlStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlStatus.Location = new System.Drawing.Point(220, 602);
+            this.pnlStatus.Location = new System.Drawing.Point(220, 589);
             this.pnlStatus.Name = "pnlStatus";
-            this.pnlStatus.Size = new System.Drawing.Size(763, 40);
+            this.pnlStatus.Size = new System.Drawing.Size(763, 53);
             this.pnlStatus.TabIndex = 1;
             // 
             // lblNotificaciones
             // 
             this.lblNotificaciones.AutoSize = true;
-            this.lblNotificaciones.Location = new System.Drawing.Point(650, 10);
+            this.lblNotificaciones.FontSize = MetroFramework.MetroLabelSize.Tall;
+            this.lblNotificaciones.Location = new System.Drawing.Point(618, 10);
             this.lblNotificaciones.Name = "lblNotificaciones";
-            this.lblNotificaciones.Size = new System.Drawing.Size(104, 19);
+            this.lblNotificaciones.Size = new System.Drawing.Size(136, 25);
             this.lblNotificaciones.TabIndex = 3;
             this.lblNotificaciones.Text = "Notificaciones: 0";
             this.lblNotificaciones.UseCustomBackColor = true;
@@ -354,9 +355,10 @@
             // lblJornada
             // 
             this.lblJornada.AutoSize = true;
+            this.lblJornada.FontSize = MetroFramework.MetroLabelSize.Tall;
             this.lblJornada.Location = new System.Drawing.Point(400, 10);
             this.lblJornada.Name = "lblJornada";
-            this.lblJornada.Size = new System.Drawing.Size(112, 19);
+            this.lblJornada.Size = new System.Drawing.Size(144, 25);
             this.lblJornada.TabIndex = 2;
             this.lblJornada.Text = "Jornada: Sin abrir";
             this.lblJornada.UseCustomBackColor = true;
@@ -364,9 +366,10 @@
             // lblPerfil
             // 
             this.lblPerfil.AutoSize = true;
+            this.lblPerfil.FontSize = MetroFramework.MetroLabelSize.Tall;
             this.lblPerfil.Location = new System.Drawing.Point(200, 10);
             this.lblPerfil.Name = "lblPerfil";
-            this.lblPerfil.Size = new System.Drawing.Size(63, 19);
+            this.lblPerfil.Size = new System.Drawing.Size(80, 25);
             this.lblPerfil.TabIndex = 1;
             this.lblPerfil.Text = "Perfil: ---";
             this.lblPerfil.UseCustomBackColor = true;
@@ -374,9 +377,10 @@
             // lblUsuario
             // 
             this.lblUsuario.AutoSize = true;
+            this.lblUsuario.FontSize = MetroFramework.MetroLabelSize.Tall;
             this.lblUsuario.Location = new System.Drawing.Point(10, 10);
             this.lblUsuario.Name = "lblUsuario";
-            this.lblUsuario.Size = new System.Drawing.Size(78, 19);
+            this.lblUsuario.Size = new System.Drawing.Size(100, 25);
             this.lblUsuario.TabIndex = 0;
             this.lblUsuario.Text = "Usuario: ---";
             this.lblUsuario.UseCustomBackColor = true;
@@ -388,7 +392,7 @@
             this.pnlContenido.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlContenido.Location = new System.Drawing.Point(220, 60);
             this.pnlContenido.Name = "pnlContenido";
-            this.pnlContenido.Size = new System.Drawing.Size(763, 542);
+            this.pnlContenido.Size = new System.Drawing.Size(763, 529);
             this.pnlContenido.TabIndex = 2;
             // 
             // FormPrincipal

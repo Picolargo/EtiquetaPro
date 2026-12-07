@@ -170,6 +170,7 @@ namespace EtiquetaPro.Formularios.Jornada
                         e.numero_cajon,
                         e.cantidad_kg,
                         e.humedad,
+                        e.aw,
                         e.calidad_grupo,
 
 COALESCE(
@@ -297,6 +298,7 @@ COALESCE(
                 "Cajón",
                 "Kg",
                 "Humedad",
+                "AW",
                 "Calidad",
                 "Jefe Turno",
                 "Coord. Calidad",
@@ -307,16 +309,17 @@ COALESCE(
             float[] proporciones =
             {
     0.03f, // #
-    0.10f, // Folio
-    0.10f, // Lote
+    0.095f, // Folio
+    0.095f, // Lote
     0.05f, // OP
-    0.05f, // Cajón
-    0.06f, // Kg
+    0.045f, // Cajón
+    0.055f, // Kg
     0.06f, // Humedad
-    0.17f, // Calidad: más espacio para los estados
+    0.05f, // AW
+    0.15f, // Calidad: más espacio para los estados
     0.11f, // Jefe Turno
     0.11f, // Coord. Calidad
-    0.16f  // Comentarios: más compacta
+    0.15f  // Comentarios: más compacta
 };
 
             DateTime fechaJornada = Convert.ToDateTime(
@@ -522,6 +525,7 @@ COALESCE(
                             TextoHoja(fila, "numero_cajon"),
                             NumeroHoja(fila, "cantidad_kg"),
                             NumeroHoja(fila, "humedad"),
+                            CampoAw.Formatear(CampoAw.DesdeBd(fila["aw"])),
                             TextoHoja(fila, "calidad_detalle"),
                             TextoHoja(fila, "jefe_turno_nombre"),
                             TextoHoja(fila, "coordinador_nombre"),
@@ -772,7 +776,7 @@ string grupoCalidad = null)
                     {
                         g.FillRectangle(fondoEncabezado, celda);
                     }
-                    else if (i == 7) // Columna Calidad.
+                    else if (i == 8) // Columna Calidad (se recorrió por AW).
                     {
                         // El texto muestra los estados; el grupo determina el color.
                         string calidad = (grupoCalidad ?? "")
@@ -816,11 +820,11 @@ string grupoCalidad = null)
                         celda.Width,
                         celda.Height);
 
-                    if (i == 0 || i == 4 || (!encabezado && i == 7))
+                    if (i == 0 || i == 4 || (!encabezado && i == 8))
                     {
                         formato.Alignment = StringAlignment.Center;
                     }
-                    else if (i == 5 || i == 6)
+                    else if (i == 5 || i == 6 || i == 7) // Kg, Humedad, AW
                     {
                         formato.Alignment = StringAlignment.Far;
                     }

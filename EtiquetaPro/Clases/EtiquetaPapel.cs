@@ -11,11 +11,12 @@ namespace EtiquetaPro
     public static class EtiquetaPapel
     {
         // Área que ocupa el dibujo original de la etiqueta (en centésimas de pulgada):
-        // empieza en (20, 20), mide 550 de ancho y 350 de alto (incluye la fila de firmas).
+        // empieza en (20, 20), mide 550 de ancho y 368 de alto (de y=20 a y=388,
+        // incluye la fila de firmas; debe coincididir con EtiquetaImpresion).
         private const float DisenoX = 20f;
         private const float DisenoY = 20f;
         private const float DisenoAncho = 550f;
-        private const float DisenoAlto = 350f;
+        private const float DisenoAlto = 368f;
 
         // Márgenes de la etiqueta dentro de la hoja (centésimas de pulgada)
         private const float MargenLateral = 60f;

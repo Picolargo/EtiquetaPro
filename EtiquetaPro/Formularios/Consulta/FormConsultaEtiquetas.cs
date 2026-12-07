@@ -3,9 +3,7 @@ using MetroFramework.Forms;
 using Npgsql;
 using System;
 using System.Data;
-using System.Drawing.Printing;// <-- PARA PrintDocument, PaperSize
 using System.Windows.Forms;
-using System.Drawing;          // <-- PARA Rectangle, Font, Color, Brushes
 
 namespace EtiquetaPro.Formularios.Consulta
 {
@@ -17,6 +15,7 @@ namespace EtiquetaPro.Formularios.Consulta
         {
             InitializeComponent();
             _db = new DatabaseHelper(); // Base etiquetapro
+            gridEtiquetas.CellFormatting += gridEtiquetas_CellFormatting;
         }
 
         private void FormConsultaEtiquetas_Load(object sender, EventArgs e)
@@ -32,6 +31,15 @@ namespace EtiquetaPro.Formularios.Consulta
             BuscarEtiquetas();
         }
 
+        // En la columna AW, NULL se muestra como "N/A".
+        private void gridEtiquetas_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.ColumnIndex < 0 || e.RowIndex < 0) return;
+            if (!string.Equals(gridEtiquetas.Columns[e.ColumnIndex].Name, "aw", StringComparison.OrdinalIgnoreCase)) return;
+            e.Value = CampoAw.Formatear(CampoAw.DesdeBd(e.Value));
+            e.FormattingApplied = true;
+        }
+
         private void BuscarEtiquetas()
         {
             try
@@ -39,7 +47,7 @@ namespace EtiquetaPro.Formularios.Consulta
                 // Consulta a la vista v_etiqueta_detalle
                 string query = @"SELECT 
                                     id_etiqueta, folio, estado_ciclo, lote_codigo, op_codigo, 
-                                    numero_cajon, cantidad_kg, humedad, calidad_codigos, 
+                                    numero_cajon, cantidad_kg, humedad, aw, calidad_codigos, 
                                     fecha_elaboracion, turno_nombre, jefe_turno_nombre, coordinador_nombre, comentarios
                                  FROM public.v_etiqueta_detalle
                                  WHERE 1=1 ";
@@ -83,6 +91,7 @@ namespace EtiquetaPro.Formularios.Consulta
                 if (gridEtiquetas.Columns.Contains("numero_cajon")) gridEtiquetas.Columns["numero_cajon"].HeaderText = "Cajón";
                 if (gridEtiquetas.Columns.Contains("cantidad_kg")) gridEtiquetas.Columns["cantidad_kg"].HeaderText = "Kg";
                 if (gridEtiquetas.Columns.Contains("humedad")) gridEtiquetas.Columns["humedad"].HeaderText = "Humedad";
+                if (gridEtiquetas.Columns.Contains("aw")) { gridEtiquetas.Columns["aw"].HeaderText = "AW"; gridEtiquetas.Columns["aw"].Width = 55; }
                 if (gridEtiquetas.Columns.Contains("calidad_codigos")) gridEtiquetas.Columns["calidad_codigos"].HeaderText = "Calidad";
                 if (gridEtiquetas.Columns.Contains("fecha_elaboracion")) gridEtiquetas.Columns["fecha_elaboracion"].HeaderText = "F. Elab.";
                 if (gridEtiquetas.Columns.Contains("turno_nombre")) gridEtiquetas.Columns["turno_nombre"].HeaderText = "Turno";
@@ -96,233 +105,28 @@ namespace EtiquetaPro.Formularios.Consulta
             }
         }
 
-        // --- LÓGICA DE IMPRESIÓN (Adaptada de FormCaptura) ---
-        private void ImprimirEtiquetaDesdeConsulta(string folio, string lote, string op, int cajon, decimal kg, decimal humedad, DateTime fecha, string jefe, string coord, string calidadCodigos, string comentarios)
+        // --- LOGICA DE IMPRESION (dibujo compartido con Captura y Correccion) ---
+        private void ImprimirEtiquetaDesdeConsulta(string folio, string lote, string op, int cajon, decimal kg, decimal humedad, decimal? aw, DateTime fecha, string turno, string jefe, string coord, string calidadCodigos, string comentarios)
         {
-            PrintDocument pd = new PrintDocument();
-            pd.DefaultPageSettings.PaperSize = new PaperSize("Etiqueta", 600, 450);
-            pd.DefaultPageSettings.Landscape = false;
-
-            pd.PrintPage += (s, ev) =>
+            var datos = new DatosEtiqueta
             {
-                Graphics g = ev.Graphics;
-                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-
-                // Fuentes
-                Font fontTitulo = new Font("Arial", 16, FontStyle.Bold);
-                Font fontTexto = new Font("Arial", 10, FontStyle.Regular);
-                Font fontTextoBold = new Font("Arial", 10, FontStyle.Bold);
-                Font fontCalidad = new Font("Arial", 12, FontStyle.Bold);
-                Brush brushNegro = Brushes.Black;
-                Brush brushBlanco = Brushes.White;
-                Pen penLinea = new Pen(Color.Black, 1);
-
-                // Formato para texto
-                StringFormat sfLeft = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter };
-                StringFormat sfCenter = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-
-                // Márgenes
-                float margenX = 20;
-                float margenY = 20;
-                float anchoTotal = 550;
-                float anchoDerecha = 120;
-                float anchoIzquierda = anchoTotal - anchoDerecha;
-
-                // --- ENCABEZADO (FOLIO) ---
-                Rectangle rectFolio = new Rectangle((int)(margenX + anchoIzquierda), (int)margenY, (int)anchoDerecha, 30);
-                g.DrawRectangle(penLinea, rectFolio);
-                g.DrawString("Folio: " + folio, fontTextoBold, Brushes.Red, rectFolio, sfCenter);
-
-                float y = margenY + 30;
-
-                // --- CUADRÍCULA ---
-                Rectangle rectLote = new Rectangle((int)margenX, (int)y, (int)anchoIzquierda, 50);
-                g.DrawRectangle(penLinea, rectLote);
-                g.DrawString("No. LOTE:  " + lote.ToUpper(), fontTitulo, brushNegro, rectLote, sfLeft);
-
-                Rectangle rectColor = new Rectangle((int)(margenX + anchoIzquierda), (int)y, (int)anchoDerecha, 150);
-                Color colorFondo = Color.White;
-                string textoCalidad = "";
-
-                // --- LÓGICA DE CALIDAD CORREGIDA ---
-                string calidadMayus = (calidadCodigos ?? "").ToUpper();
-
-                if (calidadMayus.Contains("APROBADO") || calidadMayus.Contains("VERDE"))
-                {
-                    colorFondo = Color.ForestGreen;
-                    textoCalidad = "APROBADO";
-                }
-                else if (calidadMayus.Contains("RECHAZO") || calidadMayus.Contains("ROJO"))
-                {
-                    colorFondo = Color.Firebrick;
-                    textoCalidad = "RECHAZO";
-                }
-                else
-                {
-                    colorFondo = Color.Khaki;
-                    System.Collections.Generic.List<string> estatus = new System.Collections.Generic.List<string>();
-
-                    // Separamos el texto por comas (por si vienen varios: "DETECTOR,INSPECCION,F.ESPEC")
-                    string[] partes = calidadMayus.Split(',');
-
-                    foreach (string parte in partes)
-                    {
-                        string p = parte.Trim(); // Quitamos espacios en blanco
-
-                        // Buscamos las variantes sin importar cómo estén escritas
-                        if (p.Contains("DETECTOR"))
-                            estatus.Add("DETECTOR");
-                        else if (p.Contains("INSP"))
-                            estatus.Add("INSPECCIÓN");
-                        else if (p.Contains("ESPEC") || p.Contains("F."))
-                            estatus.Add("F. ESPEC");
-                    }
-
-                    // Si por alguna razón la separación falla, mostramos el texto original
-                    textoCalidad = estatus.Count > 0 ? string.Join("\n", estatus) : calidadMayus;
-                }
-
-                g.FillRectangle(new SolidBrush(colorFondo), rectColor);
-                g.DrawRectangle(penLinea, rectColor);
-
-                Brush brushCalidad = (colorFondo == Color.ForestGreen || colorFondo == Color.Firebrick) ? brushBlanco : brushNegro;
-                StringFormat sfMultiLine = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-                g.DrawString(textoCalidad, fontCalidad, brushCalidad, rectColor, sfMultiLine);
-
-                y += 50;
-                float anchoCol1 = anchoIzquierda / 2;
-                float anchoCol2 = anchoIzquierda - anchoCol1;
-
-                // Fila 2: Producto, Cantidad
-                Rectangle rectProd = new Rectangle((int)margenX, (int)y, (int)anchoCol1, 40);
-                Rectangle rectCant = new Rectangle((int)(margenX + anchoCol1), (int)y, (int)anchoCol2, 40);
-                g.DrawRectangle(penLinea, rectProd);
-                g.DrawString("PRODUCTO:  " + op, fontTextoBold, brushNegro, rectProd, sfLeft);
-                g.DrawRectangle(penLinea, rectCant);
-                g.DrawString("CANTIDAD:  " + kg.ToString("0.00") + " Kg", fontTextoBold, brushNegro, rectCant, sfLeft);
-
-                y += 40;
-
-                // Fila 3: Cajón, Humedad
-                Rectangle rectCajon = new Rectangle((int)margenX, (int)y, (int)anchoCol1, 40);
-                Rectangle rectHum = new Rectangle((int)(margenX + anchoCol1), (int)y, (int)anchoCol2, 40);
-                g.DrawRectangle(penLinea, rectCajon);
-                g.DrawString("No. CAJÓN:  " + cajon.ToString(), fontTextoBold, brushNegro, rectCajon, sfLeft);
-                g.DrawRectangle(penLinea, rectHum);
-                // AQUI YA IMPRIME LA HUMEDAD REAL
-                g.DrawString("HUMEDAD:  " + humedad.ToString("0.00") + " %", fontTextoBold, brushNegro, rectHum, sfLeft);
-
-                y += 40;
-
-                // Fila 4: Fecha, Turno
-                Rectangle rectFecha = new Rectangle((int)margenX, (int)y, (int)anchoCol1, 40);
-                Rectangle rectTurno = new Rectangle((int)(margenX + anchoCol1), (int)y, (int)anchoCol2, 40);
-                g.DrawRectangle(penLinea, rectFecha);
-                g.DrawString("FECHA ELAB:  " + fecha.ToString("dd/MM/yyyy"), fontTextoBold, brushNegro, rectFecha, sfLeft);
-                g.DrawRectangle(penLinea, rectTurno);
-                g.DrawString("TURNO:  1", fontTextoBold, brushNegro, rectTurno, sfLeft);
-
-                y += 40;
-
-                // Fila 5: Jefe Turno, Coordinador
-                Rectangle rectJefe = new Rectangle((int)margenX, (int)y, (int)anchoCol1, 40);
-                Rectangle rectCoord = new Rectangle((int)(margenX + anchoCol1), (int)y, (int)anchoCol2, 40);
-                g.DrawRectangle(penLinea, rectJefe);
-                g.DrawString("JEFE TURNO:  " + jefe, fontTextoBold, brushNegro, rectJefe, sfLeft);
-                g.DrawRectangle(penLinea, rectCoord);
-                g.DrawString("COORDINADOR:  " + coord, fontTextoBold, brushNegro, rectCoord, sfLeft);
-
-                y += 40;
-
-                // Fila 6: Comentarios (Ahora sí muestra los comentarios reales)
-                Rectangle rectComentarios = new Rectangle((int)margenX, (int)y, (int)anchoIzquierda, 50);
-                g.DrawRectangle(penLinea, rectComentarios);
-                StringFormat sfTop = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Near, Trimming = StringTrimming.EllipsisCharacter };
-                g.DrawString("COMENTARIOS:  " + comentarios, fontTexto, brushNegro, rectComentarios, sfTop);
-
-                // Recuadro Blanco Derecha
-                float inicioBlancoY = margenY + 30 + 150;
-                float altoBlanco = y - inicioBlancoY;
-                Rectangle rectBlancoDerecha = new Rectangle((int)(margenX + anchoIzquierda), (int)inicioBlancoY, (int)anchoDerecha, (int)(altoBlanco + 50));
-                g.FillRectangle(brushBlanco, rectBlancoDerecha);
-                g.DrawRectangle(penLinea, rectBlancoDerecha);
-
-                // --- DIBUJO DE LA SECCIÓN INFERIOR (FIRMAS) ---
-                y += 60;
-
-                // Usamos el mismo estatus que aparece impreso en la etiqueta.
-                bool esRechazo = string.Equals(
-                    textoCalidad,
-                    "RECHAZO",
-                    StringComparison.OrdinalIgnoreCase);
-
-                string[] firmas = esRechazo
-                    ? new[]
-                    {
-        "ENTREGADO POR PRODUCCIÓN",
-        "VALIDADO POR CALIDAD",
-        "GERENTE OPERATIVO",
-        "ASEGURAMIENTO DE CALIDAD"
-                    }
-                    : new[]
-                    {
-        "ENTREGADO POR PRODUCCIÓN",
-        "VALIDADO POR CALIDAD"
-                    };
-
-                float anchoFirma = anchoTotal / firmas.Length;
-
-                using (var fuenteFirma = new Font("Arial", 7, FontStyle.Bold))
-                using (var formatoFirma = new StringFormat
-                {
-                    Alignment = StringAlignment.Center,
-                    LineAlignment = StringAlignment.Near
-                })
-                {
-                    for (int i = 0; i < firmas.Length; i++)
-                    {
-                        // Calcular los bordes evita huecos entre los recuadros.
-                        int izquierda = (int)(margenX + i * anchoFirma);
-                        int derecha = (int)(margenX + (i + 1) * anchoFirma);
-
-                        Rectangle rectFirma = new Rectangle(
-                            izquierda,
-                            (int)y,
-                            derecha - izquierda,
-                            50);
-
-                        g.DrawRectangle(penLinea, rectFirma);
-
-                        // En rechazo damos margen al título y permitimos
-                        // que se distribuya en varias líneas.
-                        RectangleF rectTextoFirma = esRechazo
-                            ? new RectangleF(
-                                rectFirma.X + 3,
-                                rectFirma.Y + 2,
-                                rectFirma.Width - 6,
-                                rectFirma.Height - 4)
-                            : new RectangleF(
-                                rectFirma.X,
-                                rectFirma.Y,
-                                rectFirma.Width,
-                                rectFirma.Height);
-
-                        g.DrawString(
-                            firmas[i],
-                            fuenteFirma,
-                            brushNegro,
-                            rectTextoFirma,
-                            formatoFirma);
-                    }
-                }
+                Folio = folio,
+                Lote = lote,
+                Producto = op,
+                Cantidad = kg,
+                Cajon = cajon,
+                Humedad = humedad,
+                Aw = aw,
+                FechaElaboracion = fecha,
+                Turno = string.IsNullOrWhiteSpace(turno) ? "1" : turno,
+                JefeTurno = jefe,
+                Coordinador = coord,
+                Comentarios = comentarios
             };
-
-            // Mostrar vista previa antes de imprimir
-            PrintPreviewDialog preview = new PrintPreviewDialog();
-            preview.Document = pd;
-            preview.ShowDialog();
+            datos.AsignarCalidadDesdeCodigos(calidadCodigos);
+            EtiquetaImpresion.MostrarVistaPrevia(datos);
         }
+
 
         private void btn_Reimprimir_Click(object sender, EventArgs e)
         {
@@ -338,6 +142,9 @@ namespace EtiquetaPro.Formularios.Consulta
             int cajon = Convert.ToInt32(row.Cells["numero_cajon"].Value);
             decimal kg = Convert.ToDecimal(row.Cells["cantidad_kg"].Value);
             decimal humedad = Convert.ToDecimal(row.Cells["humedad"].Value); // <-- Extrae la humedad
+            decimal? aw = gridEtiquetas.Columns.Contains("aw") ? CampoAw.DesdeBd(row.Cells["aw"].Value) : (decimal?)null;
+            string turno = gridEtiquetas.Columns.Contains("turno_nombre") && row.Cells["turno_nombre"].Value != null && row.Cells["turno_nombre"].Value != DBNull.Value
+                ? row.Cells["turno_nombre"].Value.ToString() : "1";
             string lote = row.Cells["lote_codigo"].Value.ToString();
             string op = row.Cells["op_codigo"].Value.ToString();
             string calidad = row.Cells["calidad_codigos"].Value.ToString();
@@ -355,7 +162,7 @@ namespace EtiquetaPro.Formularios.Consulta
             }
 
             // Mandar a imprimir
-            ImprimirEtiquetaDesdeConsulta(folio, lote, op, cajon, kg, humedad, fechaElab, jefe, coord, calidad, comentarios);
+            ImprimirEtiquetaDesdeConsulta(folio, lote, op, cajon, kg, humedad, aw, fechaElab, turno, jefe, coord, calidad, comentarios);
         }
 
         private void btn_Limpiar_Click(object sender, EventArgs e)
