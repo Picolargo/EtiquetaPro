@@ -607,17 +607,265 @@ namespace EtiquetaPro.Formularios.Administracion
 
         private void btn_delete_calidad_Click(object sender, EventArgs e)
         {
+            if (!Permisos.TienePermiso(
+                Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
 
+            if (gridCalidades.CurrentRow == null)
+            {
+                MessageBox.Show(
+                    this,
+                    "Selecciona la calidad que deseas borrar.",
+                    "Seleccionar calidad",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            int idCalidad = Convert.ToInt32(gridCalidades.CurrentRow.Cells["id_calidad"].Value);
+            string codigo = Convert.ToString(gridCalidades.CurrentRow.Cells["codigo"].Value);
+            string nombre = Convert.ToString(gridCalidades.CurrentRow.Cells["nombre"].Value);
+
+            if (MessageBox.Show(
+                this,
+                "¿Deseas borrar permanentemente la calidad " + codigo + " (" + nombre + ")?\n\n" +
+                "Esta acción no se puede deshacer. Si ya se usó en etiquetas capturadas, " +
+                "la base de datos no permitirá borrarla; en ese caso desactívala.",
+                "Confirmar eliminación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                const string query = @"
+            DELETE FROM public.calidad_estatus
+            WHERE id_calidad = @id;";
+
+                int afectados;
+
+                using (var conexion = new NpgsqlConnection(
+                    ConnectionProvider.CadenaEtiquetaPro()))
+                using (var comando = new NpgsqlCommand(query, conexion))
+                {
+                    comando.Parameters.AddWithValue("@id", idCalidad);
+
+                    conexion.Open();
+                    afectados = comando.ExecuteNonQuery();
+                }
+
+                MessageBox.Show(
+                    this,
+                    afectados == 1
+                        ? "Calidad eliminada correctamente."
+                        : "La calidad ya no existe. Se actualizará el catálogo.",
+                    "Catálogo de calidades",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                CargarCalidades();
+            }
+            catch (PostgresException ex)
+            {
+                MessageBox.Show(
+                    this,
+                    ex.SqlState == "23503"
+                        ? "No se puede borrar la calidad porque ya está relacionada con etiquetas capturadas. Desactívala en su lugar."
+                        : "Error al borrar la calidad:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "Error al borrar la calidad:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void btn_delete_devolucion_Click(object sender, EventArgs e)
         {
+            if (!Permisos.TienePermiso(
+                Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
 
+            if (gridMotivosDevolucion.CurrentRow == null)
+            {
+                MessageBox.Show(
+                    this,
+                    "Selecciona el motivo de devolución que deseas borrar.",
+                    "Seleccionar motivo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            int idMotivo = Convert.ToInt32(gridMotivosDevolucion.CurrentRow.Cells["id_motivo"].Value);
+            string codigo = Convert.ToString(gridMotivosDevolucion.CurrentRow.Cells["codigo"].Value);
+            string nombre = Convert.ToString(gridMotivosDevolucion.CurrentRow.Cells["nombre"].Value);
+
+            if (MessageBox.Show(
+                this,
+                "¿Deseas borrar permanentemente el motivo de devolución " + codigo + " (" + nombre + ")?\n\n" +
+                "Esta acción no se puede deshacer. Si ya se usó en devoluciones registradas, " +
+                "la base de datos no permitirá borrarlo; en ese caso desactívalo.",
+                "Confirmar eliminación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                const string query = @"
+            DELETE FROM public.motivo_devolucion
+            WHERE id_motivo = @id;";
+
+                int afectados;
+
+                using (var conexion = new NpgsqlConnection(
+                    ConnectionProvider.CadenaEtiquetaPro()))
+                using (var comando = new NpgsqlCommand(query, conexion))
+                {
+                    comando.Parameters.AddWithValue("@id", idMotivo);
+
+                    conexion.Open();
+                    afectados = comando.ExecuteNonQuery();
+                }
+
+                MessageBox.Show(
+                    this,
+                    afectados == 1
+                        ? "Motivo de devolución eliminado correctamente."
+                        : "El motivo ya no existe. Se actualizará el catálogo.",
+                    "Catálogo de motivos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                CargarMotivos();
+            }
+            catch (PostgresException ex)
+            {
+                MessageBox.Show(
+                    this,
+                    ex.SqlState == "23503"
+                        ? "No se puede borrar el motivo porque ya está relacionado con devoluciones registradas. Desactívalo en su lugar."
+                        : "Error al borrar el motivo de devolución:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "Error al borrar el motivo de devolución:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void btn_delete_reimpresion_Click(object sender, EventArgs e)
         {
+            if (!Permisos.TienePermiso(
+                Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
 
+            if (gridMotivosReimpresion.CurrentRow == null)
+            {
+                MessageBox.Show(
+                    this,
+                    "Selecciona el motivo de reimpresión que deseas borrar.",
+                    "Seleccionar motivo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            int idMotivo = Convert.ToInt32(gridMotivosReimpresion.CurrentRow.Cells["id_motivo"].Value);
+            string codigo = Convert.ToString(gridMotivosReimpresion.CurrentRow.Cells["codigo"].Value);
+            string nombre = Convert.ToString(gridMotivosReimpresion.CurrentRow.Cells["nombre"].Value);
+            bool esDefault = Convert.ToBoolean(gridMotivosReimpresion.CurrentRow.Cells["es_default"].Value);
+
+            string avisoDefault = esDefault
+                ? "\n\nActualmente es el motivo de reimpresión por defecto; al borrarlo ya no habrá un valor por defecto seleccionado."
+                : string.Empty;
+
+            if (MessageBox.Show(
+                this,
+                "¿Deseas borrar permanentemente el motivo de reimpresión " + codigo + " (" + nombre + ")?\n\n" +
+                "Esta acción no se puede deshacer. Si ya se usó en impresiones registradas, " +
+                "la base de datos no permitirá borrarlo; en ese caso desactívalo." + avisoDefault,
+                "Confirmar eliminación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                const string query = @"
+            DELETE FROM public.motivo_reimpresion
+            WHERE id_motivo = @id;";
+
+                int afectados;
+
+                using (var conexion = new NpgsqlConnection(
+                    ConnectionProvider.CadenaEtiquetaPro()))
+                using (var comando = new NpgsqlCommand(query, conexion))
+                {
+                    comando.Parameters.AddWithValue("@id", idMotivo);
+
+                    conexion.Open();
+                    afectados = comando.ExecuteNonQuery();
+                }
+
+                MessageBox.Show(
+                    this,
+                    afectados == 1
+                        ? "Motivo de reimpresión eliminado correctamente."
+                        : "El motivo ya no existe. Se actualizará el catálogo.",
+                    "Catálogo de motivos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                CargarMotivos();
+            }
+            catch (PostgresException ex)
+            {
+                MessageBox.Show(
+                    this,
+                    ex.SqlState == "23503"
+                        ? "No se puede borrar el motivo porque ya está relacionado con impresiones registradas. Desactívalo en su lugar."
+                        : "Error al borrar el motivo de reimpresión:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "Error al borrar el motivo de reimpresión:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void btn_delete_clave_Click(object sender, EventArgs e)
