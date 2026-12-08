@@ -461,6 +461,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Icono_EtiquetaPro_v2.ico" />
+    <None Include="Resources\logout_1828479.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

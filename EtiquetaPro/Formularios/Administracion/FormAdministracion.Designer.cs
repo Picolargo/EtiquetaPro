@@ -43,10 +43,13 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormAdministracion));
             this.tabControl = new MetroFramework.Controls.MetroTabControl();
             this.tabCalidades = new MetroFramework.Controls.MetroTabPage();
+            this.btn_delete_calidad = new Sunny.UI.UIButton();
             this.btn_ToggleCalidad = new Sunny.UI.UIButton();
             this.btn_AddCalidad = new Sunny.UI.UIButton();
             this.gridCalidades = new MetroFramework.Controls.MetroGrid();
             this.tabMotivos = new MetroFramework.Controls.MetroTabPage();
+            this.btn_delete_reimpresion = new Sunny.UI.UIButton();
+            this.btn_delete_devolucion = new Sunny.UI.UIButton();
             this.btn_AddReimpresion = new Sunny.UI.UIButton();
             this.btn_AddDevolucion = new Sunny.UI.UIButton();
             this.gridMotivosReimpresion = new MetroFramework.Controls.MetroGrid();
@@ -55,7 +58,6 @@
             this.lblTituloDevolucion = new MetroFramework.Controls.MetroLabel();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btndelete_clave = new Sunny.UI.UIButton();
             this.btnagregar_clave = new Sunny.UI.UIButton();
             this.lbl_titulo_claves = new MetroFramework.Controls.MetroLabel();
             this.grid_claves_desh = new MetroFramework.Controls.MetroGrid();
@@ -70,6 +72,7 @@
             this.chkSoloActivos = new MetroFramework.Controls.MetroCheckBox();
             this.txtBuscarUsuario = new MetroFramework.Controls.MetroTextBox();
             this.lblBuscarUsuario = new MetroFramework.Controls.MetroLabel();
+            this.btn_delete_clave = new Sunny.UI.UIButton();
             this.tabControl.SuspendLayout();
             this.tabCalidades.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridCalidades)).BeginInit();
@@ -92,13 +95,14 @@
             this.tabControl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControl.Location = new System.Drawing.Point(20, 60);
             this.tabControl.Name = "tabControl";
-            this.tabControl.SelectedIndex = 3;
+            this.tabControl.SelectedIndex = 2;
             this.tabControl.Size = new System.Drawing.Size(1169, 727);
             this.tabControl.TabIndex = 0;
             this.tabControl.UseSelectable = true;
             // 
             // tabCalidades
             // 
+            this.tabCalidades.Controls.Add(this.btn_delete_calidad);
             this.tabCalidades.Controls.Add(this.btn_ToggleCalidad);
             this.tabCalidades.Controls.Add(this.btn_AddCalidad);
             this.tabCalidades.Controls.Add(this.gridCalidades);
@@ -113,6 +117,31 @@
             this.tabCalidades.VerticalScrollbarBarColor = true;
             this.tabCalidades.VerticalScrollbarHighlightOnWheel = false;
             this.tabCalidades.VerticalScrollbarSize = 10;
+            // 
+            // btn_delete_calidad
+            // 
+            this.btn_delete_calidad.BackColor = System.Drawing.Color.White;
+            this.btn_delete_calidad.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_delete_calidad.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_calidad.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_calidad.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_delete_calidad.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(65)))), ((int)(((byte)(55)))));
+            this.btn_delete_calidad.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_calidad.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_calidad.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_delete_calidad.Location = new System.Drawing.Point(296, 14);
+            this.btn_delete_calidad.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_delete_calidad.Name = "btn_delete_calidad";
+            this.btn_delete_calidad.Radius = 0;
+            this.btn_delete_calidad.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_calidad.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_calidad.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_calidad.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_calidad.Size = new System.Drawing.Size(130, 30);
+            this.btn_delete_calidad.TabIndex = 35;
+            this.btn_delete_calidad.Text = "Borrar Calidad";
+            this.btn_delete_calidad.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_delete_calidad.Click += new System.EventHandler(this.btn_delete_calidad_Click);
             // 
             // btn_ToggleCalidad
             // 
@@ -194,7 +223,7 @@
             this.gridCalidades.EnableHeadersVisualStyles = false;
             this.gridCalidades.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.gridCalidades.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.gridCalidades.Location = new System.Drawing.Point(0, 257);
+            this.gridCalidades.Location = new System.Drawing.Point(0, 50);
             this.gridCalidades.Name = "gridCalidades";
             this.gridCalidades.ReadOnly = true;
             this.gridCalidades.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
@@ -209,12 +238,14 @@
             this.gridCalidades.RowHeadersVisible = false;
             this.gridCalidades.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.gridCalidades.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridCalidades.Size = new System.Drawing.Size(1161, 428);
+            this.gridCalidades.Size = new System.Drawing.Size(1161, 635);
             this.gridCalidades.TabIndex = 0;
             this.gridCalidades.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridCalidades_CellDoubleClick);
             // 
             // tabMotivos
             // 
+            this.tabMotivos.Controls.Add(this.btn_delete_reimpresion);
+            this.tabMotivos.Controls.Add(this.btn_delete_devolucion);
             this.tabMotivos.Controls.Add(this.btn_AddReimpresion);
             this.tabMotivos.Controls.Add(this.btn_AddDevolucion);
             this.tabMotivos.Controls.Add(this.gridMotivosReimpresion);
@@ -232,6 +263,56 @@
             this.tabMotivos.VerticalScrollbarBarColor = true;
             this.tabMotivos.VerticalScrollbarHighlightOnWheel = false;
             this.tabMotivos.VerticalScrollbarSize = 10;
+            // 
+            // btn_delete_reimpresion
+            // 
+            this.btn_delete_reimpresion.BackColor = System.Drawing.Color.White;
+            this.btn_delete_reimpresion.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_delete_reimpresion.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_reimpresion.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_reimpresion.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_delete_reimpresion.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(65)))), ((int)(((byte)(55)))));
+            this.btn_delete_reimpresion.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_reimpresion.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_reimpresion.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_delete_reimpresion.Location = new System.Drawing.Point(686, 240);
+            this.btn_delete_reimpresion.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_delete_reimpresion.Name = "btn_delete_reimpresion";
+            this.btn_delete_reimpresion.Radius = 0;
+            this.btn_delete_reimpresion.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_reimpresion.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_reimpresion.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_reimpresion.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_reimpresion.Size = new System.Drawing.Size(150, 24);
+            this.btn_delete_reimpresion.TabIndex = 37;
+            this.btn_delete_reimpresion.Text = "Borrar Reimpresion";
+            this.btn_delete_reimpresion.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_delete_reimpresion.Click += new System.EventHandler(this.btn_delete_reimpresion_Click);
+            // 
+            // btn_delete_devolucion
+            // 
+            this.btn_delete_devolucion.BackColor = System.Drawing.Color.White;
+            this.btn_delete_devolucion.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_delete_devolucion.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_devolucion.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_devolucion.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_delete_devolucion.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(65)))), ((int)(((byte)(55)))));
+            this.btn_delete_devolucion.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_devolucion.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_devolucion.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_delete_devolucion.Location = new System.Drawing.Point(686, 10);
+            this.btn_delete_devolucion.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_delete_devolucion.Name = "btn_delete_devolucion";
+            this.btn_delete_devolucion.Radius = 0;
+            this.btn_delete_devolucion.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_devolucion.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_devolucion.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_devolucion.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_devolucion.Size = new System.Drawing.Size(150, 24);
+            this.btn_delete_devolucion.TabIndex = 36;
+            this.btn_delete_devolucion.Text = "Borrar Devolución";
+            this.btn_delete_devolucion.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_delete_devolucion.Click += new System.EventHandler(this.btn_delete_devolucion_Click);
             // 
             // btn_AddReimpresion
             // 
@@ -411,7 +492,7 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.btndelete_clave);
+            this.panel1.Controls.Add(this.btn_delete_clave);
             this.panel1.Controls.Add(this.btnagregar_clave);
             this.panel1.Controls.Add(this.lbl_titulo_claves);
             this.panel1.Controls.Add(this.grid_claves_desh);
@@ -420,31 +501,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1161, 685);
             this.panel1.TabIndex = 31;
-            // 
-            // btndelete_clave
-            // 
-            this.btndelete_clave.BackColor = System.Drawing.Color.White;
-            this.btndelete_clave.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btndelete_clave.FillColor = System.Drawing.Color.DarkOrange;
-            this.btndelete_clave.FillColor2 = System.Drawing.Color.DarkOrange;
-            this.btndelete_clave.FillDisableColor = System.Drawing.Color.Gainsboro;
-            this.btndelete_clave.FillHoverColor = System.Drawing.Color.Orange;
-            this.btndelete_clave.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
-            this.btndelete_clave.FillSelectedColor = System.Drawing.Color.DarkOrange;
-            this.btndelete_clave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btndelete_clave.Location = new System.Drawing.Point(637, 25);
-            this.btndelete_clave.MinimumSize = new System.Drawing.Size(1, 1);
-            this.btndelete_clave.Name = "btndelete_clave";
-            this.btndelete_clave.Radius = 0;
-            this.btndelete_clave.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btndelete_clave.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btndelete_clave.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btndelete_clave.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btndelete_clave.Size = new System.Drawing.Size(126, 24);
-            this.btndelete_clave.TabIndex = 30;
-            this.btndelete_clave.Text = "- Borrar Clave";
-            this.btndelete_clave.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btndelete_clave.Click += new System.EventHandler(this.btndelete_clave_Click);
             // 
             // btnagregar_clave
             // 
@@ -793,6 +849,31 @@
             this.lblBuscarUsuario.TabIndex = 5;
             this.lblBuscarUsuario.Text = "Buscar";
             // 
+            // btn_delete_clave
+            // 
+            this.btn_delete_clave.BackColor = System.Drawing.Color.White;
+            this.btn_delete_clave.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_delete_clave.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_clave.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_clave.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_delete_clave.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(65)))), ((int)(((byte)(55)))));
+            this.btn_delete_clave.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_clave.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_delete_clave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_delete_clave.Location = new System.Drawing.Point(619, 25);
+            this.btn_delete_clave.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_delete_clave.Name = "btn_delete_clave";
+            this.btn_delete_clave.Radius = 0;
+            this.btn_delete_clave.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_clave.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_clave.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_clave.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(35)))), ((int)(((byte)(25)))));
+            this.btn_delete_clave.Size = new System.Drawing.Size(131, 24);
+            this.btn_delete_clave.TabIndex = 37;
+            this.btn_delete_clave.Text = "Borrar Clave";
+            this.btn_delete_clave.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_delete_clave.Click += new System.EventHandler(this.btn_delete_clave_Click);
+            // 
             // FormAdministracion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -836,12 +917,15 @@
         private Sunny.UI.UIButton btn_AddReimpresion;
         private Sunny.UI.UIButton btnagregar_clave;
         private System.Windows.Forms.Panel panel1;
-        private Sunny.UI.UIButton btndelete_clave;
         private Sunny.UI.UIButton btn_NuevoUsuario;
         private Sunny.UI.UIButton btn_EditarUsuario;
         private Sunny.UI.UIButton btn_PasswordUsuario;
         private Sunny.UI.UIButton btn_ActivarUsuario;
         private Sunny.UI.UIButton btn_EliminarUsuario;
         private MetroFramework.Controls.MetroLabel lblCompartidos;
+        private Sunny.UI.UIButton btn_delete_calidad;
+        private Sunny.UI.UIButton btn_delete_devolucion;
+        private Sunny.UI.UIButton btn_delete_reimpresion;
+        private Sunny.UI.UIButton btn_delete_clave;
     }
 }

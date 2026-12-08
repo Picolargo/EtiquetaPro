@@ -39,13 +39,13 @@
             this.btn_MenuCorrecciones = new Sunny.UI.UIButton();
             this.btn_MenuCaptura = new Sunny.UI.UIButton();
             this.btn_MenuJornada = new Sunny.UI.UIButton();
-            this.btn_cerrar_sesion = new Sunny.UI.UIButton();
             this.pnlStatus = new System.Windows.Forms.Panel();
             this.lblNotificaciones = new MetroFramework.Controls.MetroLabel();
             this.lblJornada = new MetroFramework.Controls.MetroLabel();
             this.lblPerfil = new MetroFramework.Controls.MetroLabel();
             this.lblUsuario = new MetroFramework.Controls.MetroLabel();
             this.pnlContenido = new System.Windows.Forms.Panel();
+            this.btn_cerrar_sesion = new Sunny.UI.UIButton();
             this.pnlMenu.SuspendLayout();
             this.pnlStatus.SuspendLayout();
             this.SuspendLayout();
@@ -303,31 +303,6 @@
             this.btn_MenuJornada.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btn_MenuJornada.Click += new System.EventHandler(this.btn_MenuJornada_Click);
             // 
-            // btn_cerrar_sesion
-            // 
-            this.btn_cerrar_sesion.BackColor = System.Drawing.Color.White;
-            this.btn_cerrar_sesion.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btn_cerrar_sesion.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btn_cerrar_sesion.FillColor = System.Drawing.Color.DarkOrange;
-            this.btn_cerrar_sesion.FillColor2 = System.Drawing.Color.DarkOrange;
-            this.btn_cerrar_sesion.FillDisableColor = System.Drawing.Color.Gainsboro;
-            this.btn_cerrar_sesion.FillHoverColor = System.Drawing.Color.Orange;
-            this.btn_cerrar_sesion.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
-            this.btn_cerrar_sesion.FillSelectedColor = System.Drawing.Color.DarkOrange;
-            this.btn_cerrar_sesion.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btn_cerrar_sesion.Location = new System.Drawing.Point(0, 0);
-            this.btn_cerrar_sesion.MinimumSize = new System.Drawing.Size(1, 1);
-            this.btn_cerrar_sesion.Name = "btn_cerrar_sesion";
-            this.btn_cerrar_sesion.Radius = 0;
-            this.btn_cerrar_sesion.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_cerrar_sesion.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_cerrar_sesion.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_cerrar_sesion.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
-            this.btn_cerrar_sesion.Size = new System.Drawing.Size(200, 35);
-            this.btn_cerrar_sesion.TabIndex = 3;
-            this.btn_cerrar_sesion.Text = "Cerrar Sesión";
-            this.btn_cerrar_sesion.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            // 
             // pnlStatus
             // 
             this.pnlStatus.BackColor = System.Drawing.Color.Transparent;
@@ -396,6 +371,32 @@
             this.pnlContenido.Name = "pnlContenido";
             this.pnlContenido.Size = new System.Drawing.Size(763, 529);
             this.pnlContenido.TabIndex = 2;
+            // 
+            // btn_cerrar_sesion
+            // 
+            this.btn_cerrar_sesion.BackColor = System.Drawing.Color.White;
+            this.btn_cerrar_sesion.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.btn_cerrar_sesion.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_cerrar_sesion.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btn_cerrar_sesion.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(40)))), ((int)(((byte)(30)))));
+            this.btn_cerrar_sesion.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(40)))), ((int)(((byte)(30)))));
+            this.btn_cerrar_sesion.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_cerrar_sesion.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(50)))), ((int)(((byte)(40)))));
+            this.btn_cerrar_sesion.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(30)))), ((int)(((byte)(20)))));
+            this.btn_cerrar_sesion.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(40)))), ((int)(((byte)(30)))));
+            this.btn_cerrar_sesion.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_cerrar_sesion.Location = new System.Drawing.Point(0, 0);
+            this.btn_cerrar_sesion.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_cerrar_sesion.Name = "btn_cerrar_sesion";
+            this.btn_cerrar_sesion.Radius = 0;
+            this.btn_cerrar_sesion.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(30)))), ((int)(((byte)(20)))));
+            this.btn_cerrar_sesion.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(30)))), ((int)(((byte)(20)))));
+            this.btn_cerrar_sesion.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(30)))), ((int)(((byte)(20)))));
+            this.btn_cerrar_sesion.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(30)))), ((int)(((byte)(20)))));
+            this.btn_cerrar_sesion.Size = new System.Drawing.Size(200, 35);
+            this.btn_cerrar_sesion.TabIndex = 3;
+            this.btn_cerrar_sesion.Text = "Cerrar Sesión";
+            this.btn_cerrar_sesion.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             // 
             // FormPrincipal
             // 

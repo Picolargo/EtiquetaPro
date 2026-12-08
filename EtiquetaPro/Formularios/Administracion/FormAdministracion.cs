@@ -462,94 +462,6 @@ namespace EtiquetaPro.Formularios.Administracion
                     CargarClavesProducto();
             }
         }
-
-        private void btndelete_clave_Click(object sender, EventArgs e)
-        {
-            if (!Permisos.TienePermiso(
-               Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
-                return;
-
-            if (grid_claves_desh.SelectedRows.Count == 0)
-            {
-                MessageBox.Show(
-                    this,
-                    "Selecciona la clave que deseas borrar.",
-                    "Seleccionar clave",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                return;
-            }
-
-            var fila = grid_claves_desh.SelectedRows[0];
-            string clave = Convert.ToString(fila.Cells["clave"].Value);
-            string producto = Convert.ToString(fila.Cells["producto"].Value);
-
-            if (MessageBox.Show(
-                this,
-                "¿Deseas borrar la clave " + clave + " (" + producto + ")?\n\n" +
-                "Los lotes existentes no se modificarán, pero esta clave " +
-                "dejará de aceptarse al guardar capturas o correcciones.\n\n" +
-                "También puedes desactivarla desde la ventana de edición.",
-                "Confirmar eliminación",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
-            {
-                return;
-            }
-
-            try
-            {
-                const string query = @"
-            DELETE FROM public.cat_claves_producto_lote
-            WHERE clave = @clave;";
-
-                int afectados;
-
-                using (var conexion = new NpgsqlConnection(
-                    ConnectionProvider.CadenaEtiquetaPro()))
-                using (var comando = new NpgsqlCommand(query, conexion))
-                {
-                    comando.Parameters.AddWithValue("@clave", clave);
-
-                    conexion.Open();
-                    afectados = comando.ExecuteNonQuery();
-                }
-
-                MessageBox.Show(
-                    this,
-                    afectados == 1
-                        ? "Clave eliminada correctamente."
-                        : "La clave ya no existe. Se actualizará el catálogo.",
-                    "Catálogo de claves",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                CargarClavesProducto();
-            }
-            catch (PostgresException ex)
-            {
-                MessageBox.Show(
-                    this,
-                    ex.SqlState == "23503"
-                        ? "No se puede borrar la clave porque tiene registros relacionados."
-                        : "Error al borrar la clave:\n\n" + ex.Message,
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    this,
-                    "Error al borrar la clave:\n\n" + ex.Message,
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
-        }
-
         private void btn_NuevoUsuario_Click(object sender, EventArgs e)
         {
             if (!TieneAccesoUsuarios()) return;
@@ -690,6 +602,108 @@ namespace EtiquetaPro.Formularios.Administracion
             catch (Exception ex)
             {
                 MessageBox.Show(this, ex.Message, "No se pudo eliminar", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btn_delete_calidad_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btn_delete_devolucion_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btn_delete_reimpresion_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btn_delete_clave_Click(object sender, EventArgs e)
+        {
+            if (!Permisos.TienePermiso(
+              Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
+
+            if (grid_claves_desh.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(
+                    this,
+                    "Selecciona la clave que deseas borrar.",
+                    "Seleccionar clave",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            var fila = grid_claves_desh.SelectedRows[0];
+            string clave = Convert.ToString(fila.Cells["clave"].Value);
+            string producto = Convert.ToString(fila.Cells["producto"].Value);
+
+            if (MessageBox.Show(
+                this,
+                "¿Deseas borrar la clave " + clave + " (" + producto + ")?\n\n" +
+                "Los lotes existentes no se modificarán, pero esta clave " +
+                "dejará de aceptarse al guardar capturas o correcciones.\n\n" +
+                "También puedes desactivarla desde la ventana de edición.",
+                "Confirmar eliminación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                const string query = @"
+            DELETE FROM public.cat_claves_producto_lote
+            WHERE clave = @clave;";
+
+                int afectados;
+
+                using (var conexion = new NpgsqlConnection(
+                    ConnectionProvider.CadenaEtiquetaPro()))
+                using (var comando = new NpgsqlCommand(query, conexion))
+                {
+                    comando.Parameters.AddWithValue("@clave", clave);
+
+                    conexion.Open();
+                    afectados = comando.ExecuteNonQuery();
+                }
+
+                MessageBox.Show(
+                    this,
+                    afectados == 1
+                        ? "Clave eliminada correctamente."
+                        : "La clave ya no existe. Se actualizará el catálogo.",
+                    "Catálogo de claves",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                CargarClavesProducto();
+            }
+            catch (PostgresException ex)
+            {
+                MessageBox.Show(
+                    this,
+                    ex.SqlState == "23503"
+                        ? "No se puede borrar la clave porque tiene registros relacionados."
+                        : "Error al borrar la clave:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "Error al borrar la clave:\n\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
     }
