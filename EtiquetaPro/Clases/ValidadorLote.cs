@@ -13,7 +13,7 @@ namespace EtiquetaPro.Infraestructura
 
         private static readonly Regex FormatoDeshidratado = new Regex(
             @"\A(?<proveedor>[A-Z]{4})(?<anio>[0-9]{2})" +
-            @"(?<dia>[0-9]{3})/(?<consecutivo>[0-9]{2})" +
+            @"(?<dia>[0-9]{3})/(?<consecutivo>[0-9]{2,3})" +
             @"(?<clave>[A-Z]{3,4})\z");
 
         public static bool Validar(
@@ -49,9 +49,9 @@ namespace EtiquetaPro.Infraestructura
                     "Ejemplo: LOT2632817130\n\n" +
                     "Producto deshidratado:\n" +
                     "Proveedor (4 letras) + año (2) + " +
-                    "día juliano (3) + / + consecutivo (2) + " +
+                    "día juliano (3) + / + consecutivo (2 o 3) + " +
                     "clave (3 o 4 letras).\n" +
-                    "Ejemplo: OSER26335/21CUES\n\n" +
+                    "Ejemplo: OSER26335/21CUES o OSER26335/211CUES\n\n" +
                     "No uses espacios dentro del lote.";
 
                 return false;

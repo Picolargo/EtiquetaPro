@@ -71,6 +71,8 @@
             this.btn_Guardar = new Sunny.UI.UIButton();
             this.txtAW = new MetroFramework.Controls.MetroTextBox();
             this.lblAW = new MetroFramework.Controls.MetroLabel();
+            this.cmbSemaforo = new MetroFramework.Controls.MetroComboBox();
+            this.lblSemaforo = new MetroFramework.Controls.MetroLabel();
             ((System.ComponentModel.ISupportInitialize)(this.numCajon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numKg)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numHumedad)).BeginInit();
@@ -483,9 +485,33 @@
             this.lblAW.TabIndex = 26;
             this.lblAW.Text = "AW:";
             // 
+            // cmbSemaforo
+            // 
+            this.cmbSemaforo.FormattingEnabled = true;
+            this.cmbSemaforo.ItemHeight = 23;
+            this.cmbSemaforo.Items.AddRange(new object[] {
+            "VERDE",
+            "ROJO"});
+            this.cmbSemaforo.Location = new System.Drawing.Point(522, 270);
+            this.cmbSemaforo.Name = "cmbSemaforo";
+            this.cmbSemaforo.Size = new System.Drawing.Size(200, 29);
+            this.cmbSemaforo.TabIndex = 40;
+            this.cmbSemaforo.UseSelectable = true;
+            // 
+            // lblSemaforo
+            // 
+            this.lblSemaforo.AutoSize = true;
+            this.lblSemaforo.Location = new System.Drawing.Point(348, 270);
+            this.lblSemaforo.Name = "lblSemaforo";
+            this.lblSemaforo.Size = new System.Drawing.Size(70, 19);
+            this.lblSemaforo.TabIndex = 39;
+            this.lblSemaforo.Text = "Semaforo:";
+            // 
             // FormCaptura
             // 
             this.ClientSize = new System.Drawing.Size(900, 500);
+            this.Controls.Add(this.cmbSemaforo);
+            this.Controls.Add(this.lblSemaforo);
             this.Controls.Add(this.txtAW);
             this.Controls.Add(this.lblAW);
             this.Controls.Add(this.btn_Guardar);
@@ -534,5 +560,7 @@
         private Sunny.UI.UIButton btn_Guardar;
         private MetroFramework.Controls.MetroTextBox txtAW;
         private MetroFramework.Controls.MetroLabel lblAW;
+        private MetroFramework.Controls.MetroComboBox cmbSemaforo;
+        private MetroFramework.Controls.MetroLabel lblSemaforo;
     }
 }

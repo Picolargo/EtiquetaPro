@@ -85,6 +85,8 @@
             this.btn_Cancelar = new Sunny.UI.UIButton();
             this.txtAW = new MetroFramework.Controls.MetroTextBox();
             this.lblAW = new MetroFramework.Controls.MetroLabel();
+            this.cmbSemaforo = new MetroFramework.Controls.MetroComboBox();
+            this.lblSemaforo = new MetroFramework.Controls.MetroLabel();
             ((System.ComponentModel.ISupportInitialize)(this.numCajon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numKg)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numHumedad)).BeginInit();
@@ -349,7 +351,7 @@
             // lblComentarios
             // 
             this.lblComentarios.AutoSize = true;
-            this.lblComentarios.Location = new System.Drawing.Point(20, 330);
+            this.lblComentarios.Location = new System.Drawing.Point(20, 340);
             this.lblComentarios.Name = "lblComentarios";
             this.lblComentarios.Size = new System.Drawing.Size(104, 19);
             this.lblComentarios.TabIndex = 19;
@@ -370,7 +372,7 @@
             this.txtComentarios.CustomButton.UseSelectable = true;
             this.txtComentarios.CustomButton.Visible = false;
             this.txtComentarios.Lines = new string[0];
-            this.txtComentarios.Location = new System.Drawing.Point(20, 360);
+            this.txtComentarios.Location = new System.Drawing.Point(20, 370);
             this.txtComentarios.MaxLength = 32767;
             this.txtComentarios.Multiline = true;
             this.txtComentarios.Name = "txtComentarios";
@@ -459,7 +461,7 @@
             // 
             this.lblMotivoCorreccion.AutoSize = true;
             this.lblMotivoCorreccion.FontWeight = MetroFramework.MetroLabelWeight.Bold;
-            this.lblMotivoCorreccion.Location = new System.Drawing.Point(20, 420);
+            this.lblMotivoCorreccion.Location = new System.Drawing.Point(20, 430);
             this.lblMotivoCorreccion.Name = "lblMotivoCorreccion";
             this.lblMotivoCorreccion.Size = new System.Drawing.Size(203, 19);
             this.lblMotivoCorreccion.TabIndex = 22;
@@ -469,7 +471,7 @@
             // 
             this.lblObligatorio.AutoSize = true;
             this.lblObligatorio.ForeColor = System.Drawing.Color.Red;
-            this.lblObligatorio.Location = new System.Drawing.Point(229, 420);
+            this.lblObligatorio.Location = new System.Drawing.Point(229, 430);
             this.lblObligatorio.Name = "lblObligatorio";
             this.lblObligatorio.Size = new System.Drawing.Size(85, 19);
             this.lblObligatorio.TabIndex = 23;
@@ -490,7 +492,7 @@
             this.txtMotivoCorreccion.CustomButton.UseSelectable = true;
             this.txtMotivoCorreccion.CustomButton.Visible = false;
             this.txtMotivoCorreccion.Lines = new string[0];
-            this.txtMotivoCorreccion.Location = new System.Drawing.Point(20, 445);
+            this.txtMotivoCorreccion.Location = new System.Drawing.Point(20, 455);
             this.txtMotivoCorreccion.MaxLength = 32767;
             this.txtMotivoCorreccion.Multiline = true;
             this.txtMotivoCorreccion.Name = "txtMotivoCorreccion";
@@ -597,9 +599,33 @@
             this.lblAW.TabIndex = 33;
             this.lblAW.Text = "AW:";
             // 
+            // cmbSemaforo
+            // 
+            this.cmbSemaforo.FormattingEnabled = true;
+            this.cmbSemaforo.ItemHeight = 23;
+            this.cmbSemaforo.Items.AddRange(new object[] {
+            "VERDE",
+            "ROJO"});
+            this.cmbSemaforo.Location = new System.Drawing.Point(522, 326);
+            this.cmbSemaforo.Name = "cmbSemaforo";
+            this.cmbSemaforo.Size = new System.Drawing.Size(200, 29);
+            this.cmbSemaforo.TabIndex = 38;
+            this.cmbSemaforo.UseSelectable = true;
+            // 
+            // lblSemaforo
+            // 
+            this.lblSemaforo.AutoSize = true;
+            this.lblSemaforo.Location = new System.Drawing.Point(348, 326);
+            this.lblSemaforo.Name = "lblSemaforo";
+            this.lblSemaforo.Size = new System.Drawing.Size(70, 19);
+            this.lblSemaforo.TabIndex = 37;
+            this.lblSemaforo.Text = "Semaforo:";
+            // 
             // FormCorreccionEtiqueta
             // 
             this.ClientSize = new System.Drawing.Size(900, 580);
+            this.Controls.Add(this.cmbSemaforo);
+            this.Controls.Add(this.lblSemaforo);
             this.Controls.Add(this.txtAW);
             this.Controls.Add(this.lblAW);
             this.Controls.Add(this.btn_Cancelar);
@@ -653,5 +679,7 @@
         private Sunny.UI.UIButton btn_Cancelar;
         private MetroFramework.Controls.MetroTextBox txtAW;
         private MetroFramework.Controls.MetroLabel lblAW;
+        private MetroFramework.Controls.MetroComboBox cmbSemaforo;
+        private MetroFramework.Controls.MetroLabel lblSemaforo;
     }
 }
