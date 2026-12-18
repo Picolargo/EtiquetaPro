@@ -190,43 +190,57 @@ namespace EtiquetaPro.Formularios.Administracion
 
             try
             {
-                string query = _opOriginal == null
-                    ? @"INSERT INTO public.cat_op_semaforo
-                            (op_codigo, requiere_semaforo)
-                        VALUES
-                            (@op, @requiere)
-                        ON CONFLICT (op_codigo)
-                        DO UPDATE SET requiere_semaforo = EXCLUDED.requiere_semaforo;"
-                    : @"UPDATE public.cat_op_semaforo
-                        SET op_codigo = @op,
-                            requiere_semaforo = @requiere
-                        WHERE op_codigo = @original;";
+                // Upsert: funciona igual para una OP nueva, para una que ya
+                // tiene configuración y para una que solo viene de Reporteo
+                // (todavía sin fila en el catálogo, editada desde el grid).
+                const string query = @"
+                    INSERT INTO public.cat_op_semaforo
+                        (op_codigo, requiere_semaforo)
+                    VALUES
+                        (@op, @requiere)
+                    ON CONFLICT (op_codigo)
+                    DO UPDATE SET requiere_semaforo = EXCLUDED.requiere_semaforo;";
 
                 int afectados;
 
                 using (var conexion = new NpgsqlConnection(
                     ConnectionProvider.CadenaEtiquetaPro()))
-                using (var comando = new NpgsqlCommand(query, conexion))
                 {
-                    comando.Parameters.AddWithValue("@op", op);
-                    comando.Parameters.AddWithValue("@requiere", requiere);
-
-                    if (_opOriginal != null)
-                    {
-                        comando.Parameters.AddWithValue(
-                            "@original", _opOriginal);
-                    }
-
                     conexion.Open();
-                    afectados = comando.ExecuteNonQuery();
+
+                    using (var transaccion = conexion.BeginTransaction())
+                    using (var comando = new NpgsqlCommand(query, conexion, transaccion))
+                    {
+                        comando.Parameters.AddWithValue("@op", op);
+                        comando.Parameters.AddWithValue("@requiere", requiere);
+
+                        afectados = comando.ExecuteNonQuery();
+
+                        // Si se renombró la OP, se quita la fila anterior.
+                        if (afectados == 1 && _opOriginal != null &&
+                            !string.Equals(_opOriginal.Trim(), op, StringComparison.OrdinalIgnoreCase))
+                        {
+                            using (var comandoBorrar = new NpgsqlCommand(@"
+                                DELETE FROM public.cat_op_semaforo
+                                WHERE UPPER(op_codigo) = UPPER(@original);",
+                                conexion, transaccion))
+                            {
+                                comandoBorrar.Parameters.AddWithValue(
+                                    "@original", _opOriginal);
+                                comandoBorrar.ExecuteNonQuery();
+                            }
+                        }
+
+                        transaccion.Commit();
+                    }
                 }
 
                 if (afectados != 1)
                 {
                     MessageBox.Show(
                         this,
-                        "La OP ya no existe en el catálogo. Cierra esta ventana " +
-                        "y vuelve a consultar el catálogo.",
+                        "No se pudo guardar la OP en el catálogo. " +
+                        "Cierra esta ventana y vuelve a consultar el catálogo.",
                         "Registro no disponible",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
