@@ -70,7 +70,7 @@ namespace EtiquetaPro.Servicios
         {
             var sql = new StringBuilder(@"
                 SELECT v.fecha_operativa, v.turno_nombre, v.op_codigo, v.lote_codigo,
-                       v.numero_cajon, v.humedad, v.folio
+                       v.numero_cajon, v.humedad, v.aw, v.folio
                 FROM public.v_etiqueta_detalle AS v");
             var p = new List<NpgsqlParameter>();
             Filtros(sql, p, desde, hasta, idTurno, texto, false);

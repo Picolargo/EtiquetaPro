@@ -24,6 +24,8 @@
         private MetroFramework.Controls.MetroComboBox cmbJefeTurno;
         private MetroFramework.Controls.MetroLabel lblCoord;
         private MetroFramework.Controls.MetroComboBox cmbCoordinador;
+        private MetroFramework.Controls.MetroLabel lblSupervisor;
+        private MetroFramework.Controls.MetroTextBox txtSupervisor;
         private MetroFramework.Controls.MetroLabel lblComentarios;
         private MetroFramework.Controls.MetroTextBox txtComentarios;
 
@@ -66,6 +68,8 @@
             this.cmbJefeTurno = new MetroFramework.Controls.MetroComboBox();
             this.lblCoord = new MetroFramework.Controls.MetroLabel();
             this.cmbCoordinador = new MetroFramework.Controls.MetroComboBox();
+            this.lblSupervisor = new MetroFramework.Controls.MetroLabel();
+            this.txtSupervisor = new MetroFramework.Controls.MetroTextBox();
             this.lblComentarios = new MetroFramework.Controls.MetroLabel();
             this.txtComentarios = new MetroFramework.Controls.MetroTextBox();
             this.grpCalidad = new System.Windows.Forms.GroupBox();
@@ -287,9 +291,9 @@
             this.lblCoord.AutoSize = true;
             this.lblCoord.Location = new System.Drawing.Point(348, 210);
             this.lblCoord.Name = "lblCoord";
-            this.lblCoord.Size = new System.Drawing.Size(168, 19);
+            this.lblCoord.Size = new System.Drawing.Size(159, 19);
             this.lblCoord.TabIndex = 17;
-            this.lblCoord.Text = "COORDINADOR CALIDAD:";
+            this.lblCoord.Text = "INSPECTOR DE CALIDAD:";
             // 
             // cmbCoordinador
             // 
@@ -300,6 +304,47 @@
             this.cmbCoordinador.Size = new System.Drawing.Size(200, 29);
             this.cmbCoordinador.TabIndex = 18;
             this.cmbCoordinador.UseSelectable = true;
+            // 
+            // lblSupervisor
+            // 
+            this.lblSupervisor.AutoSize = true;
+            this.lblSupervisor.Location = new System.Drawing.Point(348, 290);
+            this.lblSupervisor.Name = "lblSupervisor";
+            this.lblSupervisor.Size = new System.Drawing.Size(88, 19);
+            this.lblSupervisor.TabIndex = 35;
+            this.lblSupervisor.Text = "SUPERVISOR:";
+            // 
+            // txtSupervisor
+            // 
+            // 
+            // 
+            // 
+            this.txtSupervisor.CustomButton.Image = null;
+            this.txtSupervisor.CustomButton.Location = new System.Drawing.Point(178, 1);
+            this.txtSupervisor.CustomButton.Name = "";
+            this.txtSupervisor.CustomButton.Size = new System.Drawing.Size(21, 21);
+            this.txtSupervisor.CustomButton.Style = MetroFramework.MetroColorStyle.Blue;
+            this.txtSupervisor.CustomButton.TabIndex = 1;
+            this.txtSupervisor.CustomButton.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.txtSupervisor.CustomButton.UseSelectable = true;
+            this.txtSupervisor.CustomButton.Visible = false;
+            this.txtSupervisor.Lines = new string[0];
+            this.txtSupervisor.Location = new System.Drawing.Point(522, 290);
+            this.txtSupervisor.MaxLength = 32767;
+            this.txtSupervisor.Name = "txtSupervisor";
+            this.txtSupervisor.PasswordChar = '\0';
+            this.txtSupervisor.ReadOnly = true;
+            this.txtSupervisor.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            this.txtSupervisor.SelectedText = "";
+            this.txtSupervisor.SelectionLength = 0;
+            this.txtSupervisor.SelectionStart = 0;
+            this.txtSupervisor.ShortcutsEnabled = true;
+            this.txtSupervisor.Size = new System.Drawing.Size(200, 23);
+            this.txtSupervisor.TabIndex = 36;
+            this.txtSupervisor.TabStop = false;
+            this.txtSupervisor.UseSelectable = true;
+            this.txtSupervisor.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
+            this.txtSupervisor.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             // 
             // lblComentarios
             // 
@@ -565,6 +610,8 @@
             this.Controls.Add(this.grpCalidad);
             this.Controls.Add(this.txtComentarios);
             this.Controls.Add(this.lblComentarios);
+            this.Controls.Add(this.txtSupervisor);
+            this.Controls.Add(this.lblSupervisor);
             this.Controls.Add(this.cmbCoordinador);
             this.Controls.Add(this.lblCoord);
             this.Controls.Add(this.cmbJefeTurno);

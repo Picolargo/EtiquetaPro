@@ -17,6 +17,7 @@ namespace EtiquetaPro.Formularios.Captura
         private Panel pnlDetalleOP;
         private RichTextBox txtDetalleOP;
         private int _solicitudDetalleOP;
+        private bool _validandoCajonYaCapturado;
         private string _loteReferencia = "";
         public FormCaptura()
         {
@@ -341,7 +342,9 @@ namespace EtiquetaPro.Formularios.Captura
                 FechaElaboracion = dtpFechaElaboracion.Value,
                 Turno = "1",
                 JefeTurno = cmbJefeTurno.Text,
-                Coordinador = cmbCoordinador.Text,
+                InspectorCalidad = cmbCoordinador.Text,
+                // Solo el usuario que ingresó con nivel SUPERVISOR (vacío en otro perfil).
+                Supervisor = EtiquetaImpresion.SupervisorDeSesion(),
                 Comentarios = txtComentarios.Text
             };
             datos.AsignarCalidad(chkVerde.Checked, chkRechazo.Checked, chkDetector.Checked, chkInsp.Checked, chkFEspec.Checked);
@@ -471,6 +474,121 @@ namespace EtiquetaPro.Formularios.Captura
         private void txtLote_Leave(object sender, EventArgs e)
         {
             RevisarCambioDeLote();
+            CajonYaCapturadoAvisar();
+        }
+
+        private void numCajon_Leave(object sender, EventArgs e)
+        {
+            CajonYaCapturadoAvisar();
+        }
+
+        private void cmbOP_Leave(object sender, EventArgs e)
+        {
+            CajonYaCapturadoAvisar();
+        }
+
+        /// <summary>
+        /// Revisa si el número de cajón ya fue capturado para el lote/OP de la
+        /// jornada actual (p. ej. se cerró el formulario a mitad de la secuencia
+        /// y al reabrir se intentó seguir desde un cajón anterior). Si ya existe,
+        /// avisa con el folio guardado, asigna el siguiente cajón consecutivo
+        /// (máximo capturado + 1) sin borrar lo ya llenado y devuelve true para
+        /// que el llamador aborte el guardado. Las etiquetas anuladas, borrador
+        /// o reemplazadas no cuentan como capturadas.
+        /// </summary>
+        private bool CajonYaCapturadoAvisar()
+        {
+            if (_validandoCajonYaCapturado) return false;
+
+            string lote = txtLote.Text.Trim().ToUpperInvariant();
+            // La OP se toma del valor seleccionado, no del texto visible del combo.
+            string op = cmbOP.SelectedValue == null
+                ? string.Empty
+                : cmbOP.SelectedValue.ToString().Trim().ToUpperInvariant();
+            if (string.IsNullOrWhiteSpace(lote) || string.IsNullOrWhiteSpace(op) || _idJornadaActual <= 0)
+                return false;
+
+            int cajonActual = (int)numCajon.Value;
+
+            try
+            {
+                _validandoCajonYaCapturado = true;
+
+                string query = @"
+                    SELECT e.folio, e.numero_cajon
+                    FROM public.etiqueta e
+                    JOIN public.lote l ON l.id_lote = e.id_lote
+                    JOIN public.op o ON o.id_op = l.id_op
+                    WHERE e.id_jornada = @id_jornada
+                      AND UPPER(l.lote_codigo) = @lote
+                      AND UPPER(o.op_codigo) = @op
+                      AND e.estado_ciclo NOT IN ('BORRADOR', 'ANULADA', 'REEMPLAZADA')";
+
+                var dt = _dbEtiquetaPro.ExecuteSelectQuery(query, new NpgsqlParameter[]
+                {
+                    new NpgsqlParameter("@id_jornada", NpgsqlTypes.NpgsqlDbType.Bigint) { Value = _idJornadaActual },
+                    new NpgsqlParameter("@lote", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = lote },
+                    new NpgsqlParameter("@op", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = op }
+                });
+
+                if (dt == null) return false;
+
+                string folioDuplicado = null;
+                int maxCajon = 0;
+                bool existe = false;
+
+                foreach (DataRow row in dt.Rows)
+                {
+                    if (row["numero_cajon"] == DBNull.Value) continue;
+
+                    int numero = Convert.ToInt32(row["numero_cajon"]);
+                    if (numero > maxCajon) maxCajon = numero;
+
+                    if (numero == cajonActual)
+                    {
+                        existe = true;
+                        folioDuplicado = row["folio"] == DBNull.Value ? null : row["folio"].ToString();
+                    }
+                }
+
+                if (!existe) return false;
+
+                int siguiente = maxCajon + 1;
+                string siguienteTxt;
+                if (siguiente <= numCajon.Maximum)
+                {
+                    numCajon.Value = siguiente;
+                    siguienteTxt = "Se asignó automáticamente el siguiente cajón consecutivo: " + siguiente + ".";
+                }
+                else
+                {
+                    siguienteTxt = "Ya se alcanzó el número máximo de cajón permitido (" + numCajon.Maximum + ").";
+                }
+
+                string folioTxt = string.IsNullOrWhiteSpace(folioDuplicado)
+                    ? string.Empty
+                    : " Folio existente: " + folioDuplicado + ".";
+
+                MessageBox.Show(this,
+                    "El cajón " + cajonActual + " del lote " + lote + " (OP " + op + ") ya fue capturado." + folioTxt + "\n\n" +
+                    siguienteTxt + "\n\n" +
+                    "No es necesario volver a llenar los datos: verifica el nuevo número de cajón y continúa con la captura.",
+                    "Cajón ya capturado",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return true;
+            }
+            catch
+            {
+                // Si la consulta falla no se bloquea la captura: el guardado
+                // volverá a validar y, si la BD no responde, fallará ahí.
+                return false;
+            }
+            finally
+            {
+                _validandoCajonYaCapturado = false;
+            }
         }
         private void RevisarCambioDeLote()
         {
@@ -543,9 +661,14 @@ namespace EtiquetaPro.Formularios.Captura
             if (string.IsNullOrWhiteSpace(txtLote.Text) || cmbOP.SelectedValue == null ||
                 cmbJefeTurno.SelectedValue == null || cmbCoordinador.SelectedValue == null)
             {
-                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Coordinador son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Inspector de Calidad son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            // Red de seguridad al guardar: si el cajón ya fue capturado, se avisa,
+            // se salta al siguiente consecutivo y se conserva todo lo llenado.
+            if (CajonYaCapturadoAvisar())
+                return;
 
             if (numKg.Value <= 0)
             {

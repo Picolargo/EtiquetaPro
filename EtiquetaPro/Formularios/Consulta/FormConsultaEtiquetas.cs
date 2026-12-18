@@ -15,7 +15,6 @@ namespace EtiquetaPro.Formularios.Consulta
         {
             InitializeComponent();
             _db = new DatabaseHelper(); // Base etiquetapro
-            gridEtiquetas.CellFormatting += gridEtiquetas_CellFormatting;
         }
 
         private void FormConsultaEtiquetas_Load(object sender, EventArgs e)
@@ -79,6 +78,7 @@ namespace EtiquetaPro.Formularios.Consulta
 
                 var dt = _db.ExecuteSelectQuery(query, parametros.ToArray());
                 gridEtiquetas.DataSource = dt;
+                gridEtiquetas.ClearSelection();
 
                 // Ocultar columnas técnicas
                 if (gridEtiquetas.Columns.Contains("id_etiqueta")) gridEtiquetas.Columns["id_etiqueta"].Visible = false;
@@ -120,7 +120,7 @@ namespace EtiquetaPro.Formularios.Consulta
                 FechaElaboracion = fecha,
                 Turno = string.IsNullOrWhiteSpace(turno) ? "1" : turno,
                 JefeTurno = jefe,
-                Coordinador = coord,
+                InspectorCalidad = coord,
                 Comentarios = comentarios
             };
             datos.AsignarCalidadDesdeCodigos(calidadCodigos);

@@ -203,6 +203,7 @@
             this.gridEtiquetas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridEtiquetas.Size = new System.Drawing.Size(860, 430);
             this.gridEtiquetas.TabIndex = 9;
+            this.gridEtiquetas.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.gridEtiquetas_CellFormatting);
             // 
             // lblTitulo
             // 

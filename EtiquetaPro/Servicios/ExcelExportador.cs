@@ -149,7 +149,15 @@ namespace EtiquetaPro.Servicios
                     for (int i = 0; i < columnas.Count; i++)
                     {
                         object v = r.Cells[columnas[i].Index].Value;
-                        if (v == null || v == DBNull.Value) continue;
+                        if (v == null || v == DBNull.Value)
+                        {
+                            // Si la celda se muestra con un texto (p. ej. AW = NULL -> "N/A"
+                            // vía CellFormatting), exportar ese mismo texto en vez de dejarla vacía.
+                            string texto = r.Cells[columnas[i].Index].FormattedValue?.ToString();
+                            if (!string.IsNullOrEmpty(texto))
+                                ws.Cells[fila, i + 1].Value = texto;
+                            continue;
+                        }
 
                         var celda = ws.Cells[fila, i + 1];
                         celda.Value = v;

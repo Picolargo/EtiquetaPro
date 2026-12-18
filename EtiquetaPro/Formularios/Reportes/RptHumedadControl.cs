@@ -18,6 +18,16 @@ namespace EtiquetaPro.Formularios.Reportes
         public RptHumedadControl()
         {
             InitializeComponent();
+            gridDetalle.CellFormatting += gridDetalle_CellFormatting;
+        }
+
+        // En la columna AW, NULL se muestra como "N/A".
+        private void gridDetalle_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.ColumnIndex < 0 || e.RowIndex < 0) return;
+            if (!string.Equals(gridDetalle.Columns[e.ColumnIndex].Name, "aw", StringComparison.OrdinalIgnoreCase)) return;
+            e.Value = CampoAw.Formatear(CampoAw.DesdeBd(e.Value));
+            e.FormattingApplied = true;
         }
 
         public void Cargar()
@@ -83,6 +93,7 @@ namespace EtiquetaPro.Formularios.Reportes
             gridDetalle.Columns.Add(Col("op_codigo", "OP", 110));
             gridDetalle.Columns.Add(Col("lote_codigo", "Lote", 110));
             gridDetalle.Columns.Add(Col("humedad", "Humedad", 90, "N2"));
+            gridDetalle.Columns.Add(Col("aw", "AW", 70));
             gridDetalle.Columns.Add(Col("folio", "Folio", 130));
             gridDetalle.ScrollBars = ScrollBars.Both;
         }

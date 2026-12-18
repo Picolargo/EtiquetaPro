@@ -167,6 +167,7 @@
             0,
             0,
             0});
+            this.numCajon.Leave += new System.EventHandler(this.numCajon_Leave);
             // 
             // lblKg
             // 
@@ -248,9 +249,9 @@
             this.lblCoord.AutoSize = true;
             this.lblCoord.Location = new System.Drawing.Point(348, 192);
             this.lblCoord.Name = "lblCoord";
-            this.lblCoord.Size = new System.Drawing.Size(168, 19);
+            this.lblCoord.Size = new System.Drawing.Size(159, 19);
             this.lblCoord.TabIndex = 15;
-            this.lblCoord.Text = "COORDINADOR CALIDAD:";
+            this.lblCoord.Text = "INSPECTOR DE CALIDAD:";
             // 
             // cmbCoordinador
             // 
@@ -381,6 +382,7 @@
             this.cmbOP.TabIndex = 22;
             this.cmbOP.UseSelectable = true;
             this.cmbOP.SelectedIndexChanged += new System.EventHandler(this.cmbOP_Detalle_SelectedIndexChanged);
+            this.cmbOP.Leave += new System.EventHandler(this.cmbOP_Leave);
             // 
             // lbl_receta
             // 

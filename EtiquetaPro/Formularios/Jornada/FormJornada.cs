@@ -178,6 +178,34 @@ namespace EtiquetaPro.Formularios.Jornada
             this.Close();
         }
 
+        /// <summary>
+        /// Turno cuyo horario cubre la hora actual (misma regla que la
+        /// sugerencia de cmbTurno en CargarTurnos, que no se modifica),
+        /// o null si ninguno coincide ahora.
+        /// </summary>
+        private DataRow TurnoQueCorrespondeAhora()
+        {
+            string query = "SELECT id_turno, nombre, hora_inicio, hora_fin FROM public.turno_catalogo ORDER BY id_turno";
+            var dt = _db.ExecuteSelectQuery(query);
+            if (dt == null) return null;
+
+            TimeSpan horaActual = DateTime.Now.TimeOfDay;
+
+            foreach (DataRow row in dt.Rows)
+            {
+                TimeSpan inicio = (TimeSpan)row["hora_inicio"];
+                TimeSpan fin = (TimeSpan)row["hora_fin"];
+
+                bool corresponde = fin < inicio
+                    ? (horaActual >= inicio || horaActual <= fin)
+                    : (horaActual >= inicio && horaActual <= fin);
+
+                if (corresponde) return row;
+            }
+
+            return null;
+        }
+
         private void btn_AbrirJornada_Click(object sender, EventArgs e)
         {
             if (cmbTurno.SelectedValue == null)
@@ -217,6 +245,34 @@ namespace EtiquetaPro.Formularios.Jornada
                                         $"Horario: {horaInicioTurno.ToString(@"hh\:mm")} a {horaFinTurno.ToString(@"hh\:mm")}\n" +
                                         $"Hora actual: {horaActual.ToString(@"hh\:mm")}", "Turno Vencido", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                         return;
+                    }
+
+                    // Confirmación: si el turno elegido no es el que corresponde
+                    // a esta hora (p. ej. se abre antes porque el turno anterior
+                    // terminó temprano), se avisa qué turno corresponde y se pide
+                    // confirmación. Si responde No no se hace nada y el usuario
+                    // puede abrir el turno que corresponde.
+                    DataRow turnoCorrespondiente = TurnoQueCorrespondeAhora();
+                    int? idCorrespondiente = turnoCorrespondiente == null
+                        ? (int?)null
+                        : Convert.ToInt32(turnoCorrespondiente["id_turno"]);
+
+                    if (idCorrespondiente != idTurno)
+                    {
+                        string mensajeConfirmacion = turnoCorrespondiente != null
+                            ? $"El turno que corresponde ahora es el turno \"{turnoCorrespondiente["nombre"]}\" " +
+                              $"({((TimeSpan)turnoCorrespondiente["hora_inicio"]).ToString(@"hh\:mm")} a {((TimeSpan)turnoCorrespondiente["hora_fin"]).ToString(@"hh\:mm")}).\n\n" +
+                              $"Estás intentando abrir el turno \"{nombreTurno}\" antes de su horario.\n" +
+                              "¿Estás seguro de abrirlo de todos modos?"
+                            : $"Ningún turno coincide con el horario actual ({horaActual.ToString(@"hh\:mm")}).\n\n" +
+                              $"¿Estás seguro de abrir el turno \"{nombreTurno}\" de todos modos?";
+
+                        if (MessageBox.Show(this, mensajeConfirmacion, "Confirmar apertura de turno",
+                                MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                        {
+                            return;
+                        }
                     }
                 }
 

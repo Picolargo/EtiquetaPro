@@ -301,7 +301,7 @@ COALESCE(
                 "AW",
                 "Calidad",
                 "Jefe Turno",
-                "Coord. Calidad",
+                "Inspec. Calidad",
                 "Comentarios"
             };
 

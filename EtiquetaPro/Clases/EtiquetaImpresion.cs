@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Windows.Forms;
+using EtiquetaPro.Infraestructura;
 
 namespace EtiquetaPro
 {
@@ -21,7 +22,13 @@ namespace EtiquetaPro
         public DateTime FechaElaboracion { get; set; }
         public string Turno { get; set; }
         public string JefeTurno { get; set; }
-        public string Coordinador { get; set; }
+        /// <summary>Inspector de calidad (antes "Coordinador"; en la BD se conserva
+        /// la columna coordinador_nombre).</summary>
+        public string InspectorCalidad { get; set; }
+        /// <summary>Supervisor que imprimió originalmente la etiqueta. En captura es el
+        /// usuario de sesión con nivel SUPERVISOR; en corrección/reimpresión es el
+        /// supervisor original (etiqueta.creado_por, inmutable), nunca quien corrige.</summary>
+        public string Supervisor { get; set; }
         public string Comentarios { get; set; }
 
         /// <summary>Texto del recuadro de color (APROBADO, RECHAZO o los estatus amarillos).</summary>
@@ -101,15 +108,44 @@ namespace EtiquetaPro
         private const float AnchoDerecha = 120f;
         private const float AltoFolio = 30f;
         private const float AltoLote = 46f;
-        private const float AltoProducto = 62f;
+        private const float AltoProducto = 58f;
         private const float AltoFila = 34f;
-        private const float AltoComentarios = 40f;
-        private const float SeparacionFirmas = 8f;
-        private const float AltoFirmas = 46f;
+        // Jefe de turno | Inspector de calidad: la etiqueta y el nombre ocupan
+        // 2 o 3 líneas con WrapText, por eso esta fila es más alta.
+        private const float AltoFilaPersonas = 54f;
+        // Supervisor a todo el ancho de la izquierda: hasta 2 líneas.
+        private const float AltoSupervisor = 40f;
+        private const float AltoComentarios = 54f;
+        private const float SeparacionFirmas = 6f;
+        private const float AltoFirmas = 42f;
+
+        /// <summary>
+        /// Supervisor para una etiqueta nueva: el usuario que ingresó con nivel
+        /// supervisor. En el sistema solo SUPERVISOR y ADMIN tienen permiso para
+        /// capturar etiquetas (ETIQUETA_CREAR), así que ambos cuentan como el
+        /// supervisor responsable que imprime; en cualquier otro perfil devuelve
+        /// vacío. (En corrección y reimpresión se usa el supervisor original
+        /// guardado, no este método.)
+        /// </summary>
+        public static string SupervisorDeSesion()
+        {
+            if (!Sesion.HaySesion) return string.Empty;
+
+            PerfilCodigo perfil = Sesion.Actual.Perfil;
+            return (perfil == PerfilCodigo.SUPERVISOR || perfil == PerfilCodigo.ADMIN)
+                ? Sesion.Actual.Usuario
+                : string.Empty;
+        }
 
         /// <summary>Muestra la vista previa (desde ahí se imprime).</summary>
         public static void MostrarVistaPrevia(DatosEtiqueta datos)
         {
+            // Respaldo: si el llamador no asignó supervisor, se toma el de la
+            // sesión (supervisor/admin). En corrección/reimpresión el supervisor
+            // original ya viene asignado y no se sustituye.
+            if (datos != null && string.IsNullOrWhiteSpace(datos.Supervisor))
+                datos.Supervisor = SupervisorDeSesion();
+
             var pd = new PrintDocument();
             EtiquetaPapel.Configurar(pd);   // Carta vertical; la etiqueta ocupa la mitad superior
 
@@ -139,9 +175,12 @@ namespace EtiquetaPro
             using (var fontFirma = new Font("Arial", 7, FontStyle.Bold))
             using (var penLinea = new Pen(Color.Black, 1))
             using (var penGrueso = new Pen(Color.Black, 2.5f))
-            using (var sfLeft = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter })
+            // WrapText siempre activo (sin NoWrap ni recorte con EllipsisCharacter):
+            // si el texto no cabe en una línea, continúa en la siguiente dentro de
+            // su celda en vez de cortarse, para que se vea el texto completo.
+            using (var sfLeft = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center })
             using (var sfCenter = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-            using (var sfTop = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Near, Trimming = StringTrimming.EllipsisCharacter })
+            using (var sfTop = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Near })
             using (var sfFirma = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Near })
             {
                 float anchoIzq = AnchoTotal - AnchoDerecha;
@@ -194,11 +233,17 @@ namespace EtiquetaPro
                     "TURNO:  " + d.Turno);
                 y += AltoFila;
 
-                // --- Jefe de turno | Coordinador ---
-                DibujarPar(g, penLinea, fontTextoBold, negro, sfLeft, MargenX, y, col1, col2, AltoFila,
+                // --- Jefe de turno | Inspector de calidad (WrapText, fila alta) ---
+                DibujarPar(g, penLinea, fontTextoBold, negro, sfLeft, MargenX, y, col1, col2, AltoFilaPersonas,
                     "JEFE TURNO:  " + d.JefeTurno,
-                    "COORDINADOR:  " + d.Coordinador);
-                y += AltoFila;
+                    "INSPECTOR DE CALIDAD:  " + d.InspectorCalidad);
+                y += AltoFilaPersonas;
+
+                // --- Supervisor (todo el ancho de la izquierda, WrapText) ---
+                var rectSupervisor = new Rectangle((int)MargenX, (int)y, (int)anchoIzq, (int)AltoSupervisor);
+                g.DrawRectangle(penLinea, rectSupervisor);
+                g.DrawString("SUPERVISOR:  " + (d.Supervisor ?? string.Empty), fontTextoBold, negro, rectSupervisor, sfLeft);
+                y += AltoSupervisor;
 
                 // --- Comentarios ---
                 var rectComentarios = new Rectangle((int)MargenX, (int)y, (int)anchoIzq, (int)AltoComentarios);

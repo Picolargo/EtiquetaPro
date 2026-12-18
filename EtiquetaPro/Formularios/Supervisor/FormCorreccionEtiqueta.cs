@@ -20,6 +20,10 @@ namespace EtiquetaPro.Formularios.Supervisor
         private string _folio;
         private string _jefeTurnoNombre;
         private string _coordinadorNombre;
+        // Supervisor que imprimió originalmente (etiqueta.creado_por, inmutable en BD).
+        // Se muestra en solo lectura y se imprime tal cual: corregir nunca lo cambia,
+        // para no perder la trazabilidad.
+        private string _supervisorOriginal;
         private string _calidadGrupo;
         private int _idJefeTurno;
         private int _idCoordinador;
@@ -125,10 +129,12 @@ namespace EtiquetaPro.Formularios.Supervisor
                     e.id_jefe_turno, e.jefe_turno_nombre, 
                     e.id_coordinador_calidad, e.coordinador_nombre, 
                     e.calidad_grupo, e.comentarios,
+                    e.creado_por, u_sup.usuario AS supervisor_nombre,
                     md.nombre AS motivo_nombre, dev.detalle AS devolucion_detalle
                 FROM public.etiqueta e
                 LEFT JOIN public.lote l ON l.id_lote = e.id_lote
                 LEFT JOIN public.op o ON o.id_op = l.id_op
+                LEFT JOIN public.usuario_ref u_sup ON u_sup.id_usuario = e.creado_por
                 JOIN public.devolucion dev ON dev.id_etiqueta = e.id_etiqueta AND dev.resuelta_en IS NULL
                 JOIN public.motivo_devolucion md ON md.id_motivo = dev.id_motivo
                 WHERE e.id_etiqueta = @id_etiqueta";
@@ -169,6 +175,13 @@ namespace EtiquetaPro.Formularios.Supervisor
             _coordinadorNombre = row["coordinador_nombre"].ToString();
             cmbCoordinador.SelectedValue = _idCoordinador;
 
+            // Supervisor original (solo lectura): viene de etiqueta.creado_por y
+            // no se puede editar ni se reemplaza por quien está corrigiendo.
+            _supervisorOriginal = row["supervisor_nombre"] == DBNull.Value
+                ? string.Empty
+                : row["supervisor_nombre"].ToString();
+            txtSupervisor.Text = _supervisorOriginal;
+
             _calidadGrupo = row["calidad_grupo"].ToString();
             MarcarCalidadOriginal();
         }
@@ -207,7 +220,10 @@ namespace EtiquetaPro.Formularios.Supervisor
                 FechaElaboracion = dtpFechaElaboracion.Value,
                 Turno = "1",
                 JefeTurno = cmbJefeTurno.Text,
-                Coordinador = cmbCoordinador.Text,
+                InspectorCalidad = cmbCoordinador.Text,
+                // Trazabilidad: siempre el supervisor que imprimió originalmente,
+                // nunca el usuario que está corrigiendo (Sesion.Actual).
+                Supervisor = _supervisorOriginal,
                 Comentarios = txtComentarios.Text
             };
             datos.AsignarCalidad(chkVerde.Checked, chkRechazo.Checked, chkDetector.Checked, chkInsp.Checked, chkFEspec.Checked);
@@ -223,7 +239,7 @@ namespace EtiquetaPro.Formularios.Supervisor
             if (string.IsNullOrWhiteSpace(txtLote.Text) || string.IsNullOrWhiteSpace(cmbOP.Text) ||
                 cmbJefeTurno.SelectedValue == null || cmbCoordinador.SelectedValue == null)
             {
-                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Coordinador son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("El Lote, la OP, el Jefe de Turno y el Inspector de Calidad son obligatorios.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

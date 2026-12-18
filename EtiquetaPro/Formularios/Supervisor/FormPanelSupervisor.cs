@@ -45,8 +45,10 @@ namespace EtiquetaPro.Formularios.Supervisor
                 // 4. Formatear fecha
                 if (gridPendientes.Columns["colFecha"] != null)
                     gridPendientes.Columns["colFecha"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
+                
 
                 lblInfo.Text = $"Etiquetas devueltas pendientes: {dt.Rows.Count}";
+                gridPendientes.ClearSelection();
             }
             catch (Exception ex)
             {
