@@ -230,14 +230,37 @@ namespace EtiquetaPro
                 // Usar el método que retorna códigos de estado
                 int status = dbHelper.ValidateUserWithStatus(txt_user_name.Text, txt_password.Text, out string errorMessage);
 
-                // Verificar si hubo error de conexión
-                if (errorMessage == "CONNECTION_ERROR")
+                // Verificar si hubo error al conectar/consultar la BD.
+                // OJO: aquí fallan el servidor y las credenciales de PostgreSQL
+                // guardadas en la configuración de conexión (Coneccion_Server),
+                // NO el usuario/contraseña del login de la app contra Empleados.
+                if (status == -3)
                 {
-                    MetroFramework.MetroMessageBox.Show(this,
-                        "No se pudo establecer conexión con el servidor. Por favor, verifique su conexión de red e intente nuevamente.",
-                        "Error de Conexión",
-                        MessageBoxButtons.OK,
+                    string detalle = string.IsNullOrEmpty(errorMessage) || errorMessage == "CONNECTION_ERROR"
+                        ? "No se pudo establecer conexión con el servidor. Por favor, verifique su conexión de red e intente nuevamente."
+                        : errorMessage;
+
+                    var respuesta = MetroFramework.MetroMessageBox.Show(this,
+                        "No se pudo validar el usuario contra la base de datos.\n\n" +
+                        "Detalle: " + detalle + "\n\n" +
+                        "Esto suele pasar cuando en la configuración de conexión el " +
+                        "servidor, el usuario o la contraseña de PostgreSQL no corresponden " +
+                        "a ese servidor (son distintos del usuario/contraseña de ingreso a la app).\n\n" +
+                        "¿Deseas abrir la configuración de conexión para corregirla?",
+                        "Error de conexión",
+                        MessageBoxButtons.YesNo,
                         MessageBoxIcon.Error);
+
+                    if (respuesta == DialogResult.Yes)
+                    {
+                        cambiar_servidor();
+                        using (var frm = new Coneccion_Server())
+                        {
+                            frm.Owner = this;
+                            frm.ShowDialog(this);
+                        }
+                    }
+
                     limpiarCampos();
                     return;
                 }
@@ -383,7 +406,7 @@ namespace EtiquetaPro
             transitionProgress = 0f;
 
             // Forzar una actualización inmediata
-            if (showingImage3 ||!(mostrarPassword))
+            if (showingImage3 || !(mostrarPassword))
             {
                 pictureBox4.Image = image3;
                 // Mostrar contraseña

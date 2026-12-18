@@ -73,6 +73,9 @@
             this.txtBuscarUsuario = new MetroFramework.Controls.MetroTextBox();
             this.lblBuscarUsuario = new MetroFramework.Controls.MetroLabel();
             this.btn_delete_clave = new Sunny.UI.UIButton();
+            this.tabOpSemaforo = new MetroFramework.Controls.MetroTabPage();
+            this.btn_EditOpSemaforo = new Sunny.UI.UIButton();
+            this.gridOpSemaforo = new MetroFramework.Controls.MetroGrid();
             this.tabControl.SuspendLayout();
             this.tabCalidades.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridCalidades)).BeginInit();
@@ -84,6 +87,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.grid_claves_desh)).BeginInit();
             this.Tabusuarios.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridUsuarios)).BeginInit();
+            this.tabOpSemaforo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gridOpSemaforo)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl
@@ -92,6 +97,7 @@
             this.tabControl.Controls.Add(this.tabMotivos);
             this.tabControl.Controls.Add(this.tabPage1);
             this.tabControl.Controls.Add(this.Tabusuarios);
+            this.tabControl.Controls.Add(this.tabOpSemaforo);
             this.tabControl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControl.Location = new System.Drawing.Point(20, 60);
             this.tabControl.Name = "tabControl";
@@ -241,6 +247,75 @@
             this.gridCalidades.Size = new System.Drawing.Size(1161, 635);
             this.gridCalidades.TabIndex = 0;
             this.gridCalidades.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridCalidades_CellDoubleClick);
+            // 
+            // tabOpSemaforo
+            // 
+            this.tabOpSemaforo.Controls.Add(this.btn_EditOpSemaforo);
+            this.tabOpSemaforo.Controls.Add(this.gridOpSemaforo);
+            this.tabOpSemaforo.HorizontalScrollbarBarColor = true;
+            this.tabOpSemaforo.HorizontalScrollbarHighlightOnWheel = false;
+            this.tabOpSemaforo.HorizontalScrollbarSize = 10;
+            this.tabOpSemaforo.Location = new System.Drawing.Point(4, 38);
+            this.tabOpSemaforo.Name = "tabOpSemaforo";
+            this.tabOpSemaforo.Size = new System.Drawing.Size(1161, 685);
+            this.tabOpSemaforo.TabIndex = 4;
+            this.tabOpSemaforo.Text = "OPs con Semáforo";
+            this.tabOpSemaforo.VerticalScrollbarBarColor = true;
+            this.tabOpSemaforo.VerticalScrollbarHighlightOnWheel = false;
+            this.tabOpSemaforo.VerticalScrollbarSize = 10;
+            // 
+            // btn_EditOpSemaforo
+            // 
+            this.btn_EditOpSemaforo.BackColor = System.Drawing.Color.White;
+            this.btn_EditOpSemaforo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btn_EditOpSemaforo.FillColor = System.Drawing.Color.DarkOrange;
+            this.btn_EditOpSemaforo.FillColor2 = System.Drawing.Color.DarkOrange;
+            this.btn_EditOpSemaforo.FillDisableColor = System.Drawing.Color.Gainsboro;
+            this.btn_EditOpSemaforo.FillHoverColor = System.Drawing.Color.Orange;
+            this.btn_EditOpSemaforo.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(120)))), ((int)(((byte)(0)))));
+            this.btn_EditOpSemaforo.FillSelectedColor = System.Drawing.Color.DarkOrange;
+            this.btn_EditOpSemaforo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_EditOpSemaforo.Location = new System.Drawing.Point(-4, 14);
+            this.btn_EditOpSemaforo.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btn_EditOpSemaforo.Name = "btn_EditOpSemaforo";
+            this.btn_EditOpSemaforo.Radius = 0;
+            this.btn_EditOpSemaforo.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_EditOpSemaforo.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_EditOpSemaforo.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_EditOpSemaforo.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(100)))), ((int)(((byte)(0)))));
+            this.btn_EditOpSemaforo.Size = new System.Drawing.Size(144, 30);
+            this.btn_EditOpSemaforo.TabIndex = 36;
+            this.btn_EditOpSemaforo.Text = "Editar OP";
+            this.btn_EditOpSemaforo.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btn_EditOpSemaforo.Click += new System.EventHandler(this.btn_EditOpSemaforo_Click);
+            // 
+            // gridOpSemaforo
+            // 
+            this.gridOpSemaforo.AllowUserToAddRows = false;
+            this.gridOpSemaforo.AllowUserToDeleteRows = false;
+            this.gridOpSemaforo.AllowUserToResizeRows = false;
+            this.gridOpSemaforo.BackgroundColor = System.Drawing.Color.White;
+            this.gridOpSemaforo.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.gridOpSemaforo.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
+            this.gridOpSemaforo.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.gridOpSemaforo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.gridOpSemaforo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.gridOpSemaforo.DefaultCellStyle = dataGridViewCellStyle2;
+            this.gridOpSemaforo.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.gridOpSemaforo.EnableHeadersVisualStyles = false;
+            this.gridOpSemaforo.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.gridOpSemaforo.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.gridOpSemaforo.Location = new System.Drawing.Point(0, 50);
+            this.gridOpSemaforo.Name = "gridOpSemaforo";
+            this.gridOpSemaforo.ReadOnly = true;
+            this.gridOpSemaforo.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.gridOpSemaforo.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            this.gridOpSemaforo.RowHeadersVisible = false;
+            this.gridOpSemaforo.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            this.gridOpSemaforo.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.gridOpSemaforo.Size = new System.Drawing.Size(1161, 635);
+            this.gridOpSemaforo.TabIndex = 0;
+            this.gridOpSemaforo.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gridOpSemaforo_CellDoubleClick);
             // 
             // tabMotivos
             // 
@@ -739,8 +814,8 @@
             this.gridUsuarios.AllowUserToAddRows = false;
             this.gridUsuarios.AllowUserToDeleteRows = false;
             this.gridUsuarios.AllowUserToResizeRows = false;
-            this.gridUsuarios.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.gridUsuarios.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridUsuarios.BackgroundColor = System.Drawing.Color.White;
             this.gridUsuarios.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -899,6 +974,8 @@
             this.Tabusuarios.ResumeLayout(false);
             this.Tabusuarios.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridUsuarios)).EndInit();
+            this.tabOpSemaforo.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.gridOpSemaforo)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -927,5 +1004,8 @@
         private Sunny.UI.UIButton btn_delete_devolucion;
         private Sunny.UI.UIButton btn_delete_reimpresion;
         private Sunny.UI.UIButton btn_delete_clave;
+        private MetroFramework.Controls.MetroTabPage tabOpSemaforo;
+        private MetroFramework.Controls.MetroGrid gridOpSemaforo;
+        private Sunny.UI.UIButton btn_EditOpSemaforo;
     }
 }

@@ -16,6 +16,10 @@ namespace EtiquetaPro.Infraestructura
             @"(?<dia>[0-9]{3})/(?<consecutivo>[0-9]{2,3})" +
             @"(?<clave>[A-Z]{3,4})\z");
 
+        // Lote por fecha: día (2) + mes (2) + año (2). Ejemplo: 181226 = 18/12/2026.
+        private static readonly Regex FormatoFecha = new Regex(
+            @"\A(?<dia>[0-9]{2})(?<mes>[0-9]{2})(?<anio>[0-9]{2})\z");
+
         public static bool Validar(
             string texto,
             out string loteNormalizado,
@@ -32,11 +36,18 @@ namespace EtiquetaPro.Infraestructura
 
             Match coincidencia = FormatoGeneral.Match(loteNormalizado);
             bool esDeshidratado = false;
+            bool esFecha = false;
 
             if (!coincidencia.Success)
             {
                 coincidencia = FormatoDeshidratado.Match(loteNormalizado);
                 esDeshidratado = coincidencia.Success;
+            }
+
+            if (!coincidencia.Success)
+            {
+                coincidencia = FormatoFecha.Match(loteNormalizado);
+                esFecha = coincidencia.Success;
             }
 
             if (!coincidencia.Success)
@@ -52,9 +63,36 @@ namespace EtiquetaPro.Infraestructura
                     "día juliano (3) + / + consecutivo (2 o 3) + " +
                     "clave (3 o 4 letras).\n" +
                     "Ejemplo: OSER26335/21CUES o OSER26335/211CUES\n\n" +
+                    "Por fecha (día + mes + año):\n" +
+                    "Ejemplo: 181226 (18/12/2026)\n\n" +
                     "No uses espacios dentro del lote.";
 
                 return false;
+            }
+
+            // Lote por fecha: debe ser una fecha de calendario real
+            // (p. ej. 181226 = 18/12/2026; 290226 no existe porque 2026 no es bisiesto).
+            if (esFecha)
+            {
+                int diaFecha = int.Parse(coincidencia.Groups["dia"].Value);
+                int mesFecha = int.Parse(coincidencia.Groups["mes"].Value);
+                int anioFecha = 2000 + int.Parse(coincidencia.Groups["anio"].Value);
+
+                try
+                {
+                    // Solo se valida que la fecha exista; el lote se guarda tal cual se escribió.
+                    new DateTime(anioFecha, mesFecha, diaFecha);
+                }
+                catch (ArgumentOutOfRangeException)
+                {
+                    mensaje =
+                        "La fecha del lote no es válida.\n\n" +
+                        "El formato por fecha es día (2) + mes (2) + año (2).\n" +
+                        "Ejemplo: 181226 (18/12/2026).";
+                    return false;
+                }
+
+                return true;
             }
 
             int anio = 2000 + int.Parse(

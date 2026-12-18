@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
@@ -29,6 +30,13 @@ namespace EtiquetaPro.Formularios.Administracion
             grid_claves_desh.AllowUserToDeleteRows = false;
             grid_claves_desh.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
+
+            gridOpSemaforo.MultiSelect = false;
+            gridOpSemaforo.ReadOnly = true;
+            gridOpSemaforo.AllowUserToAddRows = false;
+            gridOpSemaforo.AllowUserToDeleteRows = false;
+            gridOpSemaforo.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
         }
 
         private void FormAdministracion_Load(object sender, EventArgs e)
@@ -48,6 +56,7 @@ namespace EtiquetaPro.Formularios.Administracion
             CargarCalidades();
             CargarMotivos();
             CargarClavesProducto();
+            CargarOpSemaforo();
             if (puedeUsuarios)
                 CargarUsuarios();
         }
@@ -954,5 +963,150 @@ namespace EtiquetaPro.Formularios.Administracion
                     MessageBoxIcon.Error);
             }
         }
+
+        // ==========================================
+        // PESTAÑA: OPs CON SEMÁFORO
+        // El grid se llena AUTOMÁTICAMENTE con todas las OPs de Reporteo
+        // (public."Detalles_OP"."Orden_Produccion"), cruzadas con el
+        // catálogo cat_op_semaforo de etiquetapro: las que no están en el
+        // catálogo aparecen con requiere_semaforo = false (por defecto).
+        // Así solo hay que marcar cuáles requieren el campo Semáforo.
+        // ==========================================
+        private void CargarOpSemaforo()
+        {
+            try
+            {
+                // 1) Todas las OPs desde Reporteo (misma consulta que Captura/Corrección).
+                var dbReporteo = new DatabaseHelper(ConnectionProvider.CadenaReporteo());
+                string qOPs = "SELECT DISTINCT \"Orden_Produccion\" FROM public.\"Detalles_OP\" WHERE \"Orden_Produccion\" IS NOT NULL ORDER BY \"Orden_Produccion\"";
+                DataTable dtReporteo = dbReporteo.ExecuteSelectQuery(qOPs);
+
+                // 2) Configuración guardada en el catálogo de etiquetapro.
+                DataTable dtCatalogo = _db.ExecuteSelectQuery(@"
+            SELECT op_codigo, requiere_semaforo
+            FROM public.cat_op_semaforo;");
+
+                var configuradas = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+                foreach (DataRow fila in dtCatalogo.Rows)
+                {
+                    string opCat = Convert.ToString(fila["op_codigo"]).Trim();
+                    if (opCat.Length > 0)
+                        configuradas[opCat] = Convert.ToBoolean(fila["requiere_semaforo"]);
+                }
+
+                // 3) El grid es exactamente la lista de Reporteo: si una OP se
+                //    borra o se renombra allá, aquí desaparece/cambia al recargar.
+                //    Este sistema solo guarda si requiere semáforo (true/false).
+                var dt = new DataTable();
+                dt.Columns.Add("op_codigo", typeof(string));
+                dt.Columns.Add("requiere_semaforo", typeof(bool));
+
+                var vistas = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+                foreach (DataRow fila in dtReporteo.Rows)
+                {
+                    string op = Convert.ToString(fila["Orden_Produccion"]).Trim();
+                    if (op.Length == 0 || !vistas.Add(op))
+                        continue;
+
+                    bool requiere;
+                    bool enCatalogo = configuradas.TryGetValue(op, out requiere);
+                    dt.Rows.Add(op, enCatalogo && requiere);
+                }
+
+                dt.DefaultView.Sort = "op_codigo ASC";
+
+                gridOpSemaforo.DataSource = dt;
+
+                gridOpSemaforo.Columns["op_codigo"].HeaderText = "OP";
+                gridOpSemaforo.Columns["requiere_semaforo"].HeaderText = "Requiere Semáforo";
+
+                gridOpSemaforo.AutoSizeColumnsMode =
+                    DataGridViewAutoSizeColumnsMode.Fill;
+
+                gridOpSemaforo.Columns["op_codigo"].FillWeight = 60;
+                gridOpSemaforo.Columns["requiere_semaforo"].FillWeight = 40;
+
+                gridOpSemaforo.ClearSelection();
+                gridOpSemaforo.CurrentCell = null;
+            }
+            catch (Exception ex)
+            {
+                string detalle = ex.InnerException != null
+                    ? ex.InnerException.Message
+                    : ex.Message;
+
+                MessageBox.Show(
+                    this,
+                    "Error al cargar las OP con semáforo:\n\n" + detalle +
+                    "\n\nVerifica la conexión con Reporteo (de ahí salen las OPs) y " +
+                    "con etiquetapro. Si el detalle indica que la tabla " +
+                    "cat_op_semaforo no existe, ejecuta " +
+                    "BaseDatos\\actualizacion_campo_semaforo.sql en la base " +
+                    "'etiquetapro' a la que apunta la app.",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private bool FilaOpSemaforo(out string op, out bool requiereSemaforo)
+        {
+            op = string.Empty;
+            requiereSemaforo = false;
+
+            if (gridOpSemaforo.CurrentRow == null)
+                return false;
+
+            object valorOp = gridOpSemaforo.CurrentRow.Cells["op_codigo"].Value;
+            if (valorOp == null || valorOp == DBNull.Value)
+                return false;
+
+            op = Convert.ToString(valorOp);
+            object valorReq = gridOpSemaforo.CurrentRow.Cells["requiere_semaforo"].Value;
+            requiereSemaforo = valorReq != null && valorReq != DBNull.Value
+                && Convert.ToBoolean(valorReq);
+            return true;
+        }
+
+        private void EditarOpSemaforoSeleccionada()
+        {
+            if (!Permisos.TienePermiso(
+                Sesion.Actual, PermisoCodigos.CATALOGO_ADMIN))
+                return;
+
+            string op;
+            bool requiereSemaforo;
+            if (!FilaOpSemaforo(out op, out requiereSemaforo))
+            {
+                MessageBox.Show(
+                    this,
+                    "Selecciona la OP que deseas editar.",
+                    "Seleccionar OP",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
+            using (var formulario = new FormOpSemaforoDialog(op, requiereSemaforo))
+            {
+                if (formulario.ShowDialog(this) == DialogResult.OK)
+                    CargarOpSemaforo();
+            }
+        }
+
+        private void btn_EditOpSemaforo_Click(object sender, EventArgs e)
+        {
+            EditarOpSemaforoSeleccionada();
+        }
+
+        private void gridOpSemaforo_CellDoubleClick(
+            object sender,
+            DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+                EditarOpSemaforoSeleccionada();
+        }
+
     }
 }

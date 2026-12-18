@@ -73,6 +73,10 @@
       <HintPath>..\packages\Npgsql.8.0.6\lib\netstandard2.0\Npgsql.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="QRCoder, Version=1.9.0.0, Culture=neutral, PublicKeyToken=c4ed5b9ae8358a28, processorArchitecture=MSIL">
+      <HintPath>..\packages\QRCoder.1.9.0\lib\net40\QRCoder.dll</HintPath>
+    </Reference>
     <Reference Include="SunnyUI, Version=3.9.9.0, Culture=neutral, PublicKeyToken=3f4ebed4237db5e1, processorArchitecture=MSIL">
       <HintPath>..\packages\SunnyUI.3.9.9\lib\net472\SunnyUI.dll</HintPath>
     </Reference>
@@ -146,6 +150,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Clases\CampoAw.cs" />
+    <Compile Include="Clases\CampoSemaforo.cs" />
     <Compile Include="Clases\DatabaseHelper.cs" />
     <Compile Include="Clases\EtiquetaImpresion.cs" />
     <Compile Include="Clases\EtiquetaPapel.cs" />
@@ -186,6 +191,9 @@
     </Compile>
     <Compile Include="Formularios\Administracion\FormMotivoDialog.Designer.cs">
       <DependentUpon>FormMotivoDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\Administracion\FormOpSemaforoDialog.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Formularios\Administracion\FormUsuarioDialog.cs">
       <SubType>Form</SubType>

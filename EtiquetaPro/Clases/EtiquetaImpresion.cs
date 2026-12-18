@@ -1,9 +1,12 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Printing;
+using System.Text;
 using System.Windows.Forms;
 using EtiquetaPro.Infraestructura;
+using QRCoder;
 
 namespace EtiquetaPro
 {
@@ -30,6 +33,31 @@ namespace EtiquetaPro
         /// supervisor original (etiqueta.creado_por, inmutable), nunca quien corrige.</summary>
         public string Supervisor { get; set; }
         public string Comentarios { get; set; }
+
+        private string _semaforo = string.Empty;
+        /// <summary>Semáforo de la etiqueta: "Verde"/"Rojo", o "" cuando la OP no lo requiere (no se imprime).</summary>
+        public string Semaforo
+        {
+            get { return _semaforo; }
+            set { _semaforo = CampoSemaforo.Normalizar(value) ?? string.Empty; }
+        }
+
+        /// <summary>Texto del recuadro de semáforo ("SEMÁFORO: VERDE"/"SEMÁFORO: ROJO"), o "" si no aplica.</summary>
+        public string TextoSemaforo
+        {
+            get { return _semaforo.Length == 0 ? string.Empty : "SEMÁFORO: " + _semaforo.ToUpperInvariant(); }
+        }
+
+        public Color ColorSemaforo
+        {
+            get { return CampoSemaforo.ColorPara(_semaforo); }
+        }
+
+        /// <summary>Asigna el semáforo a partir del valor capturado ("Verde"/"Rojo", o vacío si no aplica).</summary>
+        public void AsignarSemaforo(string semaforo)
+        {
+            Semaforo = semaforo;
+        }
 
         /// <summary>Texto del recuadro de color (APROBADO, RECHAZO o los estatus amarillos).</summary>
         public string TextoCalidad { get; private set; }
@@ -105,7 +133,9 @@ namespace EtiquetaPro
         private const float MargenX = 20f;
         private const float MargenY = 20f;
         private const float AnchoTotal = 550f;
-        private const float AnchoDerecha = 120f;
+        // Columna derecha más ancha que antes (120): ahí van el recuadro de
+        // calidad y el código QR grande de la etiqueta.
+        private const float AnchoDerecha = 170f;
         private const float AltoFolio = 30f;
         private const float AltoLote = 46f;
         private const float AltoProducto = 58f;
@@ -167,7 +197,6 @@ namespace EtiquetaPro
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
-            using (var fontTitulo = new Font("Arial", 16, FontStyle.Bold))
             using (var fontTexto = new Font("Arial", 10, FontStyle.Regular))
             using (var fontTextoBold = new Font("Arial", 10, FontStyle.Bold))
             using (var fontCalidad = new Font("Arial", 12, FontStyle.Bold))
@@ -199,7 +228,9 @@ namespace EtiquetaPro
                 // --- Lote ---
                 var rectLote = new Rectangle((int)MargenX, (int)y, (int)anchoIzq, (int)AltoLote);
                 g.DrawRectangle(penLinea, rectLote);
-                g.DrawString("No. LOTE:  " + (d.Lote ?? string.Empty).ToUpper(), fontTitulo, negro, rectLote, sfLeft);
+                // El lote se achica si hace falta para que quepa en el ancho disponible.
+                DibujarTextoAjustado(g, "No. LOTE:  " + (d.Lote ?? string.Empty).ToUpper(), "Arial", 16f, 10f,
+                    FontStyle.Bold, negro, rectLote, sfLeft);
                 y += AltoLote;
 
                 // --- PRODUCTO: celda grande, borde grueso y letra grande en negritas ---
@@ -261,11 +292,36 @@ namespace EtiquetaPro
                     ? Brushes.White : negro;
                 g.DrawString(d.TextoCalidad, fontCalidad, brushCalidad, rectColor, sfCenter);
 
-                // --- Recuadro blanco que cierra la etiqueta (derecha, bajo el color) ---
-                var rectBlanco = new Rectangle((int)(MargenX + anchoIzq), (int)yFinColor,
-                    (int)AnchoDerecha, (int)(y - yFinColor));
-                g.FillRectangle(Brushes.White, rectBlanco);
-                g.DrawRectangle(penLinea, rectBlanco);
+                // --- Código QR grande (derecha, bajo el color de calidad) ---
+                // Al escanearlo se ven todos los datos capturados de la etiqueta.
+                bool haySemaforo = !string.IsNullOrWhiteSpace(d.TextoSemaforo);
+                float altoSemaforo = haySemaforo ? 44f : 0f;
+                float altoQrArea = (y - yFinColor) - altoSemaforo;
+                var rectQrArea = new Rectangle((int)(MargenX + anchoIzq), (int)yFinColor,
+                    (int)AnchoDerecha, (int)altoQrArea);
+                g.FillRectangle(Brushes.White, rectQrArea);
+                g.DrawRectangle(penLinea, rectQrArea);
+
+                int ladoQr = Math.Min(rectQrArea.Width, rectQrArea.Height) - 8;
+                if (ladoQr > 0)
+                {
+                    var rectQr = new Rectangle(
+                        rectQrArea.X + (rectQrArea.Width - ladoQr) / 2,
+                        rectQrArea.Y + (rectQrArea.Height - ladoQr) / 2,
+                        ladoQr, ladoQr);
+                    DibujarQr(g, rectQr, ConstruirTextoQr(d));
+                }
+
+                // --- Recuadro de semáforo (solo cuando la OP lo requiere) ---
+                if (haySemaforo)
+                {
+                    var rectSemaforo = new Rectangle((int)(MargenX + anchoIzq),
+                        (int)(yFinColor + altoQrArea), (int)AnchoDerecha, (int)altoSemaforo);
+                    using (var brushSemaforo = new SolidBrush(d.ColorSemaforo))
+                        g.FillRectangle(brushSemaforo, rectSemaforo);
+                    g.DrawRectangle(penLinea, rectSemaforo);
+                    g.DrawString(d.TextoSemaforo, fontTextoBold, Brushes.White, rectSemaforo, sfCenter);
+                }
 
                 // --- Firmas ---
                 y += SeparacionFirmas;
@@ -287,6 +343,88 @@ namespace EtiquetaPro
                         : new RectangleF(rectFirma.X, rectFirma.Y, rectFirma.Width, rectFirma.Height);
                     g.DrawString(firmas[i], fontFirma, negro, rectTexto, sfFirma);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Texto que lleva el código QR de la etiqueta: todos los datos
+        /// capturados, para verlos al escanearlo con cualquier lector.
+        /// </summary>
+        public static string ConstruirTextoQr(DatosEtiqueta d)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("ETIQUETAPRO");
+            sb.AppendLine("Folio: " + (d.Folio ?? string.Empty));
+            sb.AppendLine("Lote: " + (d.Lote ?? string.Empty).ToUpperInvariant());
+            sb.AppendLine("OP/Producto: " + (d.Producto ?? string.Empty));
+            sb.AppendLine("Cantidad: " + d.Cantidad.ToString("0.00") + " Kg");
+            sb.AppendLine("Cajon: " + d.Cajon);
+            sb.AppendLine("Humedad: " + d.Humedad.ToString("0.00") + " %");
+            sb.AppendLine("AW: " + CampoAw.Formatear(d.Aw));
+            sb.AppendLine("Fecha elaboracion: " + d.FechaElaboracion.ToString("dd/MM/yyyy"));
+            sb.AppendLine("Turno: " + d.Turno);
+            if (!string.IsNullOrWhiteSpace(d.Semaforo))
+                sb.AppendLine("Semaforo: " + d.Semaforo);
+            sb.AppendLine("Calidad: " + (d.TextoCalidad ?? string.Empty).Replace("\n", ", "));
+            sb.AppendLine("Jefe de turno: " + (d.JefeTurno ?? string.Empty));
+            sb.AppendLine("Inspector de calidad: " + (d.InspectorCalidad ?? string.Empty));
+            sb.AppendLine("Supervisor: " + (d.Supervisor ?? string.Empty));
+            sb.Append("Comentarios: " + (d.Comentarios ?? string.Empty));
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Dibuja el código QR del texto en el rectángulo indicado (siempre cuadrado).
+        /// Se dibuja módulo por módulo (vectorial) en vez de escalar un bitmap:
+        /// así los módulos quedan nítidos a la resolución de la impresora.
+        /// </summary>
+        private static void DibujarQr(Graphics g, Rectangle rect, string texto)
+        {
+            // ECC Q por defecto; si el texto no cabe (comentarios muy largos),
+            // se reintenta con ECC M, que tiene mayor capacidad, en vez de
+            // interrumpir la impresión de la etiqueta.
+            List<BitArray> matriz;
+            try
+            {
+                matriz = GenerarMatrizQr(texto, QRCodeGenerator.ECCLevel.Q);
+            }
+            catch
+            {
+                matriz = GenerarMatrizQr(texto, QRCodeGenerator.ECCLevel.M);
+            }
+
+            int filas = matriz.Count;
+            int columnas = filas > 0 ? matriz[0].Count : 0;
+            if (filas == 0 || columnas == 0) return;
+
+            float anchoModulo = rect.Width / (float)columnas;
+            float altoModulo = rect.Height / (float)filas;
+
+            using (var brush = new SolidBrush(Color.Black))
+            {
+                for (int y = 0; y < filas; y++)
+                {
+                    for (int x = 0; x < columnas; x++)
+                    {
+                        if (!matriz[y][x]) continue;
+
+                        // +0.5 para que módulos vecinos no dejen líneas claras al redondear.
+                        g.FillRectangle(brush,
+                            rect.X + x * anchoModulo,
+                            rect.Y + y * altoModulo,
+                            anchoModulo + 0.5f,
+                            altoModulo + 0.5f);
+                    }
+                }
+            }
+        }
+
+        private static List<BitArray> GenerarMatrizQr(string texto, QRCodeGenerator.ECCLevel nivel)
+        {
+            using (var generador = new QRCodeGenerator())
+            using (var datos = generador.CreateQrCode(texto, nivel))
+            {
+                return new List<BitArray>(datos.ModuleMatrix);
             }
         }
 

@@ -37,6 +37,35 @@ namespace EtiquetaPro.Formularios
                     }
                 }
 
+                // Hay configuración guardada, pero puede estar apuntando a otro
+                // servidor o traer otra contraseña (p. ej. la de una instancia
+                // local ya no usada). Se prueba la conexión real; si falla, se
+                // abre la configuración para corregirla en vez de dejar al
+                // usuario atrapado en el login con un error genérico.
+                if (!ProbarConexionGuardada())
+                {
+                    MessageBox.Show(this,
+                        "No se pudo conectar con la configuración guardada (servidor: " +
+                        Properties.Settings.Default.Servidor + ").\n\n" +
+                        "Se abrirá la configuración de conexión para corregir " +
+                        "el servidor, el usuario y la contraseña de PostgreSQL.",
+                        "Conexión",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    using (var cs = new Coneccion_Server())
+                    {
+                        cs.ShowDialog(this);
+                    }
+
+                    if (!ConnectionProvider.TieneConfiguracion() || !ProbarConexionGuardada())
+                    {
+                        DialogResult = DialogResult.Cancel;
+                        Close();
+                        return;
+                    }
+                }
+
                 DialogResult = DialogResult.OK;
                 Close();
             }
@@ -49,6 +78,19 @@ namespace EtiquetaPro.Formularios
                     MessageBoxIcon.Error);
                 DialogResult = DialogResult.Cancel;
                 Close();
+            }
+        }
+
+        private bool ProbarConexionGuardada()
+        {
+            try
+            {
+                var db = new DatabaseHelper(ConnectionProvider.CadenaEtiquetaPro());
+                return db.TestConnection();
+            }
+            catch
+            {
+                return false;
             }
         }
     }
