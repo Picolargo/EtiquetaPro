@@ -177,11 +177,11 @@ namespace EtiquetaPro
                 datos.Supervisor = SupervisorDeSesion();
 
             var pd = new PrintDocument();
-            EtiquetaPapel.Configurar(pd);   // Carta vertical; la etiqueta ocupa la mitad superior
+            EtiquetaPapel.Configurar(pd);   // Carta vertical; etiqueta arriba con margen lateral pequeño
 
             pd.PrintPage += (s, ev) =>
             {
-                EtiquetaPapel.Aplicar(ev);  // escala a media hoja
+                EtiquetaPapel.Aplicar(ev);  // escala con margen lateral pequeño
                 Dibujar(ev.Graphics, datos);
             };
 

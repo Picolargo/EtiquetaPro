@@ -3,6 +3,7 @@ using MetroFramework.Forms;
 using Npgsql;
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace EtiquetaPro.Formularios.Consulta
@@ -31,10 +32,26 @@ namespace EtiquetaPro.Formularios.Consulta
         }
 
         // En la columna AW, NULL se muestra como "N/A".
+        // En la columna Semáforo se muestra el texto con su color de fondo.
         private void gridEtiquetas_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (e.ColumnIndex < 0 || e.RowIndex < 0) return;
-            if (!string.Equals(gridEtiquetas.Columns[e.ColumnIndex].Name, "aw", StringComparison.OrdinalIgnoreCase)) return;
+            string columna = gridEtiquetas.Columns[e.ColumnIndex].Name;
+
+            if (string.Equals(columna, "semaforo", StringComparison.OrdinalIgnoreCase))
+            {
+                string valor = CampoSemaforo.DesdeBd(e.Value);
+                e.Value = valor;
+                e.CellStyle.BackColor = valor == CampoSemaforo.Verde
+                    ? Color.FromArgb(198, 239, 206)
+                    : valor == CampoSemaforo.Rojo
+                        ? Color.FromArgb(255, 199, 206)
+                        : Color.White;
+                e.FormattingApplied = true;
+                return;
+            }
+
+            if (!string.Equals(columna, "aw", StringComparison.OrdinalIgnoreCase)) return;
             e.Value = CampoAw.Formatear(CampoAw.DesdeBd(e.Value));
             e.FormattingApplied = true;
         }
@@ -46,8 +63,8 @@ namespace EtiquetaPro.Formularios.Consulta
                 // Consulta a la vista v_etiqueta_detalle
                 string query = @"SELECT 
                                     id_etiqueta, folio, estado_ciclo, lote_codigo, op_codigo, 
-                                    numero_cajon, cantidad_kg, humedad, aw, calidad_codigos, 
-                                    fecha_elaboracion, turno_nombre, jefe_turno_nombre, coordinador_nombre, comentarios
+                                    numero_cajon, cantidad_kg, humedad, aw, semaforo, calidad_codigos, 
+                                    fecha_elaboracion, turno_nombre, jefe_turno_nombre, coordinador_nombre, comentarios, creado_por_nombre
                                  FROM public.v_etiqueta_detalle
                                  WHERE 1=1 ";
 
@@ -82,6 +99,7 @@ namespace EtiquetaPro.Formularios.Consulta
 
                 // Ocultar columnas técnicas
                 if (gridEtiquetas.Columns.Contains("id_etiqueta")) gridEtiquetas.Columns["id_etiqueta"].Visible = false;
+                if (gridEtiquetas.Columns.Contains("creado_por_nombre")) gridEtiquetas.Columns["creado_por_nombre"].Visible = false;
 
                 // Renombrar encabezados para que se vean bonitos
                 if (gridEtiquetas.Columns.Contains("folio")) gridEtiquetas.Columns["folio"].HeaderText = "Folio";
@@ -92,6 +110,7 @@ namespace EtiquetaPro.Formularios.Consulta
                 if (gridEtiquetas.Columns.Contains("cantidad_kg")) gridEtiquetas.Columns["cantidad_kg"].HeaderText = "Kg";
                 if (gridEtiquetas.Columns.Contains("humedad")) gridEtiquetas.Columns["humedad"].HeaderText = "Humedad";
                 if (gridEtiquetas.Columns.Contains("aw")) { gridEtiquetas.Columns["aw"].HeaderText = "AW"; gridEtiquetas.Columns["aw"].Width = 55; }
+                if (gridEtiquetas.Columns.Contains("semaforo")) { gridEtiquetas.Columns["semaforo"].HeaderText = "Semáforo"; gridEtiquetas.Columns["semaforo"].Width = 85; }
                 if (gridEtiquetas.Columns.Contains("calidad_codigos")) gridEtiquetas.Columns["calidad_codigos"].HeaderText = "Calidad";
                 if (gridEtiquetas.Columns.Contains("fecha_elaboracion")) gridEtiquetas.Columns["fecha_elaboracion"].HeaderText = "F. Elab.";
                 if (gridEtiquetas.Columns.Contains("turno_nombre")) gridEtiquetas.Columns["turno_nombre"].HeaderText = "Turno";
@@ -106,7 +125,7 @@ namespace EtiquetaPro.Formularios.Consulta
         }
 
         // --- LOGICA DE IMPRESION (dibujo compartido con Captura y Correccion) ---
-        private void ImprimirEtiquetaDesdeConsulta(string folio, string lote, string op, int cajon, decimal kg, decimal humedad, decimal? aw, DateTime fecha, string turno, string jefe, string coord, string calidadCodigos, string comentarios)
+        private void ImprimirEtiquetaDesdeConsulta(string folio, string lote, string op, int cajon, decimal kg, decimal humedad, decimal? aw, DateTime fecha, string turno, string jefe, string coord, string supervisor, string calidadCodigos, string comentarios, string semaforo)
         {
             var datos = new DatosEtiqueta
             {
@@ -121,7 +140,11 @@ namespace EtiquetaPro.Formularios.Consulta
                 Turno = string.IsNullOrWhiteSpace(turno) ? "1" : turno,
                 JefeTurno = jefe,
                 InspectorCalidad = coord,
-                Comentarios = comentarios
+                // Supervisor original (creado_por_nombre), no quien reimprime.
+                Supervisor = supervisor,
+                Comentarios = comentarios,
+                // Semáforo guardado ("" cuando la OP no lo requiere: no se imprime).
+                Semaforo = semaforo
             };
             datos.AsignarCalidadDesdeCodigos(calidadCodigos);
             EtiquetaImpresion.MostrarVistaPrevia(datos);
@@ -151,7 +174,11 @@ namespace EtiquetaPro.Formularios.Consulta
             DateTime fechaElab = Convert.ToDateTime(row.Cells["fecha_elaboracion"].Value);
             string jefe = row.Cells["jefe_turno_nombre"].Value.ToString();
             string coord = row.Cells["coordinador_nombre"].Value.ToString();
+            string supervisor = gridEtiquetas.Columns.Contains("creado_por_nombre") && row.Cells["creado_por_nombre"].Value != null && row.Cells["creado_por_nombre"].Value != DBNull.Value
+                ? row.Cells["creado_por_nombre"].Value.ToString() : "";
             string comentarios = row.Cells["comentarios"].Value?.ToString() ?? ""; // <-- Extrae comentarios
+            string semaforo = gridEtiquetas.Columns.Contains("semaforo") && row.Cells["semaforo"].Value != null && row.Cells["semaforo"].Value != DBNull.Value
+                ? CampoSemaforo.DesdeBd(row.Cells["semaforo"].Value) : "";
             int idEtiqueta = Convert.ToInt32(row.Cells["id_etiqueta"].Value);
 
             // Validación: No imprimir anuladas o reemplazadas
@@ -162,7 +189,7 @@ namespace EtiquetaPro.Formularios.Consulta
             }
 
             // Mandar a imprimir
-            ImprimirEtiquetaDesdeConsulta(folio, lote, op, cajon, kg, humedad, aw, fechaElab, turno, jefe, coord, calidad, comentarios);
+            ImprimirEtiquetaDesdeConsulta(folio, lote, op, cajon, kg, humedad, aw, fechaElab, turno, jefe, coord, supervisor, calidad, comentarios, semaforo);
         }
 
         private void btn_Limpiar_Click(object sender, EventArgs e)

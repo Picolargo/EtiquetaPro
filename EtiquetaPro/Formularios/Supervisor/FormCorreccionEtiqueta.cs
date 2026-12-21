@@ -28,6 +28,9 @@ namespace EtiquetaPro.Formularios.Supervisor
         private int _idJefeTurno;
         private int _idCoordinador;
         private int _idJornadaActual; // Se necesita para la impresión (Turno)
+        // true solo cuando la OP está marcada en cat_op_semaforo: únicamente
+        // entonces se muestra y se pide el Semáforo.
+        private bool _requiereSemaforo;
 
         public FormCorreccionEtiqueta(long idEtiqueta, int versionActual)
         {
@@ -81,8 +84,123 @@ namespace EtiquetaPro.Formularios.Supervisor
             }
         }
 
+        // --- SEMÁFORO (solo cuando la OP lo requiere en cat_op_semaforo) ---
+
+        private void cmbOP_Semaforo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ActualizarSemaforoSegunOP();
+        }
+
+        private void ActualizarSemaforoSegunOP()
+        {
+            try
+            {
+                _requiereSemaforo = CampoSemaforo.OpRequiereSemaforo(cmbOP.Text);
+            }
+            catch
+            {
+                // Si no se puede consultar el catálogo, el campo queda oculto;
+                // al guardar se vuelve a consultar y ahí sí se avisa del error.
+                _requiereSemaforo = false;
+            }
+
+            lblSemaforo.Visible = _requiereSemaforo;
+            cmbSemaforo.Visible = _requiereSemaforo;
+
+            if (!_requiereSemaforo)
+            {
+                cmbSemaforo.SelectedIndex = -1;
+                cmbSemaforo.Text = string.Empty;
+                ActualizarColorSemaforo();
+            }
+        }
+
+        private void cmbSemaforo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ActualizarColorSemaforo();
+        }
+
+        private void ActualizarColorSemaforo()
+        {
+            string valor = CampoSemaforo.Normalizar(cmbSemaforo.Text);
+            if (valor == CampoSemaforo.Verde)
+            {
+                cmbSemaforo.BackColor = Color.FromArgb(198, 239, 206);
+                lblSemaforo.UseCustomForeColor = true;
+                lblSemaforo.ForeColor = Color.DarkGreen;
+            }
+            else if (valor == CampoSemaforo.Rojo)
+            {
+                cmbSemaforo.BackColor = Color.FromArgb(255, 199, 206);
+                lblSemaforo.UseCustomForeColor = true;
+                lblSemaforo.ForeColor = Color.DarkRed;
+            }
+            else
+            {
+                cmbSemaforo.BackColor = Color.White;
+                lblSemaforo.UseCustomForeColor = false;
+            }
+        }
+
+        private string ValorSemaforoActual()
+        {
+            return _requiereSemaforo
+                ? (CampoSemaforo.Normalizar(cmbSemaforo.Text) ?? string.Empty)
+                : string.Empty;
+        }
+
+        private bool ValidarSemaforoAntesDeGuardar(out string semaforoValor)
+        {
+            semaforoValor = null;
+
+            try
+            {
+                string mensaje;
+                bool requiere;
+                if (!CampoSemaforo.ValidarParaOp(
+                    cmbOP.Text, cmbSemaforo.Text,
+                    out semaforoValor, out requiere, out mensaje))
+                {
+                    _requiereSemaforo = requiere;
+                    lblSemaforo.Visible = requiere;
+                    cmbSemaforo.Visible = requiere;
+
+                    MessageBox.Show(
+                        this,
+                        mensaje,
+                        "Semáforo requerido",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    cmbSemaforo.Focus();
+                    return false;
+                }
+
+                _requiereSemaforo = requiere;
+                if (requiere)
+                    cmbSemaforo.Text = semaforoValor;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    this,
+                    "No se pudo consultar el catálogo de OP con semáforo.\n" +
+                    "No se guardó la etiqueta. Verifica la conexión.\n\n" +
+                    "Detalle: " + ex.Message,
+                    "Validación de semáforo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return false;
+            }
+        }
+
         private void FormCorreccionEtiqueta_Load(object sender, EventArgs e)
         {
+            // Al cambiar la OP se muestra/oculta el Semáforo según el catálogo por OP.
+            cmbOP.SelectedIndexChanged += cmbOP_Semaforo_SelectedIndexChanged;
+
             CargarCatalogos();
             CargarDatosEtiqueta();
         }
@@ -125,7 +243,7 @@ namespace EtiquetaPro.Formularios.Supervisor
             string query = @"
                 SELECT 
                     e.folio, e.id_jornada, l.lote_codigo, o.op_codigo, e.numero_cajon, 
-                    e.cantidad_kg, e.humedad, e.aw, e.fecha_elaboracion,
+                    e.cantidad_kg, e.humedad, e.aw, e.semaforo, e.fecha_elaboracion,
                     e.id_jefe_turno, e.jefe_turno_nombre, 
                     e.id_coordinador_calidad, e.coordinador_nombre, 
                     e.calidad_grupo, e.comentarios,
@@ -182,6 +300,14 @@ namespace EtiquetaPro.Formularios.Supervisor
                 : row["supervisor_nombre"].ToString();
             txtSupervisor.Text = _supervisorOriginal;
 
+            // Semáforo guardado: se muestra (y se puede corregir) solo si la OP lo requiere.
+            ActualizarSemaforoSegunOP();
+            if (_requiereSemaforo)
+            {
+                cmbSemaforo.Text = CampoSemaforo.DesdeBd(row["semaforo"]);
+                ActualizarColorSemaforo();
+            }
+
             _calidadGrupo = row["calidad_grupo"].ToString();
             MarcarCalidadOriginal();
         }
@@ -224,7 +350,9 @@ namespace EtiquetaPro.Formularios.Supervisor
                 // Trazabilidad: siempre el supervisor que imprimió originalmente,
                 // nunca el usuario que está corrigiendo (Sesion.Actual).
                 Supervisor = _supervisorOriginal,
-                Comentarios = txtComentarios.Text
+                Comentarios = txtComentarios.Text,
+                // Semáforo solo cuando la OP lo requiere (si no, "" y no se imprime).
+                Semaforo = ValorSemaforoActual()
             };
             datos.AsignarCalidad(chkVerde.Checked, chkRechazo.Checked, chkDetector.Checked, chkInsp.Checked, chkFEspec.Checked);
             EtiquetaImpresion.MostrarVistaPrevia(datos);
@@ -259,6 +387,11 @@ namespace EtiquetaPro.Formularios.Supervisor
                 return;
             }
             txtAW.Text = CampoAw.Formatear(awValor);
+
+            // --- VALIDACIÓN DE SEMÁFORO (solo si la OP lo requiere) ---
+            string semaforoValor;
+            if (!ValidarSemaforoAntesDeGuardar(out semaforoValor))
+                return;
 
             if (string.IsNullOrWhiteSpace(txtMotivoCorreccion.Text))
             {
@@ -306,7 +439,7 @@ namespace EtiquetaPro.Formularios.Supervisor
                 string query = @"SELECT public.fn_guardar_etiqueta(
                     @id_etiqueta, @version, @lote, @op, @cajon, @kg, @humedad, @aw, @fecha,
                     @id_jefe, @nombre_jefe, @id_coord, @nombre_coord, @comentarios,
-                    @calidades, @motivo, @id_usuario)";
+                    @calidades, @motivo, @id_usuario, @semaforo)";
 
                 var p = new NpgsqlParameter[]
                 {
@@ -326,7 +459,8 @@ namespace EtiquetaPro.Formularios.Supervisor
                     new NpgsqlParameter("@comentarios", NpgsqlTypes.NpgsqlDbType.Text) { Value = string.IsNullOrWhiteSpace(txtComentarios.Text) ? (object)DBNull.Value : txtComentarios.Text.Trim() },
                     new NpgsqlParameter("@calidades", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Smallint) { Value = arrayCalidades },
                     new NpgsqlParameter("@motivo", NpgsqlTypes.NpgsqlDbType.Text) { Value = txtMotivoCorreccion.Text.Trim() },
-                    new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario }
+                    new NpgsqlParameter("@id_usuario", NpgsqlTypes.NpgsqlDbType.Integer) { Value = Sesion.Actual.IdUsuario },
+                    new NpgsqlParameter("@semaforo", NpgsqlTypes.NpgsqlDbType.Varchar) { Value = semaforoValor != null ? (object)semaforoValor : DBNull.Value }
                 };
 
                 int nuevaVersion = _dbEtiquetaPro.ExecuteScalarInt(query, p);

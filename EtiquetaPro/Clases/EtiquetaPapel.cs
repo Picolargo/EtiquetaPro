@@ -5,8 +5,8 @@ namespace EtiquetaPro
 {
     /// <summary>
     /// Tamaño de impresión de la etiqueta: hoja Carta vertical, con la etiqueta
-    /// ocupando la mitad superior de la hoja. Lo comparten FormCaptura,
-    /// FormConsultaEtiquetas y FormCorreccionEtiqueta.
+    /// en la parte superior y un margen lateral pequeño. Lo comparten
+    /// FormCaptura, FormConsultaEtiquetas y FormCorreccionEtiqueta.
     /// </summary>
     public static class EtiquetaPapel
     {
@@ -18,8 +18,11 @@ namespace EtiquetaPro
         private const float DisenoAncho = 550f;
         private const float DisenoAlto = 432f;
 
-        // Márgenes de la etiqueta dentro de la hoja (centésimas de pulgada)
-        private const float MargenLateral = 60f;
+        // Márgenes de la etiqueta dentro de la hoja (centésimas de pulgada).
+        // MargenLateral 45 = 0.45" ≈ 11 mm por lado: mucho menor que el
+        // margen efectivo anterior (~25 mm), pero todavía imprimible en
+        // una impresora común sin que recorte el borde de la etiqueta.
+        private const float MargenLateral = 45f;
         private const float MargenSuperior = 30f;
 
         /// <summary>Hoja Carta (8.5 x 11 in) en vertical, sin márgenes propios.</summary>
@@ -32,16 +35,20 @@ namespace EtiquetaPro
 
         /// <summary>
         /// Llamar al inicio de PrintPage: escala y centra el dibujo para que la
-        /// etiqueta llene el ancho de la hoja y quede en la mitad superior.
+        /// etiqueta llene el ancho de la hoja con un margen lateral pequeño
+        /// y quede en la parte superior.
         /// </summary>
         public static void Aplicar(PrintPageEventArgs e)
         {
             float anchoPagina = e.PageBounds.Width;
             float altoPagina = e.PageBounds.Height;
 
-            // Escala uniforme: no deforma el texto. Cabe a lo ancho y en la mitad de la hoja.
+            // Escala uniforme: no deforma el texto. Cabe a lo ancho con el
+            // margen lateral pequeño. El alto permitido sube un poco de media
+            // hoja (62%): con el tope de la mitad, la escala la limitaba el
+            // alto y la etiqueta quedaba más angosta, con ~25 mm por lado.
             float porAncho = (anchoPagina - 2f * MargenLateral) / DisenoAncho;
-            float porAlto = (altoPagina / 2f - MargenSuperior - 10f) / DisenoAlto;
+            float porAlto = (altoPagina * 0.62f - MargenSuperior - 10f) / DisenoAlto;
             float escala = Math.Min(porAncho, porAlto);
 
             float destinoX = (anchoPagina - DisenoAncho * escala) / 2f;   // centrada
